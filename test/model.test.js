@@ -1,7 +1,7 @@
 // Unit tests for the Emissions Clock model. Run with: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { budgetModel } from "../js/model.js";
+import { budgetModel, stillToCome, yearsUntilUsed } from "../js/model.js";
 import CFG from "../js/config.js";
 
 const close = (a, b, eps = 1) => assert.ok(Math.abs(a - b) < eps, `${a} is not close to ${b}`);
@@ -58,4 +58,14 @@ test("budgetModel: Paris pace check uses the shared verdict words, compared as d
 test("budgetModel: growth cap limits the projected year", () => {
   const jump = { 2024: 10 * G, 2025: 20 * G };
   assert.ok(Math.abs(budgetModel(jump, B, 1, 0.2, 2026).rate - 24 * G) < 1);
+});
+
+test("yearsUntilUsed: a steady rate, a yearly cut, and a cut that is enough", () => {
+  assert.equal(yearsUntilUsed(120, 40, 0), 3);
+  assert.equal(yearsUntilUsed(0, 40, 0.1), 0);
+  assert.equal(stillToCome(40, 0), Infinity);
+  close(stillToCome(40, 0.5), 40 / Math.LN2, 1e-9);              // halving every year: 57.7 in all
+  close(yearsUntilUsed(20 / Math.LN2, 40, 0.5), 1, 1e-9);        // the first year of halving releases half of what follows
+  assert.equal(yearsUntilUsed(58, 40, 0.5), Infinity);           // 58 is more than will ever be released
+  assert.ok(yearsUntilUsed(57, 40, 0.5) < 10);
 });

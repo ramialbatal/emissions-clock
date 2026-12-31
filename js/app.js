@@ -5,14 +5,15 @@
  *
  * The picture behind the header is in scene.js.
  *
- * Sections: Data · Rendering helpers · Page (render) · Carbon budget · Boot and gas switching.
+ * Sections: Data · Rendering helpers · Page (render) · Carbon budget · Story · Boot and gas switching.
  */
 import * as C from "clock-core";
 import CFG from "./config.js";
 import actions from "./actions.js";
-import { budgetModel } from "./model.js";
-import { co2Headline, methaneHeadline, budgetStatus, paceStatus, trendBadge } from "./messages.js";
+import { budgetModel, yearsUntilUsed } from "./model.js";
+import { co2Headline, methaneHeadline, budgetStatus, paceStatus, trendBadge, guessComment, limitOutcome } from "./messages.js";
 import { emissionsScene } from "./scene.js";
+import { storyPicture } from "./story.js";
 
 const { YEAR, fmt, setText, escapeHtml, t } = C;
 /** @param {string} id */
@@ -149,6 +150,7 @@ function render(data, gasKey) {
   C.fill("trend-from", world.trendFrom);
   showAnswer(answerFor(/** @type {GasKey} */ (document.body.dataset.gas ?? CFG.defaultGas), world.growth));
   $("world-rate").textContent = fmt[0].format(wRate);
+  $("world-cars").textContent = fmt[0].format(wRate / CFG.carTonnes);
   $("world-annual").textContent = fmt[2].format(world.annual / 1e9);
   $("world-official").textContent = fmt[2].format(world.lastValue / 1e9);
   $("world-growth").textContent = C.signedPct(world.growth * 100, 1);
@@ -293,6 +295,70 @@ function startBudget() {
     .catch((err) => console.error("Carbon budget data unavailable:", err));
 }
 
+// ---- The story ----------------------------------------------------------------------------
+/** The story needs the carbon budget and the countries' CO₂; without either it stays hidden. Runs once. */
+const startStory = C.once(async () => {
+  const [series, data] = await Promise.all([loadBudget(), loadGas("co2")]);
+  const m = budgetModel(series, CFG.budget, CFG.trendYears, CFG.maxGrowth);
+  const now = C.tYears(), first = m.bars[0].at(now);
+  const dots = (/** @type {number} */ tonnes) => Math.round(tonnes / 1e9);
+
+  // This year's dots: the four largest and everyone else
+  const annual = (/** @type {string} */ code) => dots(C.project(data.total[code], CFG.trendYears, CFG.maxGrowth).annual);
+  const largest = CFG.countries.filter((c) => data.total[c.code] && !c.partOf)
+    .map((c) => ({ label: C.regionName(C.flagRegion(c.flag), c.name || data.names[c.code] || c.code), dots: annual(c.code) }))
+    .sort((a, b) => b.dots - a.dots).slice(0, 4);
+  const rest = annual(CFG.world) - largest.reduce((s, g) => s + g.dots, 0);
+  const who = [...largest, { label: t("story.everyone"), dots: rest }].map((g) => ({ ...g, label: `${g.label}: ${g.dots}` }));
+
+  const perPerson = (/** @type {string} */ code) => { const s = data.perCap[code]; return s[Math.max(...Object.keys(s).map(Number))]; };
+  const world = data.total[CFG.world];
+  C.fill("dots-total", fmt[0].format(dots(m.bars[0].total)));
+  C.fill("dots-used", fmt[0].format(dots(first.used)));
+  C.fill("dots-pct", C.pct(first.pct, 0));
+  C.fill("us-india", fmt[0].format(perPerson("USA") / perPerson("IND")));
+  C.fill("fall-2020", C.pct((1 - world[2020] / world[2019]) * 100, 0));
+  C.fill("car-tonnes", fmt[1].format(CFG.carTonnes));
+
+  const box = $("story");
+  const picture = storyPicture(/** @type {HTMLElement} */ (box.querySelector(".story-picture")), { m, since: CFG.budget.since, now, who });
+
+  // The guess
+  const guess = /** @type {HTMLInputElement} */ ($("guess"));
+  const showGuess = () => { $("guess-out").textContent = t("story.years", { n: guess.value }); };
+  guess.addEventListener("input", showGuess);
+  showGuess();
+  $("guess-show").addEventListener("click", () => {
+    $("guess-years").textContent = t("story.about", { n: fmt[1].format(first.years) });
+    $("guess-comment").textContent = `${t("story.said", { n: guess.value })} ${guessComment(guess.valueAsNumber, first.years)}`;
+    $("guess-ask").hidden = true;
+    $("guess-answer").hidden = false;
+    $("guess-answer").focus({ preventScroll: true });   // the button is gone: keep the keyboard's place
+    picture.reveal();
+  });
+  if (first.left <= 0) /** @type {HTMLElement} */ (box.querySelector('[data-step="guess"]')).hidden = true;   // nothing left to guess
+
+  // The yearly cut
+  const cut = /** @type {HTMLInputElement} */ ($("cut"));
+  const showCut = () => {
+    const yearly = cut.valueAsNumber / 100;
+    $("cut-out").textContent = C.pct(cut.valueAsNumber, 0);
+    $("outcomes").innerHTML = m.bars.map((b) => {
+      const o = limitOutcome(yearsUntilUsed(b.at(now).left, m.rate, yearly), now);
+      return `<li><b>${escapeHtml(b.label)}</b>${C.badge(o.tone, o.label)}</li>`;
+    }).join("");
+    picture.setCut(yearly);
+  };
+  cut.addEventListener("input", showCut);
+  showCut();
+
+  box.hidden = false;
+  $("story-jump").hidden = false;
+  $("story-jump").addEventListener("click", () => box.scrollIntoView(
+    { behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+  C.startStory(box.querySelector(".story"), picture.show);
+});
+
 // ---- Boot and gas switching ---------------------------------------------------------------
 /** @param {GasKey} key */
 function applyGasLabels(key) {
@@ -325,6 +391,7 @@ async function show(key) {
     render(data, k);
     $("fetched-at").textContent = data.fetchedAt.toLocaleString(C.locale());
     C.setState("ready");
+    if (k === "co2" && !C.isEmbed()) startStory().catch((err) => console.error("Story unavailable:", err));
   } catch (err) {
     if (current !== k) return;
     console.error(err);

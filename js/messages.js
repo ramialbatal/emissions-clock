@@ -77,3 +77,25 @@ export function trendBadge(growth) {
   const s = shownSign(growth * 100, 1);
   return s > 0 ? { tone: "bad", label: t("msg.badge.up") } : s < 0 ? { tone: "ok", label: t("msg.badge.down") } : { tone: "warn", label: t("msg.badge.flat") };
 }
+
+/**
+ * What we say about the visitor's guess of how many years the 1.5°C budget lasts.
+ * @param {number} guess  whole years
+ * @param {number} years  the answer, from the model
+ */
+export function guessComment(guess, years) {
+  const gap = guess - shown(years, 1);
+  return t(Math.abs(gap) <= 1 ? "msg.guess.close" : gap > 0 ? "msg.guess.sooner" : "msg.guess.later");
+}
+
+/**
+ * What happens to one warming limit under a yearly cut.
+ * @param {number} years  years until its budget is used up (Infinity: never)
+ * @param {number} now    today, in fractional years
+ * @returns {{ tone: Tone, label: string }}
+ */
+export function limitOutcome(years, now) {
+  return Number.isFinite(years)
+    ? { tone: "bad", label: t("msg.limit.passed", { year: Math.floor(now + years) }) }
+    : { tone: "ok", label: t("msg.limit.kept") };
+}
