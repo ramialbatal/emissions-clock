@@ -43,6 +43,17 @@ The latest reported year is projected to the current year using each country's l
 (`trendYears` in `js/config.js`; set it higher to average over several years), capped at 20% a year (`maxGrowth`). That total is spread evenly
 across the year, so the counters show year-to-date emissions ticking in real time. This is a model, not a live measurement.
 
+## The story
+
+"How did we get here?" explains the CO₂ view in five short steps (`js/story.js`, scrolling by clock-core's `startStory`). One
+dot is one billion tonnes in every step: the budget for 1.5°C left at the Paris Agreement, the years since then burning
+through it, a guess at how long the rest lasts, who releases this year's dots, and a slider to try a yearly cut. Every
+number is worked out from the same live data as the rest of the page. With a yearly cut, everything still to come adds up to
+this year's emissions ÷ -ln(1 - cut); the world can stay below a warming limit if that fits in what is left of its budget.
+
+The comparison with cars uses 4.6 tonnes of CO₂ a year for a typical car
+([US EPA](https://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle)), set as `carTonnes` in `js/config.js`.
+
 ## Carbon budget bars
 
 Below the world counter, three bars show how much of the 1.5°C, 1.7°C and 2°C carbon budgets left at the time of the
@@ -65,7 +76,7 @@ npx playwright install chromium   # once, for the smoke test
 npm run smoke        # real browser, real data, desktop and phone
 ```
 
-Settings live in `js/config.js`, calculations in `js/model.js` (unit tested), page code in `js/app.js`, the picture behind the header in `js/scene.js`. Shared helpers
+Settings live in `js/config.js`, calculations in `js/model.js` (unit tested), page code in `js/app.js`, the picture behind the header in `js/scene.js`, the story's picture in `js/story.js`. Shared helpers
 and styles come from [clock-core](https://github.com/ramialbatal/clock-core), pinned to an exact commit in `index.html` and `package.json`.
 How the clocks are built, lessons learned and rules for new code: [developer notes](https://github.com/ramialbatal/clock-core/tree/main/docs).
 

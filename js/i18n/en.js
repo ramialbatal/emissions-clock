@@ -75,4 +75,19 @@ export default {
   "act.food.x": "Plan meals, use leftovers and compost scraps. Food that is lost or wasted causes 8 to 10% of the world's emissions, and rotting food in landfills releases methane.",
   "act.leaders.t": "Ask leaders for faster cuts",
   "act.leaders.x": "Ask your representatives for a fair, fast move away from coal, oil and gas, starting with methane leaks: about 40% of the methane from fossil fuels could be avoided at no net cost.",
+
+  // The story (js/story.js and app.js)
+  "msg.guess.close": "Very close!",
+  "msg.guess.sooner": "Sadly, it is sooner.",
+  "msg.guess.later": "It is a little longer than that.",
+  "msg.limit.passed": "Yes, around {year}",
+  "msg.limit.kept": "We can stay below it",
+  "story.pic.left": "billion tonnes left",
+  "story.pic.leftIn": "billion tonnes left in {year}",
+  "story.pic.year": "billion tonnes released in {year}",
+  "story.pic.cut": "less every year",
+  "story.everyone": "Everyone else",
+  "story.years": "{n} years",
+  "story.about": "About {n} years",
+  "story.said": "You said {n}.",
 };

@@ -1,7 +1,7 @@
 // Unit tests for the plain-language messages. Run with: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { co2Headline, methaneHeadline, budgetStatus, paceStatus, trendBadge } from "../js/messages.js";
+import { co2Headline, methaneHeadline, budgetStatus, paceStatus, trendBadge, guessComment, limitOutcome } from "../js/messages.js";
 
 test("co2Headline: one clear answer per pace verdict", () => {
   assert.equal(co2Headline("backwards").tone, "bad");
@@ -40,4 +40,16 @@ test("trendBadge: rising is bad, falling is good, as displayed", () => {
   assert.deepEqual(trendBadge(-0.02), { tone: "ok", label: "▼ Falling" });
   assert.deepEqual(trendBadge(0.0004), { tone: "warn", label: "● Steady" });
   assert.deepEqual(trendBadge(null), { tone: "", label: "" });
+});
+
+test("guessComment: close within a year, compared with the answer as displayed", () => {
+  assert.equal(guessComment(3, 3.44), "Very close!");
+  assert.equal(guessComment(15, 3.44), "Sadly, it is sooner.");
+  assert.equal(guessComment(2, 3.44), "It is a little longer than that.");
+  assert.equal(guessComment(4, 2.96), "Very close!");   // shown as 3.0
+});
+
+test("limitOutcome: passed around a year, or not", () => {
+  assert.deepEqual(limitOutcome(3.4, 2026.9), { tone: "bad", label: "Yes, around 2030" });
+  assert.deepEqual(limitOutcome(Infinity, 2026.9), { tone: "ok", label: "We can stay below it" });
 });

@@ -10,6 +10,24 @@ import { project, verdict, shown, YEAR } from "clock-core";
 /** @typedef {import("./config.js").Budget} Budget */
 
 /**
+ * Everything still to be released, for ever, if the world cuts its emissions by the same share every year from now.
+ * @param {number} rate  tonnes per year now
+ * @param {number} cut   yearly cut (0.05 = 5% less every year)
+ */
+export const stillToCome = (rate, cut) => (cut > 0 ? rate / -Math.log(1 - cut) : Infinity);
+
+/**
+ * Years until `left` tonnes are used up with that yearly cut; Infinity if they never are.
+ * @param {number} left @param {number} rate @param {number} cut
+ */
+export function yearsUntilUsed(left, rate, cut) {
+  if (left <= 0) return 0;
+  if (cut <= 0) return left / rate;
+  const share = left / stillToCome(rate, cut);
+  return share >= 1 ? Infinity : Math.log(1 - share) / Math.log(1 - cut);
+}
+
+/**
  * Carbon budget model.
  *  - used(t)      = total CO2 (fossil + land use) emitted since 1 January of `since` (the Paris Agreement year),
  *                   from official years and the projection for years without data.

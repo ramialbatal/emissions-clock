@@ -22,7 +22,7 @@
  * @typedef {{ label: string, gt: number }} Threshold
  * @typedef {{ chart: string, column: string, from: number, since: number, thresholds: Threshold[],
  *   source: string, sourceUrl: string, paris: { base: number, target: number, cut: number } }} Budget
- * @typedef {{ apiBase: string, gases: Record<"co2" | "ch4", Gas>, budget: Budget, defaultGas: "co2" | "ch4",
+ * @typedef {{ apiBase: string, gases: Record<"co2" | "ch4", Gas>, budget: Budget, defaultGas: "co2" | "ch4", carTonnes: number,
  *   historyFrom: number, trendYears: number, maxGrowth: number, world: string, countries: Country[] }} Config
  */
 
@@ -72,6 +72,9 @@ export default {
     // IPCC AR6: for 1.5°C, net CO2 must fall about 48% from 2019 to 2030.
     paris: { base: 2019, target: 2030, cut: 0.48 }
   },
+  // CO2 a typical car releases in a year, in tonnes: US Environmental Protection Agency, "Greenhouse Gas Emissions
+  // from a Typical Passenger Vehicle". Used for the comparison under the live number.
+  carTonnes: 4.6,
   defaultGas: "co2",
   historyFrom: 2015,   // first year fetched
   trendYears: 1,       // growth trend = average annual change over the last N years (1 = latest year-on-year change)
