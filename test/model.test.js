@@ -1,7 +1,7 @@
 // Unit tests for the Emissions Clock model. Run with: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { budgetModel, stillToCome, yearsUntilUsed } from "../js/model.js";
+import { budgetModel, stillToCome, yearsUntilUsed, yearsToFall } from "../js/model.js";
 import CFG from "../js/config.js";
 
 const close = (a, b, eps = 1) => assert.ok(Math.abs(a - b) < eps, `${a} is not close to ${b}`);
@@ -68,4 +68,10 @@ test("yearsUntilUsed: a steady rate, a yearly cut, and a cut that is enough", ()
   close(yearsUntilUsed(20 / Math.LN2, 40, 0.5), 1, 1e-9);        // the first year of halving releases half of what follows
   assert.equal(yearsUntilUsed(58, 40, 0.5), Infinity);           // 58 is more than will ever be released
   assert.ok(yearsUntilUsed(57, 40, 0.5) < 10);
+});
+
+test("yearsToFall: halving every year", () => {
+  close(yearsToFall(0.5, 0.5), 1, 1e-9);
+  close(yearsToFall(0.75, 0.5), 2, 1e-9);
+  assert.equal(yearsToFall(0.5, 0), Infinity);
 });

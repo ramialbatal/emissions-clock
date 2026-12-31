@@ -64,5 +64,7 @@ html[data-embed] .story-jump { display: none; }
   .pic-caption b { font-size: 1.5rem; }
 }
 
+#cut-years { font-weight: 600; color: var(--text); }
+
 /* The quiz step */
 .story-steps .quiz-tag { align-self: flex-start; margin: 0 0 8px; padding: 3px 12px; border-radius: 99px; background: var(--accent-2); color: var(--on-accent); font-size: .88rem; font-weight: 700; }

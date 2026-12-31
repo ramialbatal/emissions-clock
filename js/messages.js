@@ -6,6 +6,7 @@
  */
 import { shown, shownSign, fmt, pct, message, t, addStrings } from "clock-core";
 import en from "./i18n/en.js";
+import { yearsToFall } from "./model.js";
 
 addStrings("en", en);   // the English words; app.js adds the visitor's language on top
 
@@ -95,4 +96,15 @@ export function guessComment(guess, years) {
  */
 export function limitOutcome(years) {
   return Number.isFinite(years) ? { tone: "bad", label: t("msg.limit.passed") } : { tone: "ok", label: t("msg.limit.kept") };
+}
+
+/**
+ * When emissions would be cut in half, and by 90%, with a yearly cut.
+ * @param {number} cut  0.05 = 5% less every year
+ * @param {number} now  today, in fractional years
+ */
+export function cutTimeline(cut, now) {
+  if (cut <= 0) return t("msg.cut.none");
+  const year = (/** @type {number} */ part) => Math.floor(now + yearsToFall(part, cut));
+  return t("msg.cut.years", { half: year(0.5), most: year(0.9) });
 }

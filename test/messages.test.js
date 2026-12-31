@@ -1,7 +1,7 @@
 // Unit tests for the plain-language messages. Run with: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { co2Headline, methaneHeadline, budgetStatus, paceStatus, trendBadge, guessComment, limitOutcome } from "../js/messages.js";
+import { co2Headline, methaneHeadline, budgetStatus, paceStatus, trendBadge, guessComment, limitOutcome, cutTimeline } from "../js/messages.js";
 
 test("co2Headline: one clear answer per pace verdict", () => {
   assert.equal(co2Headline("backwards").tone, "bad");
@@ -51,5 +51,10 @@ test("guessComment: close within a year, compared with the answer as displayed",
 
 test("limitOutcome: green when we can stay below the limit, red when we cannot", () => {
   assert.deepEqual(limitOutcome(3.4), { tone: "bad", label: "No, out of reach" });
-  assert.deepEqual(limitOutcome(Infinity), { tone: "ok", label: "Yes" });
+  assert.deepEqual(limitOutcome(Infinity), { tone: "ok", label: "Yes, never reached" });
+});
+
+test("cutTimeline: the years emissions are halved and down by 90%", () => {
+  assert.match(cutTimeline(0.5, 2027), /in half around 2028, and by 90% around 2030/);   // 1 and 3.3 years
+  assert.match(cutTimeline(0, 2027), /Without cuts/);
 });

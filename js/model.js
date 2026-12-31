@@ -28,6 +28,13 @@ export function yearsUntilUsed(left, rate, cut) {
 }
 
 /**
+ * Years until yearly emissions are down by `part` with that yearly cut; Infinity without one.
+ * @param {number} part  0.5 = cut in half
+ * @param {number} cut
+ */
+export const yearsToFall = (part, cut) => (cut > 0 ? Math.log(1 - part) / Math.log(1 - cut) : Infinity);
+
+/**
  * Carbon budget model.
  *  - used(t)      = total CO2 (fossil + land use) emitted since 1 January of `since` (the Paris Agreement year),
  *                   from official years and the projection for years without data.

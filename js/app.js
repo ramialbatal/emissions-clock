@@ -11,7 +11,7 @@ import * as C from "clock-core";
 import CFG from "./config.js";
 import actions from "./actions.js";
 import { budgetModel, yearsUntilUsed } from "./model.js";
-import { co2Headline, methaneHeadline, budgetStatus, paceStatus, trendBadge, guessComment, limitOutcome } from "./messages.js";
+import { co2Headline, methaneHeadline, budgetStatus, paceStatus, trendBadge, guessComment, limitOutcome, cutTimeline } from "./messages.js";
 import { emissionsScene } from "./scene.js";
 import { storyPicture } from "./story.js";
 
@@ -348,6 +348,7 @@ const startStory = C.once(async () => {
       const o = limitOutcome(yearsUntilUsed(b.at(now).left, m.rate, yearly));
       return `<li><b>${escapeHtml(b.label)}</b>${C.badge(o.tone, o.label)}</li>`;
     }).join("");
+    $("cut-years").textContent = cutTimeline(yearly, now);
     picture.setCut(yearly);
   };
   cut.addEventListener("input", showCut);
