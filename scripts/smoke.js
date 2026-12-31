@@ -109,6 +109,15 @@ for (const { query, hash, lang } of runs) {
         return !!c.width && !!c.getContext("2d")?.getImageData(0, 0, c.width, c.height).data.some((v) => v > 0);
       });
       if (!drawn) failures.push(`${name}: the story's picture did not paint`);
+      await page.click('[data-step="guess"] .story-next');
+      try {   // it must land with the next step's title in view, not hidden under the picture
+        await page.waitForFunction(() => {
+          const next = /** @type {HTMLElement} */ (document.querySelector('[data-step="guess"]')?.nextElementSibling);
+          const top = next.getBoundingClientRect().top, pic = /** @type {HTMLElement} */ (document.querySelector(".story-picture")).getBoundingClientRect();
+          return next.classList.contains("on") && document.activeElement === next && (pic.width < innerWidth * 0.8 || Math.abs(top - pic.bottom) < 3);
+        }, null, { timeout: 5000 });
+      }
+      catch { failures.push(`${name}: the story's Continue button does not move on`); }
     }
     const scrollW = await page.evaluate(() => document.documentElement.scrollWidth);
     if (scrollW > Number(w)) failures.push(`${name}: page is ${scrollW}px wide (horizontal scroll)`);

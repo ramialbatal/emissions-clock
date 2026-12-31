@@ -49,8 +49,8 @@ body[data-gas="co2"] .ch4-only, body[data-gas="ch4"] .co2-only { display: none; 
 html[data-embed] .story-jump { display: none; }
 .pic-caption { margin: 0 0 10px; color: var(--muted); }
 .pic-caption b { font-size: 2rem; line-height: 1; color: var(--accent-2); font-variant-numeric: tabular-nums; }
-.pic-key { visibility: hidden; display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 0 0; font-size: .85rem; color: var(--muted); }
-[data-show="choose"] .pic-key { visibility: visible; }   /* its space is always kept, so the dots never jump */
+.pic-key { visibility: hidden; position: absolute; inset: auto 16px 12px; display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0; font-size: .85rem; color: var(--muted); }
+[data-show="choose"] .pic-key { visibility: visible; }   /* over the picture: story.js leaves it room */
 .pic-key i { display: inline-block; width: 10px; height: 10px; margin-inline-end: 6px; border-radius: 50%; }
 .pic-key .ash { background: rgb(84,66,58); }
 .pic-key .coming { background: rgb(255,95,70); }
@@ -62,3 +62,6 @@ html[data-embed] .story-jump { display: none; }
   .pic-caption { margin-bottom: 6px; }
   .pic-caption b { font-size: 1.5rem; }
 }
+
+/* The quiz step */
+.story-steps .quiz-tag { align-self: flex-start; margin: 0 0 8px; padding: 3px 12px; border-radius: 99px; background: var(--accent-2); color: var(--on-accent); font-size: .88rem; font-weight: 700; }

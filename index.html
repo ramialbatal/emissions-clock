@@ -80,10 +80,10 @@
   </script>
   <!-- Open the connection to the data source early: the numbers come from there -->
   <link rel="preconnect" href="https://ourworldindata.org" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@f8365d54feb43cc0525a4e1b3ecf6738ff18ec36/clock-core.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@e6f7377dcf1d2374e28647513930d91fbc61432d/clock-core.css">
   <link rel="stylesheet" href="css/theme.css">
   <!-- clock-core is pinned to an exact commit; to upgrade, change it here, in the CSS link above and in package.json -->
-  <script type="importmap">{ "imports": { "clock-core": "https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@f8365d54feb43cc0525a4e1b3ecf6738ff18ec36/clock-core.js" } }</script>
+  <script type="importmap">{ "imports": { "clock-core": "https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@e6f7377dcf1d2374e28647513930d91fbc61432d/clock-core.js" } }</script>
   <!-- If the page code can't load (CDN down, very old browser), show the error box instead of a spinner forever -->
   <script>
     function clockLoadFailed() {
@@ -188,13 +188,14 @@
               <b data-dots-pct></b> of them, mostly from coal, oil and gas.</p>
             <small data-i18n="s2.s">Clearing forests is counted too.</small>
           </div>
-          <div data-step="guess">
+          <div data-step="guess" data-wait>
+            <p class="quiz-tag" data-i18n="s3.quiz">Quiz: what do you think?</p>
             <h3 data-i18n="s3.h">How long will the rest last?</h3>
-            <div id="guess-ask">
-              <p data-i18n="s3.p">Suppose the world keeps releasing as much as it does today. In how many years is the last dot gone?</p>
-              <p class="story-big"><output id="guess-out" for="guess"></output></p>
+            <div class="story-ask" id="guess-ask">
+              <p data-i18n="s3.p">If the world keeps releasing as much as today, in how many years is the last dot gone? <b>Take a guess:</b> move the slider.</p>
+              <p class="story-big"><small data-i18n="s3.yours">Your guess:</small> <output id="guess-out" for="guess"></output></p>
               <input id="guess" type="range" min="2" max="30" value="15" aria-label="Your guess, in years" data-i18n-attr="aria-label:s3.aria">
-              <button type="button" id="guess-show" data-i18n="s3.show">Show the answer</button>
+              <button type="button" id="guess-show" data-i18n="s3.show">Check my answer</button>
             </div>
             <div id="guess-answer" tabindex="-1" hidden>
               <p class="story-big" id="guess-years"></p>
@@ -210,7 +211,7 @@
           </div>
           <div data-step="choose">
             <h3 data-i18n="s5.h">What if we cut it every year?</h3>
-            <p data-i18n="s5.p">You decide: starting now, how much less does the world release <b>each year</b>?</p>
+            <p data-i18n="s5.p">Your turn: move the slider. Starting now, how much less does the world release <b>each year</b>?</p>
             <p class="story-big"><output id="cut-out" for="cut"></output></p>
             <input id="cut" type="range" min="0" max="30" value="0" aria-label="Yearly cut, in percent" data-i18n-attr="aria-label:s5.aria">
             <ul class="outcomes" id="outcomes" aria-live="polite"></ul>

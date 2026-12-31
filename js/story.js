@@ -29,7 +29,7 @@ const YEARS = /** @type {RGB[]} */ ([[255, 224, 130], [255, 138, 61]]);   // one
 const WHO = /** @type {RGB[]} */ ([[255, 107, 61], [92, 190, 255], [255, 214, 90], [190, 150, 255], [150, 165, 160]]);
 
 const BURN_SECONDS = 7;   // time to replay the years since the Paris Agreement
-const LABEL = 24;         // height kept for a group's label
+const LABEL = 21;         // height kept for a group's label
 
 /**
  * Place groups of dots in rows, from the top, as large as fits the box.
@@ -56,12 +56,13 @@ export function layoutDots(groups, w, h, largest = 40) {
 
 /**
  * Draw the story's picture and return what the page can change in it.
- * @param {HTMLElement} picture  the .story-picture: a [data-pic-num], a [data-pic-note] and a canvas
+ * @param {HTMLElement} picture  the .story-picture: a [data-pic-num], a [data-pic-note], a canvas and a .pic-key
  * @param {StoryData} data
  */
 export function storyPicture(picture, { m, since, now, who }) {
   const canvas = /** @type {HTMLCanvasElement} */ (picture.querySelector("canvas"));
   const ctx = /** @type {CanvasRenderingContext2D} */ (canvas.getContext("2d"));
+  const key = /** @type {HTMLElement} */ (picture.querySelector(".pic-key"));
   const num = picture.querySelector("[data-pic-num]"), note = picture.querySelector("[data-pic-note]");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const billions = (/** @type {number} */ tonnes) => Math.round(tonnes / 1e9);
@@ -97,7 +98,7 @@ export function storyPicture(picture, { m, since, now, who }) {
       const end = used + stillToCome(m.rate, cut) / 1e9;
       colour = (i) => (i < used ? ASH : i < end ? COMING : SAVED);
     }
-    const L = layoutDots(groups, w, h);
+    const L = layoutDots(groups, w, step === "choose" ? h - key.offsetHeight - 8 : h);
     labels = L.labels;
     goals = dots.map((d, i) => {
       const p = L.dots[i];

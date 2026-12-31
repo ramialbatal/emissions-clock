@@ -332,6 +332,7 @@ const startStory = C.once(async () => {
     $("guess-years").textContent = t("story.about", { n: fmt[1].format(first.years) });
     $("guess-comment").textContent = `${t("story.said", { n: guess.value })} ${guessComment(guess.valueAsNumber, first.years)}`;
     $("guess-ask").hidden = true;
+    box.querySelector("[data-wait]")?.removeAttribute("data-wait");   // "Continue" may show now
     $("guess-answer").hidden = false;
     $("guess-answer").focus({ preventScroll: true });   // the button is gone: keep the keyboard's place
     picture.reveal();
@@ -354,9 +355,8 @@ const startStory = C.once(async () => {
 
   box.hidden = false;
   $("story-jump").hidden = false;
-  $("story-jump").addEventListener("click", () => box.scrollIntoView(
-    { behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
-  C.startStory(box.querySelector(".story"), picture.show);
+  const { begin } = C.startStory(box.querySelector(".story"), picture.show);
+  $("story-jump").addEventListener("click", begin);
 });
 
 // ---- Boot and gas switching ---------------------------------------------------------------
