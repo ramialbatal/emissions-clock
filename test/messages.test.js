@@ -49,7 +49,7 @@ test("guessComment: close within a year, compared with the answer as displayed",
   assert.equal(guessComment(4, 2.96), "Very close!");   // shown as 3.0
 });
 
-test("limitOutcome: passed around a year, or not", () => {
-  assert.deepEqual(limitOutcome(3.4, 2026.9), { tone: "bad", label: "Yes, around 2030" });
-  assert.deepEqual(limitOutcome(Infinity, 2026.9), { tone: "ok", label: "We can stay below it" });
+test("limitOutcome: green when we can stay below the limit, red when we cannot", () => {
+  assert.deepEqual(limitOutcome(3.4), { tone: "bad", label: "No, out of reach" });
+  assert.deepEqual(limitOutcome(Infinity), { tone: "ok", label: "Yes" });
 });

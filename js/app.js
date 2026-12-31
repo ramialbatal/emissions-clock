@@ -345,7 +345,7 @@ const startStory = C.once(async () => {
     const yearly = cut.valueAsNumber / 100;
     $("cut-out").textContent = C.pct(cut.valueAsNumber, 0);
     $("outcomes").innerHTML = m.bars.map((b) => {
-      const o = limitOutcome(yearsUntilUsed(b.at(now).left, m.rate, yearly), now);
+      const o = limitOutcome(yearsUntilUsed(b.at(now).left, m.rate, yearly));
       return `<li><b>${escapeHtml(b.label)}</b>${C.badge(o.tone, o.label)}</li>`;
     }).join("");
     picture.setCut(yearly);

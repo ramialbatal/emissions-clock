@@ -89,13 +89,10 @@ export function guessComment(guess, years) {
 }
 
 /**
- * What happens to one warming limit under a yearly cut.
+ * Can the world stay below one warming limit, with a yearly cut?
  * @param {number} years  years until its budget is used up (Infinity: never)
- * @param {number} now    today, in fractional years
  * @returns {{ tone: Tone, label: string }}
  */
-export function limitOutcome(years, now) {
-  return Number.isFinite(years)
-    ? { tone: "bad", label: t("msg.limit.passed", { year: Math.floor(now + years) }) }
-    : { tone: "ok", label: t("msg.limit.kept") };
+export function limitOutcome(years) {
+  return Number.isFinite(years) ? { tone: "bad", label: t("msg.limit.passed") } : { tone: "ok", label: t("msg.limit.kept") };
 }
