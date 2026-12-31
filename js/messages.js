@@ -4,9 +4,8 @@
  * Every message has a tone ("ok", "warn" or "bad": green, amber or red), a short title and, where useful, one
  * sentence. Keep them short, concrete and free of jargon; numbers and method details belong behind "More".
  */
-import { shown, shownSign, fmt, pct, message, t, addStrings } from "clock-core";
+import { shown, shownSign, fmt, pct, message, t, addStrings, isRtl } from "clock-core";
 import en from "./i18n/en.js";
-import { yearsToFall } from "./model.js";
 
 addStrings("en", en);   // the English words; app.js adds the visitor's language on top
 
@@ -90,21 +89,18 @@ export function guessComment(guess, years) {
 }
 
 /**
- * Can the world stay below one warming limit, with a yearly cut?
- * @param {number} years  years until its budget is used up (Infinity: never)
- * @returns {{ tone: Tone, label: string }}
- */
-export function limitOutcome(years) {
-  return Number.isFinite(years) ? { tone: "bad", label: t("msg.limit.passed") } : { tone: "ok", label: t("msg.limit.kept") };
-}
-
-/**
- * When emissions would be cut in half, and by 90%, with a yearly cut.
- * @param {number} cut  0.05 = 5% less every year
+ * Where warming ends up with a yearly cut: the lowest limit the world could stay below, and the one it would pass.
+ * @param {{ label: string, years: number }[]} limits  lowest first; years until each budget is used up (Infinity: never)
  * @param {number} now  today, in fractional years
+ * @returns {Message}
  */
-export function cutTimeline(cut, now) {
-  if (cut <= 0) return t("msg.cut.none");
-  const year = (/** @type {number} */ part) => Math.floor(now + yearsToFall(part, cut));
-  return t("msg.cut.years", { half: year(0.5), most: year(0.9) });
+export function cutResult(limits, now) {
+  const kept = limits.findIndex((l) => !Number.isFinite(l.years));
+  const passed = limits[(kept < 0 ? limits.length : kept) - 1];
+  // Keeps "1.5°C" in order inside Arabic text
+  const name = (/** @type {{ label: string }} */ l) => (isRtl() ? `\u2066${l.label}\u2069` : l.label);
+  const when = passed && { limit: name(passed), year: Math.floor(now + passed.years) };
+  if (kept < 0) return message("bad", t("msg.cut.passes", when), t("msg.cut.more"));
+  const title = t("msg.cut.below", { limit: name(limits[kept]) });
+  return kept === 0 ? message("ok", title, t("msg.cut.promise")) : message("warn", title, t("msg.cut.but", when));
 }

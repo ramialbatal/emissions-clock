@@ -1,7 +1,7 @@
 // Unit tests for the plain-language messages. Run with: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { co2Headline, methaneHeadline, budgetStatus, paceStatus, trendBadge, guessComment, limitOutcome, cutTimeline } from "../js/messages.js";
+import { co2Headline, methaneHeadline, budgetStatus, paceStatus, trendBadge, guessComment, cutResult } from "../js/messages.js";
 
 test("co2Headline: one clear answer per pace verdict", () => {
   assert.equal(co2Headline("backwards").tone, "bad");
@@ -49,12 +49,11 @@ test("guessComment: close within a year, compared with the answer as displayed",
   assert.equal(guessComment(4, 2.96), "Very close!");   // shown as 3.0
 });
 
-test("limitOutcome: green when we can stay below the limit, red when we cannot", () => {
-  assert.deepEqual(limitOutcome(3.4), { tone: "bad", label: "No, out of reach" });
-  assert.deepEqual(limitOutcome(Infinity), { tone: "ok", label: "Yes, never reached" });
-});
-
-test("cutTimeline: the years emissions are halved and down by 90%", () => {
-  assert.match(cutTimeline(0.5, 2027), /in half around 2028, and by 90% around 2030/);   // 1 and 3.3 years
-  assert.match(cutTimeline(0, 2027), /Without cuts/);
+test("cutResult: one result, from passing every limit to keeping the lowest", () => {
+  const at = (/** @type {number[]} */ ...years) => cutResult(years.map((y, i) => ({ label: ["1.5°C", "1.7°C", "2°C"][i], years: y })), 2026.9);
+  const never = Infinity;
+  assert.deepEqual([at(3.4, 11.9, 24).tone, at(3.4, 11.9, 24).title], ["bad", "Warming passes 2°C around 2050"]);
+  const mid = at(3.4, 20.5, never);
+  assert.deepEqual([mid.tone, mid.title, mid.text], ["warn", "Warming could stay below 2°C", "But it would pass 1.7°C around 2047."]);
+  assert.deepEqual([at(never, never, never).tone, at(never, never, never).title], ["ok", "Warming could stay below 1.5°C"]);
 });
