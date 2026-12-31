@@ -90,7 +90,8 @@ export function guessComment(guess, years) {
 
 /**
  * Where warming ends up with a yearly cut: the lowest limit the world could stay below, and the one it would pass.
- * @param {{ label: string, years: number }[]} limits  lowest first; years until each budget is used up (Infinity: never)
+ * @param {{ label: string, years: number, uncut: number }[]} limits  lowest first; years until each budget is used up
+ *   with the yearly cut (Infinity: never) and with no cuts
  * @param {number} now  today, in fractional years
  * @returns {Message}
  */
@@ -100,7 +101,11 @@ export function cutResult(limits, now) {
   // Keeps "1.5°C" in order inside Arabic text
   const name = (/** @type {{ label: string }} */ l) => (isRtl() ? `\u2066${l.label}\u2069` : l.label);
   const when = passed && { limit: name(passed), year: Math.floor(now + passed.years) };
-  if (kept < 0) return message("bad", t("msg.cut.passes", when), t("msg.cut.more"));
+  if (kept < 0) {
+    // Compare the years as displayed, so the card adds up
+    const later = when.year - Math.floor(now + passed.uncut);
+    return message("bad", t("msg.cut.passes", when), later > 0 ? t("msg.cut.later", { n: later }) : t("msg.cut.start"));
+  }
   const title = t("msg.cut.below", { limit: name(limits[kept]) });
   return kept === 0 ? message("ok", title, t("msg.cut.promise")) : message("warn", title, t("msg.cut.but", when));
 }

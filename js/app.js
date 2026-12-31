@@ -344,7 +344,10 @@ const startStory = C.once(async () => {
   const showCut = () => {
     const yearly = cut.valueAsNumber / 100;
     $("cut-out").textContent = C.pct(cut.valueAsNumber, 0);
-    const result = cutResult(m.bars.map((b) => ({ label: b.label, years: yearsUntilUsed(b.at(now).left, m.rate, yearly) })), now);
+    const result = cutResult(m.bars.map((b) => {
+      const { left } = b.at(now);
+      return { label: b.label, years: yearsUntilUsed(left, m.rate, yearly), uncut: yearsUntilUsed(left, m.rate, 0) };
+    }), now);
     $("cut-result").dataset.tone = result.tone;
     $("cut-title").textContent = `${result.icon} ${result.title}`;
     $("cut-text").textContent = result.text ?? "";

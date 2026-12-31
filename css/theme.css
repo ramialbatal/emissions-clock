@@ -56,8 +56,10 @@ html[data-embed] .story-jump { display: none; }
 .pic-key .coming { background: rgb(255,95,70); }
 .pic-key .saved { background: rgb(79,209,139); }
 #cut-result { margin: 12px 0 16px; }
-.story-steps #cut-title { margin: 0 0 6px; font-size: 1.3rem; color: var(--text); }
+.story-steps #cut-title { margin: 0 0 6px; font-size: clamp(1rem, 4.8vw, 1.3rem); color: var(--text); }
 .story-steps #cut-text { margin: 0; }
+/* Small tablets: the column is narrow, keep the result on one line */
+@media (min-width: 761px) and (max-width: 1000px) { .story-steps #cut-title { font-size: 0.95rem; } }
 @media (max-width: 760px) {
   .pic-caption { margin-bottom: 6px; }
   .pic-caption b { font-size: 1.5rem; }
