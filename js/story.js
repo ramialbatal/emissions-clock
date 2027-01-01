@@ -5,7 +5,7 @@
  * cut would save. The words are in index.html, the calculations in model.js; clock-core's startStory says which step
  * is being read. The canvas sleeps as soon as the dots have settled.
  */
-import { fmt, isRtl, pct, setText, t } from "clock-core";
+import { fmt, isRtl, setText, t } from "clock-core";
 import { stillToCome } from "./model.js";
 
 /** @typedef {[number, number, number]} RGB */
@@ -111,13 +111,11 @@ export function storyPicture(picture, { m, since, now, who }) {
 
   /** The number and the few words above the dots. */
   function caption() {
+    if (step === "choose") return;   // hidden: the page shows the chosen cut right above its slider
     const left = total - (step === "promise" ? 0 : step === "spent" ? usedAt(year) : used);
     if (step === "who") {
       setText(num, fmt[0].format(who.reduce((s, g) => s + g.dots, 0)));
       setText(note, t("story.pic.year", { year: Math.floor(now) }));
-    } else if (step === "choose") {
-      setText(num, pct(cut * 100, 0));
-      setText(note, t("story.pic.cut"));
     } else {
       setText(num, fmt[0].format(left));
       setText(note, step === "spent" ? t("story.pic.leftIn", { year: Math.floor(Math.min(year, now)) }) : t("story.pic.left"));

@@ -186,7 +186,7 @@ export default {
   "s4.p": "China es quien más emite, pero también tiene mucha más población que la mayoría de los países. Míralo por persona: <b>una persona en Estados Unidos</b> emite más o menos tanto como <b><span data-us-india></span> personas en la India</b>.",
   "s4.s": "CO₂ de este año procedente del carbón, el petróleo, el gas y el cemento, contado donde se emite, no donde se compran los productos.",
   "s5.h": "¿Y si lo reducimos cada año?",
-  "s5.p": "Mueve el control: ¿cuánto CO₂ menos <b>cada año</b>, desde ahora?",
+  "s5.p": "Mueve el control para elegir cuánto:",
   "s5.aria": "Reducción anual, en porcentaje",
   "s5.fall": "En 2020, cuando la pandemia paró gran parte del mundo, las emisiones bajaron alrededor de un <span data-fall-2020></span>.",
   "s5.s": "Estos límites no son precipicios: cada punto que no llega al aire significa menos calentamiento.",

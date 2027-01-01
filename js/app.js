@@ -352,7 +352,8 @@ const startStory = C.once(async () => {
   const cut = /** @type {HTMLInputElement} */ ($("cut"));
   const showCut = () => {
     const yearly = cut.valueAsNumber / 100;
-    cut.setAttribute("aria-valuetext", C.pct(cut.valueAsNumber, 0));   // the picture shows it large
+    $("cut-out").textContent = C.pct(cut.valueAsNumber, 0);
+    cut.setAttribute("aria-valuetext", C.pct(cut.valueAsNumber, 0));
     const result = cutResult(m.bars.map((b) => {
       const { left } = b.at(now);
       return { label: b.label, years: yearsUntilUsed(left, m.rate, yearly), uncut: yearsUntilUsed(left, m.rate, 0) };

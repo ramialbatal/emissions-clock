@@ -186,7 +186,7 @@ export default {
   "s4.p": "La Chine rejette le plus, mais elle est aussi bien plus peuplée que la plupart des pays. Regardons par personne : <b>un habitant des États-Unis</b> rejette à peu près autant que <b><span data-us-india></span> habitants de l’Inde</b>.",
   "s4.s": "CO₂ de cette année issu du charbon, du pétrole, du gaz et du ciment, compté là où il est rejeté, et non là où les produits sont achetés.",
   "s5.h": "Et si on en rejetait moins ?",
-  "s5.p": "Déplacez le curseur : combien de CO₂ en moins <b>chaque année</b>, dès maintenant ?",
+  "s5.p": "Déplacez le curseur pour choisir :",
   "s5.aria": "Baisse annuelle, en pourcentage",
   "s5.fall": "En 2020, quand la pandémie a mis une grande partie du monde à l’arrêt, les émissions ont baissé d’environ <span data-fall-2020></span>.",
   "s5.s": "Ces limites ne sont pas des précipices : chaque point qui ne part pas dans l’air, c’est un peu moins de réchauffement.",
