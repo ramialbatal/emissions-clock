@@ -49,8 +49,8 @@ test("cutResult: one result, from passing every limit to keeping the lowest", ()
   assert.equal(at(3.6, 14.5, 42).text, "With no cuts, it would be around 2050. Cut more to avoid it.");
   assert.equal(at(3.6, 14.5, 42).title, "We pass 2°C around 2070");     // 2068: too far away to be exact
   const close = at(3.7, 15, 76.5);     // 2103: too close to call
-  assert.deepEqual([close.tone, close.title, close.text], ["warn", "We end up at about 2°C", "By 2100 we would release very little, but every year until then adds up."]);
-  assert.equal(at(3.5, 80, never).text, "We would end up at about 1.7°C.");
+  assert.deepEqual([close.tone, close.title, close.text], ["warn", "About 2°C by 2100", "Then warming nearly stops, but it stays this hot for centuries."]);
+  assert.equal(at(3.5, 80, never).text, "We would reach about 1.7°C by 2100.");
   const mid = at(3.4, 20.5, never);
   assert.deepEqual([mid.tone, mid.title, mid.text], ["warn", "We could stay below 2°C", "But we would pass 1.7°C around 2047."]);
   assert.deepEqual([at(never, never, never).tone, at(never, never, never).title], ["ok", "We could stay below 1.5°C"]);

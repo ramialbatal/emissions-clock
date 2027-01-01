@@ -94,7 +94,7 @@ export function cutResult(limits, now) {
   const soft = (/** @type {number} */ years) => farYear(Math.floor(now + years), now);
   const far = passed && soft(passed.years), when = passed && { limit: name(passed), year: far.year };
   if (kept < 0) {
-    if (far.late) return message("warn", t("msg.cut.about", when), t("msg.cut.addsUp"));
+    if (far.late) return message("warn", t("msg.cut.about", when), t("msg.cut.lasts"));
     const uncut = soft(passed.uncut).year;   // compare the years as displayed, so the card adds up
     return message("bad", t("msg.cut.passes", when), when.year > uncut ? t("msg.cut.later", { year: uncut }) : t("msg.cut.start"));
   }

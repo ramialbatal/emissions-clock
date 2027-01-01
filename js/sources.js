@@ -19,7 +19,9 @@ export default [
   { key: "budget", links: [budget] },
   { key: "track", links: [
     { name: "IPCC 2023, Summary for Policymakers, table SPM.1", url: "https://www.ipcc.ch/report/ar6/syr/downloads/report/IPCC_AR6_SYR_SPM.pdf" }] },
-  { key: "cut", links: [calculation, budget] },
+  { key: "cut", links: [calculation, budget,
+    { name: "IPCC 2018, A.2 (how long warming lasts)", url: "https://www.ipcc.ch/site/assets/uploads/sites/2/2022/06/SPM_version_report_LR.pdf" },
+    { name: "IPCC 2021, D.1.6 (how it could be undone)", url: "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf" }] },
   { key: "who", links: [budget, { name: "Our World in Data", url: "https://ourworldindata.org/grapher/co-emissions-per-capita" }] },
   { key: "gases", links: [
     { name: "IPCC 2021, chapter 7", url: "https://doi.org/10.1017/9781009157896.009" },
