@@ -89,13 +89,15 @@ export function cutResult(limits, now) {
   const passed = limits[(kept < 0 ? limits.length : kept) - 1];
   // Keeps "1.5°C" in order inside Arabic text
   const name = (/** @type {{ label: string }} */ l) => (isRtl() ? `\u2066${l.label}\u2069` : l.label);
-  // Nobody can give the exact year of something decades away: round it, and stop counting at 2100
+  // Nobody can give the exact year of something decades away, so it is rounded. A limit passed only after 2100 is passed
+  // by a hair, with yearly emissions close to zero: far too close to call, so we say "about" that limit, not that we pass it.
   const soft = (/** @type {number} */ years) => farYear(Math.floor(now + years), now);
-  const far = passed && soft(passed.years), when = passed && { limit: name(passed), year: far.year }, late = far?.late ? "Late" : "";
+  const far = passed && soft(passed.years), when = passed && { limit: name(passed), year: far.year };
   if (kept < 0) {
+    if (far.late) return message("warn", t("msg.cut.about", when), t("msg.cut.addsUp"));
     const uncut = soft(passed.uncut).year;   // compare the years as displayed, so the card adds up
-    return message("bad", t(`msg.cut.passes${late}`, when), when.year > uncut ? t("msg.cut.later", { year: uncut }) : t("msg.cut.start"));
+    return message("bad", t("msg.cut.passes", when), when.year > uncut ? t("msg.cut.later", { year: uncut }) : t("msg.cut.start"));
   }
   const title = t("msg.cut.below", { limit: name(limits[kept]) });
-  return kept === 0 ? message("ok", title, t("msg.cut.promise")) : message("warn", title, t(`msg.cut.but${late}`, when));
+  return kept === 0 ? message("ok", title, t("msg.cut.promise")) : message("warn", title, t(far.late ? "msg.cut.butAbout" : "msg.cut.but", when));
 }
