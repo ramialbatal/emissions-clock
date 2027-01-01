@@ -26,20 +26,14 @@ export default {
   "msg.ch4.up.x": "Methane traps a lot of heat. Cutting it is the fastest way to slow warming, but it keeps going up.",
 
   // Carbon budget and pace cards (messages.js)
-  "msg.budget.none": "Nothing left at today's pace",
-  "msg.budget.left": "About {years} years left at today's pace",
-  "msg.budget.usedUp": "Used up",
-  "msg.budget.almost": "Almost used up",
-  "msg.budget.running": "Running out",
-  "msg.budget.room": "Some room left",
-  "msg.pace.should": "They should be {pct} lower than in {year} by now.",
+  "msg.pace.should": "To keep {limit} within reach, they should be {pct} lower than in {year} by now.",
   "msg.pace.higher": "They're {pct} higher.",
   "msg.pace.lower": "They're {pct} lower.",
   "msg.pace.same": "They're about the same.",
   "msg.pace.onTrack": "Yes, fast enough",
   "msg.pace.close": "Almost fast enough",
   "msg.pace.offTrack": "Falling, too slowly",
-  "msg.pace.backwards": "No, still rising",
+  "msg.pace.backwards": "No, emissions are still rising",
   "msg.badge.up": "▲ Rising",
   "msg.badge.down": "▼ Falling",
   "msg.badge.flat": "● Steady",
@@ -64,9 +58,7 @@ export default {
   "a.used": "{pct} used",
   "a.usedUp": "Used up.",
   "a.runsOut": "Runs out in about {years} years ({year}) at today's rate.",
-  "a.safer": "Safer limit: {limit} of warming",
-  "a.upper": "Upper limit: {limit} of warming",
-  "a.fastEnough": "Are emissions falling fast enough?",
+  "a.goalLabel": "Goal: keep warming to {limit}",
 
   // "What can I do?" (js/actions.js)
   "act.travel.t": "Travel lighter",

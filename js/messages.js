@@ -36,29 +36,16 @@ export function methaneHeadline(growth) {
 }
 
 /**
- * Status of a carbon budget (how much CO₂ is left before a warming limit), from the years left at today's pace.
- * @param {number} years  years left, as from the model
- * @returns {Message}
- */
-export function budgetStatus(years) {
-  const y = shown(years, 1);
-  const left = y <= 0 ? t("msg.budget.none") : t("msg.budget.left", { years: fmt[1].format(y) });
-  if (y <= 0) return message("bad", t("msg.budget.usedUp"), left);
-  if (y < 5) return message("bad", t("msg.budget.almost"), left);
-  if (y < 15) return message("warn", t("msg.budget.running"), left);
-  return message("warn", t("msg.budget.room"), left);
-}
-
-/**
  * "Are emissions falling fast enough?", from the Paris pace check.
  * @param {PaceKey} pace      verdict key from the model
  * @param {number} actualCh   change since the base year, % as displayed (2.8 = 2.8% higher)
  * @param {number} neededCh   where it should be by now, % as displayed (-31 = 31% lower)
  * @param {number} baseYear
+ * @param {string} limit      the warming limit, e.g. "1.5°C"
  * @returns {Message}
  */
-export function paceStatus(pace, actualCh, neededCh, baseYear) {
-  const should = t("msg.pace.should", { pct: pct(Math.abs(neededCh), 0), year: baseYear });
+export function paceStatus(pace, actualCh, neededCh, baseYear, limit) {
+  const should = t("msg.pace.should", { pct: pct(Math.abs(neededCh), 0), year: baseYear, limit });
   const actual = actualCh > 0 ? t("msg.pace.higher", { pct: pct(actualCh, 1) })
     : actualCh < 0 ? t("msg.pace.lower", { pct: pct(-actualCh, 1) }) : t("msg.pace.same");
   const text = `${should} ${actual}`;

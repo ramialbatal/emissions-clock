@@ -170,7 +170,7 @@ export function storyPicture(picture, { m, since, now, who }) {
     w = canvas.clientWidth; h = canvas.clientHeight;
     dpr = Math.min(devicePixelRatio || 1, 2);
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    if (!w || !h) return;   // hidden: the methane view
+    if (!w || !h) return;   // the story is closed
     aim();
     for (const [i, d] of dots.entries()) Object.assign(d, goals[i], { c: [...goals[i].c] });   // no flying dots after a resize
     paint();   // at once: resizing a canvas clears it
