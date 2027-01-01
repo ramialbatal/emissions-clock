@@ -101,7 +101,7 @@ export default {
   "from.cut.t": "The year we pass a limit",
   "from.cut.x": "Simple arithmetic, not a forecast: we take the same share off every year and see when the amount left runs out. A small change moves the date by decades, so we round years that are far away.",
   "from.who.t": "Who releases it",
-  "from.who.x": "Counted where the CO₂ is released, from coal, oil, gas and cement. In 2025: about 14.5 tonnes per person in the United States, 8.8 in China, 2.2 in India, and 4.7 on average in the world.",
+  "from.who.x": "Counted where the CO₂ is released, from coal, oil, gas and cement. In 2025: about 14.5 tonnes per person in the United States, 8.8 in China, 2.2 in India, and 4.7 on average in the world. The Global Carbon Budget gives a world total of 38.4 billion tonnes for 2025, not 39, because it takes off the CO₂ that old cement slowly absorbs. We count everything that is released.",
   "from.gases.t": "How CO₂ and methane warm the planet",
   "from.gases.x": "Well established by UN climate scientists (IPCC). Over its first 20 years, a tonne of methane traps about 80 times more heat than a tonne of CO₂, but it lasts only about 12 years. Some of the CO₂ stays for more than a thousand.",
   "from.car.t": "The cars",

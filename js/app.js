@@ -341,6 +341,7 @@ const startStory = C.once(async () => {
   const world = data.total[CFG.world];
   const whoYear = Math.max(...Object.keys(world).map(Number));
   C.fill("who-year", whoYear);
+  C.fill("who-total", fmt[0].format(dots(series[whoYear])));   // with land-use change: the number people see elsewhere
   C.fill("dots-total", fmt[0].format(dots(m.bars[0].total)));
   C.fill("dots-used", fmt[0].format(dots(first.used)));
   C.fill("dots-pct", C.pct(first.pct, 0));
