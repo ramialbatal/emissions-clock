@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * Emissions Clock: the story's picture. One small cloud (a "dot" in the code) is one billion tonnes of CO₂, in every step: the clouds we could
+ * Emissions Clock: the story's picture. One little factory (a "dot" in the code) stands for one billion tonnes of CO₂, in every step: the ones we could
  * release after the Paris Agreement burn away year by year, then show who released the last published year's, then what a yearly
  * cut would save. The words are in index.html, the calculations in model.js; clock-core's startStory says which step
  * is being read. The canvas sleeps as soon as the dots have settled.
@@ -30,13 +30,9 @@ const YEARS = /** @type {RGB[]} */ ([[255, 224, 130], [255, 138, 61]]);   // one
 const WHO = /** @type {RGB[]} */ ([[255, 107, 61], [92, 190, 255], [255, 214, 90], [190, 150, 255], [150, 165, 160]]);
 
 const BURN_SECONDS = 7;   // time to replay the years since the Paris Agreement
-/** A puffy cloud around 0, 0, about 1.9 wide. Made on first use: the tests have no canvas. @returns {Path2D} */
-function cloud() {
-  const p = new Path2D();
-  for (const [x, y, r] of [[-0.52, 0.22, 0.43], [-0.1, -0.2, 0.55], [0.5, 0.16, 0.49]]) { p.moveTo(x + r, y); p.arc(x, y, r, 0, Math.PI * 2); }
-  p.rect(-0.52, 0.1, 1.02, 0.55);
-  return p;
-}
+/** A little factory with a tall chimney, around 0, 0. Made on first use: the tests have no canvas. */
+const factory = () => new Path2D("M-.85 .8 V-.05 L-.4 -.35 V-.05 L.05 -.35 V-.05 L.3 -.2 V-.9 H.62 V-.05 H.85 V.8 Z");
+
 const LABEL = 21;         // height kept for a group's label
 
 /**
@@ -106,7 +102,8 @@ export function storyPicture(picture, { m, since, now, who, whoYear }) {
       const end = used + stillToCome(m.rate, cut) / 1e9;
       colour = (i) => (i < used ? ASH : i < end ? COMING : SAVED);
     }
-    const L = layoutDots(groups, w, step === "choose" ? h - key.offsetHeight - 8 : h);
+    const row = step === "who" ? w / Math.max(...groups.map((g) => g.dots)) - 0.1 : 40;   // a country stays on one line
+    const L = layoutDots(groups, w, step === "choose" ? h - key.offsetHeight - 8 : h, Math.min(40, row));
     labels = L.labels;
     goals = dots.map((d, i) => {
       const p = L.dots[i];
@@ -155,7 +152,7 @@ export function storyPicture(picture, { m, since, now, who, whoYear }) {
     if (!frame) last = 0;   // asleep: the next move starts its own clock
   }
 
-  const shape = cloud();
+  const shape = factory();
 
   function paint() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -164,7 +161,7 @@ export function storyPicture(picture, { m, since, now, who, whoYear }) {
       if (d.a < 0.02 || d.r < 0.2) continue;
       ctx.globalAlpha = d.a;
       ctx.fillStyle = `rgb(${d.c.map(Math.round).join()})`;
-      const size = d.r * 1.15 * dpr;
+      const size = d.r * 1.28 * dpr;
       ctx.setTransform(size, 0, 0, size, d.x * dpr, d.y * dpr);
       ctx.fill(shape);
     }

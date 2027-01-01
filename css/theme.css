@@ -51,6 +51,9 @@ body[data-gas="co2"] .ch4-only, body[data-gas="ch4"] .co2-only { display: none; 
 .pic-key .ash { background: rgb(92,84,82); }
 .pic-key .coming { background: rgb(255,95,70); }
 .pic-key .saved { background: rgb(79,209,139); }
+@media (orientation: portrait) and (min-height: 700px) {   /* room for larger little factories, except above the slider */
+  dialog.story[open]:not(:has([data-show="choose"])) { grid-template-rows: auto minmax(130px, 43dvh) minmax(min-content, 1fr) auto; }
+}
 [data-show="choose"] .pic-caption { display: none; }   /* the chosen cut stands right above its slider instead */
 .story-steps .cut-now { display: flex; align-items: baseline; gap: 10px; font-size: 1.15rem; color: var(--text); }
 .cut-now output { font-size: 2.5rem; font-weight: 800; line-height: 1.05; color: var(--accent-2); font-variant-numeric: tabular-nums; }
