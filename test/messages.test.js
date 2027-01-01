@@ -5,7 +5,7 @@ import { co2Headline, methaneHeadline, paceStatus, trendBadge, guessComment, cut
 
 test("co2Headline: one clear answer per pace verdict", () => {
   assert.equal(co2Headline("backwards").tone, "bad");
-  assert.equal(co2Headline("backwards").title, "We're heading the wrong way");
+  assert.equal(co2Headline("backwards").title, "Going the wrong way");
   assert.equal(co2Headline("offTrack").tone, "warn");
   assert.equal(co2Headline("close").title, "Almost on track");
   assert.equal(co2Headline("onTrack").tone, "ok");
@@ -14,7 +14,7 @@ test("co2Headline: one clear answer per pace verdict", () => {
 test("methaneHeadline follows the trend as displayed", () => {
   assert.equal(methaneHeadline(0.012).tone, "bad");
   assert.equal(methaneHeadline(-0.012).tone, "ok");
-  assert.equal(methaneHeadline(0.0004).title, "Methane isn't falling yet");   // +0.04% shows as 0.0%
+  assert.equal(methaneHeadline(0.0004).title, "Methane isn't falling");   // +0.04% shows as 0.0%
 });
 
 test("paceStatus says what should have happened and what did", () => {

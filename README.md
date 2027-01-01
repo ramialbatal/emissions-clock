@@ -48,6 +48,10 @@ across the year, so the counters show year-to-date emissions ticking in real tim
 The page opens as slides: a cover with the answer and the live number, the story, then "All the numbers" (goal, countries
 and method). clock-core's `startDeck` and `startStory` run them.
 
+The small picture on the cover compares two lines: the world's CO₂ emissions since 2010 (land use included, this year
+estimated), and a straight path from 2019 to the 48% cut by 2030 that keeps 1.5°C within reach (`budget.paris` in
+`js/config.js`).
+
 "How did we get here?" explains the CO₂ view in five short steps (`js/story.js`, one slide each). One
 dot is one billion tonnes in every step: the budget for 1.5°C left at the Paris Agreement, the years since then burning
 through it, a guess at how long the rest lasts, who releases this year's dots, and a slider to try a yearly cut. Every

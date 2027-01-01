@@ -130,6 +130,24 @@ function answerFor(key, worldGrowth) {
 // ---- Page ------------------------------------------------------------------------------
 const T0 = Date.now();   // page-open time, shared by both gases
 
+/** @type {ReturnType<typeof budgetModel> | null} */
+let budget = null;   // once the budget data arrives
+
+/**
+ * The picture in the answer. CO₂: every year's emissions and the path of the Paris promise. Methane: its own line.
+ * @param {GasKey} key @param {C.Series} series  the world's emissions of this gas
+ */
+function answerChart(key, series) {
+  const from = CFG.chartFrom, P = CFG.budget.paris;
+  if (key === "co2") {
+    if (!budget) return "";
+    return C.promiseChart({ from, to: P.target, now: YEAR, real: [...budget.history.filter(([y]) => y >= from), [YEAR, budget.rate]],
+      promise: [[P.base, budget.pace.base], [P.target, budget.pace.base * (1 - P.cut)]] });
+  }
+  const years = Object.keys(series).map(Number).filter((y) => y >= from);
+  return C.promiseChart({ from, to: years[years.length - 1], real: years.map((y) => [y, series[y]]) });
+}
+
 /** @param {GasData} data @param {GasKey} gasKey */
 function render(data, gasKey) {
   const gas = CFG.gases[gasKey];
@@ -148,7 +166,7 @@ function render(data, gasKey) {
   C.fill("latest", world.lastYear);
   C.fill("first", world.years[0]);
   C.fill("trend-from", world.trendFrom);
-  showAnswer(answerFor(/** @type {GasKey} */ (document.body.dataset.gas ?? CFG.defaultGas), world.growth));
+  showAnswer(answerFor(/** @type {GasKey} */ (document.body.dataset.gas ?? CFG.defaultGas), world.growth), answerChart(gasKey, data.total[CFG.world]));
   $("world-rate").textContent = fmt[0].format(wRate);
   $("world-cars").textContent = fmt[0].format(wRate / CFG.carTonnes);
   $("world-annual").textContent = fmt[2].format(world.annual / 1e9);
@@ -252,7 +270,8 @@ function renderBudget(series) {
   C.showVerdict($("pace-verdict"), pace.verdict);
   renderStatusCards(m);
   paceKey = pace.verdict.key;
-  if (document.body.dataset.gas === "co2") showAnswer(co2Headline(paceKey));
+  budget = m;
+  if (document.body.dataset.gas === "co2") showAnswer(co2Headline(paceKey), answerChart("co2", series));
   const span = Math.max(pace.base * 1.15, m.rate);
   $("pace-bar-actual").style.width = (m.rate / span) * 100 + "%";
   $("pace-bar-needed").style.insetInlineStart = (pace.needed / span) * 100 + "%";   // mirrors in right-to-left pages

@@ -84,6 +84,8 @@ export function budgetModel(totalCo2, B, trendYears, maxGrowth = Infinity, year 
   const actualCh = shown((rate / base - 1) * 100, 1);
   return {
     cum, rate, bars,
+    /** Official years before this one, as [year, tonnes] @type {[number, number][]} */
+    history: p.years.filter((y) => y < year).map((y) => [y, totalCo2[y]]),
     pace: { base, needed: base * (1 + neededCh / 100), actualCh, neededCh, verdict: verdict(actualCh, neededCh) }
   };
 }

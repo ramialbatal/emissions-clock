@@ -22,7 +22,7 @@
  * @typedef {{ label: string, gt: number }} Threshold
  * @typedef {{ chart: string, column: string, from: number, since: number, thresholds: Threshold[],
  *   source: string, sourceUrl: string, paris: { base: number, target: number, cut: number } }} Budget
- * @typedef {{ apiBase: string, gases: Record<"co2" | "ch4", Gas>, budget: Budget, defaultGas: "co2" | "ch4", carTonnes: number,
+ * @typedef {{ apiBase: string, gases: Record<"co2" | "ch4", Gas>, budget: Budget, defaultGas: "co2" | "ch4", carTonnes: number, chartFrom: number,
  *   historyFrom: number, trendYears: number, maxGrowth: number, world: string, countries: Country[] }} Config
  */
 
@@ -58,6 +58,7 @@ export default {
   // remaining budgets (50% likelihood) of 150, 510 and 1035 GtCO2 for 1.5, 1.7 and 2 degrees,
   // counted from the start of 2027 (the convention of each yearly edition).
   // Used = total CO2 (fossil + land-use change) since the Paris Agreement year.
+  chartFrom: 2010,   // first year of the small picture in the answer
   budget: {
     chart: "annual-co2-including-land-use", column: "emissions_total_including_land_use_change",
     from: 2027,
