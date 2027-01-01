@@ -21,8 +21,8 @@
  * @typedef {{ code: string, flag: string, name?: string, partOf?: string }} Country
  * @typedef {{ label: string, gt: number }} Threshold
  * @typedef {{ chart: string, column: string, from: number, since: number, thresholds: Threshold[],
- *   source: string, sourceUrl: string, paris: { base: number, target: number, cut: number } }} Budget
- * @typedef {{ apiBase: string, gases: Record<"co2" | "ch4", Gas>, budget: Budget, defaultGas: "co2" | "ch4", carTonnes: number,
+ *   source: string, sourceUrl: string, figuresUrl: string, paris: { base: number, target: number, cut: number } }} Budget
+ * @typedef {{ apiBase: string, gases: Record<"co2" | "ch4", Gas>, budget: Budget, defaultGas: "co2" | "ch4", carTonnes: number, chartFrom: number,
  *   historyFrom: number, trendYears: number, maxGrowth: number, world: string, countries: Country[] }} Config
  */
 
@@ -52,12 +52,13 @@ export default {
     }
   },
   // UPDATE EVERY NOVEMBER: when the Global Carbon Project publishes its new edition, change `thresholds` (gt),
-  // `from` (start of the year after the edition), `source`, `sourceUrl` and this comment's figures below,
+  // `from` (start of the year after the edition), `source`, `sourceUrl`, `figuresUrl` and this comment's figures below,
   // plus the edition named in README.md.
   // Carbon budget bars (CO2 view). Figures from the Global Carbon Budget 2026 key messages:
   // remaining budgets (50% likelihood) of 150, 510 and 1035 GtCO2 for 1.5, 1.7 and 2 degrees,
   // counted from the start of 2027 (the convention of each yearly edition).
   // Used = total CO2 (fossil + land-use change) since the Paris Agreement year.
+  chartFrom: 2010,   // first year of the small picture in the answer
   budget: {
     chart: "annual-co2-including-land-use", column: "emissions_total_including_land_use_change",
     from: 2027,
@@ -69,6 +70,7 @@ export default {
     ],
     source: "Global Carbon Budget 2026",
     sourceUrl: "https://globalcarbonbudget.org/fossil-co2-emissions-decrease-in-2026/",
+    figuresUrl: "https://globalcarbonbudget.org/download/3694/",   // the key messages (PDF), with all three limits
     // IPCC AR6: for 1.5°C, net CO2 must fall about 48% from 2019 to 2030.
     paris: { base: 2019, target: 2030, cut: 0.48 }
   },

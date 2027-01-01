@@ -80,10 +80,10 @@
   </script>
   <!-- Open the connection to the data source early: the numbers come from there -->
   <link rel="preconnect" href="https://ourworldindata.org" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@91e6caacac7736e2b915de917c749fc3e4011465/clock-core.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@dfc9b42ca33ccd898f0d6286e41c70a0ef9569a3/clock-core.css">
   <link rel="stylesheet" href="css/theme.css">
   <!-- clock-core is pinned to an exact commit; to upgrade, change it here, in the CSS link above and in package.json -->
-  <script type="importmap">{ "imports": { "clock-core": "https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@91e6caacac7736e2b915de917c749fc3e4011465/clock-core.js" } }</script>
+  <script type="importmap">{ "imports": { "clock-core": "https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@dfc9b42ca33ccd898f0d6286e41c70a0ef9569a3/clock-core.js" } }</script>
   <!-- If the page code can't load (CDN down, very old browser), show the error box instead of a spinner forever -->
   <script>
     function clockLoadFailed() {
@@ -232,7 +232,7 @@ so far   = annual × fraction of the year elapsed (UTC)</pre>
         so its projection reaches further ahead.</p>
       <p class="co2-only" data-i18n="m.story"><strong>How the story works:</strong> its dots are the carbon budget for 1.5°C, the same one as under "Are we keeping our promise?". "Cut every year" starts from this year's emissions and takes the same share off every year, for ever. We say the world
         "could stay below" a limit if everything released from now on fits in what is left of its budget, which gives about a one in two chance of
-        staying below it. The car comparison uses <span data-car-tonnes></span> tonnes of CO₂ a year for a typical car, from the
+        staying below it. Years more than 30 years away are rounded to the nearest ten, and we stop counting at 2100. The car comparison uses <span data-car-tonnes></span> tonnes of CO₂ a year for a typical car, from the
         <a href="https://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle" rel="noopener">US Environmental Protection Agency</a>.</p>
       <p data-i18n="m.p3">Each country's "More" shows its official yearly figures from <span data-first></span> to <span data-latest></span>
         as a small chart (scaled to its own range, so compare shapes rather than heights) and a table.</p>
@@ -376,15 +376,33 @@ so far   = annual × fraction of the year elapsed (UTC)</pre>
       </div>
       <div data-step="choose">
         <h3 data-i18n="s5.h">What if we cut it every year?</h3>
-        <p data-i18n="s5.p">Move the slider: how much less CO₂ <b>each year</b>, starting now?</p>
+        <p data-i18n="s5.p">Move the slider to choose how much:</p>
+        <p class="story-big cut-now"><output id="cut-out" for="cut"></output> <span data-i18n="story.pic.cut">less every year</span></p>
         <input id="cut" type="range" min="0" max="30" value="0" aria-label="Yearly cut, in percent" data-i18n-attr="aria-label:s5.aria">
         <div class="status-card" id="cut-result" aria-live="polite">
           <p class="sc-title" id="cut-title"></p>
           <p class="sc-text" id="cut-text"></p>
         </div>
+        <p class="sure"><button type="button" class="link-btn" data-open-sure aria-haspopup="dialog" data-i18n="sure.open">How sure is this?</button></p>
         <small class="story-extra"><span data-i18n="s5.fall">In 2020, when the pandemic stopped much of the world, emissions fell by about <span data-fall-2020></span>.</span>
           <span data-i18n="s5.s">These limits are not cliffs: every dot kept out of the air means less warming.</span></small>
       </div>
+    </div>
+  </dialog>
+
+  <dialog id="sure" class="popup" aria-labelledby="sure-title">
+    <header class="sheet-head">
+      <h2 id="sure-title" data-i18n="sure.open">How sure is this?</h2>
+      <button type="button" class="close" data-close-sure aria-label="Close" data-i18n-attr="aria-label:core.close.button">×</button>
+    </header>
+    <div class="sheet">
+      <h3 data-i18n="sure.h1">Aren't we already above 2°C?</h3>
+      <p data-i18n="sure.p1">Some <b>single days</b> have been, <a href="https://climate.copernicus.eu/global-temperature-exceeds-2degc-above-pre-industrial-average-17-november" rel="noopener">the first in November 2023</a>. But the limits are about the <b>average over many years</b>, not one hot day. That average is <a href="https://climate.copernicus.eu/copernicus-2025-was-third-hottest-year-record" rel="noopener">about 1.4°C</a> today.</p>
+      <h3 data-i18n="sure.h2">Where does the year come from?</h3>
+      <p data-i18n="sure.p2">Scientists work out how much CO₂ we can still release before each limit: <b><span data-bud-top></span> billion tonnes</b> for 2°C, counted from <span data-bud-from></span> (<a data-bud-figures rel="noopener">Global Carbon Budget, PDF</a>). We start from this year's emissions, take off the share you choose every year, and see when that amount runs out.</p>
+      <h3 data-i18n="sure.h3">Is it exact?</h3>
+      <p data-i18n="sure.p3">No. It is a <b>fair estimate</b>, not a forecast. The scientists give these amounts about a one in two chance, so the real year could come sooner or later. That is why we round years that are far away.</p>
+      <button type="button" class="done" data-close-sure data-i18n="help.done">Got it</button>
     </div>
   </dialog>
 

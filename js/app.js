@@ -130,6 +130,24 @@ function answerFor(key, worldGrowth) {
 // ---- Page ------------------------------------------------------------------------------
 const T0 = Date.now();   // page-open time, shared by both gases
 
+/** @type {ReturnType<typeof budgetModel> | null} */
+let budget = null;   // once the budget data arrives
+
+/**
+ * The picture in the answer. CO₂: every year's emissions and the path of the Paris promise. Methane: its own line.
+ * @param {GasKey} key @param {C.Series} series  the world's emissions of this gas
+ */
+function answerChart(key, series) {
+  const from = CFG.chartFrom, P = CFG.budget.paris;
+  if (key === "co2") {
+    if (!budget) return "";
+    return C.promiseChart({ from, to: P.target, now: YEAR, real: [...budget.history.filter(([y]) => y >= from), [YEAR, budget.rate]],
+      promise: [[P.base, budget.pace.base], [P.target, budget.pace.base * (1 - P.cut)]] });
+  }
+  const years = Object.keys(series).map(Number).filter((y) => y >= from);
+  return C.promiseChart({ from, to: years[years.length - 1], real: years.map((y) => [y, series[y]]) });
+}
+
 /** @param {GasData} data @param {GasKey} gasKey */
 function render(data, gasKey) {
   const gas = CFG.gases[gasKey];
@@ -148,7 +166,7 @@ function render(data, gasKey) {
   C.fill("latest", world.lastYear);
   C.fill("first", world.years[0]);
   C.fill("trend-from", world.trendFrom);
-  showAnswer(answerFor(/** @type {GasKey} */ (document.body.dataset.gas ?? CFG.defaultGas), world.growth));
+  showAnswer(answerFor(/** @type {GasKey} */ (document.body.dataset.gas ?? CFG.defaultGas), world.growth), answerChart(gasKey, data.total[CFG.world]));
   $("world-rate").textContent = fmt[0].format(wRate);
   $("world-cars").textContent = fmt[0].format(wRate / CFG.carTonnes);
   $("world-annual").textContent = fmt[2].format(world.annual / 1e9);
@@ -252,7 +270,8 @@ function renderBudget(series) {
   C.showVerdict($("pace-verdict"), pace.verdict);
   renderStatusCards(m);
   paceKey = pace.verdict.key;
-  if (document.body.dataset.gas === "co2") showAnswer(co2Headline(paceKey));
+  budget = m;
+  if (document.body.dataset.gas === "co2") showAnswer(co2Headline(paceKey), answerChart("co2", series));
   const span = Math.max(pace.base * 1.15, m.rate);
   $("pace-bar-actual").style.width = (m.rate / span) * 100 + "%";
   $("pace-bar-needed").style.insetInlineStart = (pace.needed / span) * 100 + "%";   // mirrors in right-to-left pages
@@ -309,6 +328,10 @@ const startStory = C.once(async () => {
   C.fill("dots-used", fmt[0].format(dots(first.used)));
   C.fill("dots-pct", C.pct(first.pct, 0));
   C.fill("us-india", fmt[0].format(perPerson("USA") / perPerson("IND")));
+  const top = CFG.budget.thresholds[CFG.budget.thresholds.length - 1];
+  C.fill("bud-top", fmt[0].format(top.gt));
+  C.fill("bud-from", CFG.budget.from);
+  document.querySelectorAll("[data-bud-figures]").forEach((el) => { /** @type {HTMLAnchorElement} */ (el).href = CFG.budget.figuresUrl; });
   C.fill("fall-2020", C.pct((1 - world[2020] / world[2019]) * 100, 0));
   C.fill("car-tonnes", fmt[1].format(CFG.carTonnes));
 
@@ -333,7 +356,8 @@ const startStory = C.once(async () => {
   const cut = /** @type {HTMLInputElement} */ ($("cut"));
   const showCut = () => {
     const yearly = cut.valueAsNumber / 100;
-    cut.setAttribute("aria-valuetext", C.pct(cut.valueAsNumber, 0));   // the picture shows it large
+    $("cut-out").textContent = C.pct(cut.valueAsNumber, 0);
+    cut.setAttribute("aria-valuetext", C.pct(cut.valueAsNumber, 0));
     const result = cutResult(m.bars.map((b) => {
       const { left } = b.at(now);
       return { label: b.label, years: yearsUntilUsed(left, m.rate, yearly), uncut: yearsUntilUsed(left, m.rate, 0) };
@@ -411,6 +435,7 @@ C.wireActions(actions);
 const scene = C.startScene(document.querySelector("canvas.scene"), emissionsScene(() => document.body.dataset.gas),
   { groundAt: document.querySelector("header.top") });
 C.wireHelp();
+C.wireHelp("sure");
 const deck = C.startDeck(() => document.body.dataset.gas === "co2" ? async () => (await startStory()).open() : null,
   $("countries-title"));
 C.fill("year", YEAR);

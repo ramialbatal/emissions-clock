@@ -14,6 +14,7 @@ const B = { ...CFG.budget, since: 2016, from: 2027, thresholds: [{ label: "1.5°
 
 test("budgetModel: cumulative emissions sum the right years, including the projected one and mid-year starts", () => {
   const m = budgetModel(rising, B, 1, Infinity, 2026);
+  assert.ok(m.history.length > 0 && m.history.every(([y, v]) => y < 2026 && v === rising[y]));   // official years only
   // growth 2024 -> 2025 = 12/11, so 2026 is projected at 12 * 12/11 Gt
   const y2026 = 12 * (12 / 11) * G;
   assert.ok(Math.abs(m.rate - y2026) < 1, "rate is this year's projection");

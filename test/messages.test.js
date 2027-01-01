@@ -5,7 +5,7 @@ import { co2Headline, methaneHeadline, paceStatus, trendBadge, guessComment, cut
 
 test("co2Headline: one clear answer per pace verdict", () => {
   assert.equal(co2Headline("backwards").tone, "bad");
-  assert.equal(co2Headline("backwards").title, "We're heading the wrong way");
+  assert.equal(co2Headline("backwards").title, "Going the wrong way");
   assert.equal(co2Headline("offTrack").tone, "warn");
   assert.equal(co2Headline("close").title, "Almost on track");
   assert.equal(co2Headline("onTrack").tone, "ok");
@@ -14,7 +14,7 @@ test("co2Headline: one clear answer per pace verdict", () => {
 test("methaneHeadline follows the trend as displayed", () => {
   assert.equal(methaneHeadline(0.012).tone, "bad");
   assert.equal(methaneHeadline(-0.012).tone, "ok");
-  assert.equal(methaneHeadline(0.0004).title, "Methane isn't falling yet");   // +0.04% shows as 0.0%
+  assert.equal(methaneHeadline(0.0004).title, "Methane isn't falling");   // +0.04% shows as 0.0%
 });
 
 test("paceStatus says what should have happened and what did", () => {
@@ -45,7 +45,10 @@ test("cutResult: one result, from passing every limit to keeping the lowest", ()
   const never = Infinity;
   assert.deepEqual([at(3.4, 11.9, 24).tone, at(3.4, 11.9, 24).title], ["bad", "We pass 2°C around 2050"]);
   assert.equal(at(3.4, 11.9, 24).text, "Every cut pushes this date back.");
-  assert.equal(at(3.6, 14.5, 42).text, "That is 18 years later than with no cuts. Cut more to avoid it.");
+  assert.equal(at(3.6, 14.5, 42).text, "With no cuts, it would be around 2050. Cut more to avoid it.");
+  assert.equal(at(3.6, 14.5, 42).title, "We pass 2°C around 2070");     // 2068: too far away to be exact
+  assert.equal(at(3.7, 15, 76.5).title, "We pass 2°C after 2100");      // 2103
+  assert.equal(at(3.5, 80, never).text, "But we would pass 1.7°C after 2100.");
   const mid = at(3.4, 20.5, never);
   assert.deepEqual([mid.tone, mid.title, mid.text], ["warn", "We could stay below 2°C", "But we would pass 1.7°C around 2047."]);
   assert.deepEqual([at(never, never, never).tone, at(never, never, never).title], ["ok", "We could stay below 1.5°C"]);
