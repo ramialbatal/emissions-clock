@@ -166,7 +166,6 @@ export default {
   "story.about": "السنوات المتبقية: نحو {n}",
   "story.said": "تخمينك: {n}.",
   "hero.cars": "في كل ثانية، ما يعادل ما تطلقه <b id=\"world-cars\"></b> سيارة في عام كامل",
-  "hero.story": "شاهد القصة في دقيقة",
   "story.title": "كيف وصلنا إلى هنا؟",
   "story.key": "<span><i class=\"ash\"></i>أُطلق بالفعل</span> <span><i class=\"coming\"></i>سيُطلق لاحقًا</span> <span><i class=\"saved\"></i>لن يُطلق أبدًا</span>",
   "s1.h": "قطع العالم وعدًا",

@@ -346,8 +346,7 @@ const startStory = C.once(async () => {
   cut.addEventListener("input", showCut);
   showCut();
 
-  $("story-jump").addEventListener("click", C.startStory(box, picture.show, check).open);
-  $("story-jump").hidden = false;
+  return C.startStory(box, picture.show, { onCheck: check, onEnd: deck.numbers });
 });
 
 // ---- Boot and gas switching ---------------------------------------------------------------
@@ -355,6 +354,7 @@ const startStory = C.once(async () => {
 function applyGasLabels(key) {
   const gas = CFG.gases[key];
   document.body.dataset.gas = key;
+  deck.update();
   scene.redraw();
   document.title = t(`meta.title.${key}`);
   C.fill("gas-label", C.tOr(`gas.${key}.label`, gas.label));
@@ -398,7 +398,7 @@ const fromHash = () => /** @type {GasKey} */ (
 document.querySelectorAll(".gas-switch button").forEach((b) => b.addEventListener("click", () => {
   const key = /** @type {HTMLElement} */ (b).dataset.gas ?? CFG.defaultGas;
   const gas = CFG.gases[/** @type {GasKey} */ (key)];
-  history.replaceState(null, "", location.pathname + location.search + (key === CFG.defaultGas ? "" : gas?.hash ?? ""));
+  history.replaceState(history.state, "", location.pathname + location.search + (key === CFG.defaultGas ? "" : gas?.hash ?? ""));
   show(key);
 }));
 window.addEventListener("hashchange", () => show(fromHash()));
@@ -411,6 +411,7 @@ C.wireActions(actions);
 const scene = C.startScene(document.querySelector("canvas.scene"), emissionsScene(() => document.body.dataset.gas),
   { groundAt: document.querySelector("header.top") });
 C.wireHelp();
+const deck = C.startDeck(() => document.body.dataset.gas === "co2" ? async () => (await startStory()).open() : null);
 C.fill("year", YEAR);
 startBudget();
 show(fromHash());

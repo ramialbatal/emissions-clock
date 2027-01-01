@@ -167,7 +167,6 @@ export default {
   "story.about": "Environ {n} ans",
   "story.said": "Vous avez dit {n}.",
   "hero.cars": "Chaque seconde, autant que <b id=\"world-cars\"></b> voitures en une année entière",
-  "hero.story": "Voir l’histoire en une minute",
   "story.title": "Comment en sommes-nous arrivés là ?",
   "story.key": "<span><i class=\"ash\"></i>Déjà rejeté</span> <span><i class=\"coming\"></i>Encore à venir</span> <span><i class=\"saved\"></i>Jamais rejeté</span>",
   "s1.h": "Le monde a fait une promesse",
