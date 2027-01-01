@@ -30,8 +30,12 @@ const YEARS = /** @type {RGB[]} */ ([[255, 224, 130], [255, 138, 61]]);   // one
 const WHO = /** @type {RGB[]} */ ([[255, 107, 61], [92, 190, 255], [255, 214, 90], [190, 150, 255], [150, 165, 160]]);
 
 const BURN_SECONDS = 7;   // time to replay the years since the Paris Agreement
-/** A little factory with a tall chimney, around 0, 0. Made on first use: the tests have no canvas. */
-const factory = () => new Path2D("M-.85 .8 V-.05 L-.4 -.35 V-.05 L.05 -.35 V-.05 L.3 -.2 V-.9 H.62 V-.05 H.85 V.8 Z");
+/**
+ * A little factory around 0, 0: two chimneys of the same height, each with smoke. (A single tall chimney over a jagged
+ * roof looks like a raised finger when small.) Made on first use: the tests have no canvas.
+ */
+const factory = () => new Path2D("M-.9 .85 V.2 H-.72 L-.66 -.4 H-.3 L-.24 .2 H.1 L.16 -.4 H.52 L.58 .2 H.9 V.85 Z "
+  + "M-.5 -.54 C-.78 -.7 -.52 -.95 -.16 -.95 C-.06 -.78 -.26 -.56 -.5 -.54 Z M.32 -.54 C.04 -.7 .3 -.95 .66 -.95 C.76 -.78 .56 -.56 .32 -.54 Z");
 
 const LABEL = 21;         // height kept for a group's label
 
