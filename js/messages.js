@@ -87,12 +87,17 @@ export function cutResult(limits, now) {
   const passed = limits[(kept < 0 ? limits.length : kept) - 1];
   // Keeps "1.5°C" in order inside Arabic text
   const name = (/** @type {{ label: string }} */ l) => (isRtl() ? `\u2066${l.label}\u2069` : l.label);
-  const when = passed && { limit: name(passed), year: Math.floor(now + passed.years) };
+  // Nobody can give the exact year of something decades away: round it, and stop counting at 2100
+  const soft = (/** @type {number} */ years) => {
+    const year = Math.floor(now + years);
+    return year >= 2100 ? 2100 : years > 30 ? Math.round(year / 10) * 10 : year;
+  };
+  const when = passed && { limit: name(passed), year: soft(passed.years) };
+  const late = passed && Math.floor(now + passed.years) >= 2100 ? "Late" : "";
   if (kept < 0) {
-    // Compare the years as displayed, so the card adds up
-    const later = when.year - Math.floor(now + passed.uncut);
-    return message("bad", t("msg.cut.passes", when), later > 0 ? t("msg.cut.later", { n: later }) : t("msg.cut.start"));
+    const uncut = soft(passed.uncut);   // compare the years as displayed, so the card adds up
+    return message("bad", t(`msg.cut.passes${late}`, when), when.year > uncut ? t("msg.cut.later", { year: uncut }) : t("msg.cut.start"));
   }
   const title = t("msg.cut.below", { limit: name(limits[kept]) });
-  return kept === 0 ? message("ok", title, t("msg.cut.promise")) : message("warn", title, t("msg.cut.but", when));
+  return kept === 0 ? message("ok", title, t("msg.cut.promise")) : message("warn", title, t(`msg.cut.but${late}`, when));
 }

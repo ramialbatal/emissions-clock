@@ -328,6 +328,10 @@ const startStory = C.once(async () => {
   C.fill("dots-used", fmt[0].format(dots(first.used)));
   C.fill("dots-pct", C.pct(first.pct, 0));
   C.fill("us-india", fmt[0].format(perPerson("USA") / perPerson("IND")));
+  const top = CFG.budget.thresholds[CFG.budget.thresholds.length - 1];
+  C.fill("bud-top", fmt[0].format(top.gt));
+  C.fill("bud-from", CFG.budget.from);
+  document.querySelectorAll("[data-bud-figures]").forEach((el) => { /** @type {HTMLAnchorElement} */ (el).href = CFG.budget.figuresUrl; });
   C.fill("fall-2020", C.pct((1 - world[2020] / world[2019]) * 100, 0));
   C.fill("car-tonnes", fmt[1].format(CFG.carTonnes));
 
@@ -431,6 +435,7 @@ C.wireActions(actions);
 const scene = C.startScene(document.querySelector("canvas.scene"), emissionsScene(() => document.body.dataset.gas),
   { groundAt: document.querySelector("header.top") });
 C.wireHelp();
+C.wireHelp("sure");
 const deck = C.startDeck(() => document.body.dataset.gas === "co2" ? async () => (await startStory()).open() : null,
   $("countries-title"));
 C.fill("year", YEAR);
