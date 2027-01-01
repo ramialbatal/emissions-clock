@@ -11,7 +11,7 @@ import * as C from "clock-core";
 import CFG from "./config.js";
 import actions from "./actions.js";
 import { budgetModel, yearsUntilUsed } from "./model.js";
-import { co2Headline, methaneHeadline, budgetStatus, paceStatus, trendBadge, guessComment, limitOutcome } from "./messages.js";
+import { co2Headline, methaneHeadline, budgetStatus, paceStatus, trendBadge, guessComment, cutResult } from "./messages.js";
 import { emissionsScene } from "./scene.js";
 import { storyPicture } from "./story.js";
 
@@ -344,10 +344,13 @@ const startStory = C.once(async () => {
   const showCut = () => {
     const yearly = cut.valueAsNumber / 100;
     $("cut-out").textContent = C.pct(cut.valueAsNumber, 0);
-    $("outcomes").innerHTML = m.bars.map((b) => {
-      const o = limitOutcome(yearsUntilUsed(b.at(now).left, m.rate, yearly), now);
-      return `<li><b>${escapeHtml(b.label)}</b>${C.badge(o.tone, o.label)}</li>`;
-    }).join("");
+    const result = cutResult(m.bars.map((b) => {
+      const { left } = b.at(now);
+      return { label: b.label, years: yearsUntilUsed(left, m.rate, yearly), uncut: yearsUntilUsed(left, m.rate, 0) };
+    }), now);
+    $("cut-result").dataset.tone = result.tone;
+    $("cut-title").textContent = `${result.icon} ${result.title}`;
+    $("cut-text").textContent = result.text ?? "";
     picture.setCut(yearly);
   };
   cut.addEventListener("input", showCut);

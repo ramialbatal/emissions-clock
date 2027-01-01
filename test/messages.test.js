@@ -1,7 +1,7 @@
 // Unit tests for the plain-language messages. Run with: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { co2Headline, methaneHeadline, budgetStatus, paceStatus, trendBadge, guessComment, limitOutcome } from "../js/messages.js";
+import { co2Headline, methaneHeadline, budgetStatus, paceStatus, trendBadge, guessComment, cutResult } from "../js/messages.js";
 
 test("co2Headline: one clear answer per pace verdict", () => {
   assert.equal(co2Headline("backwards").tone, "bad");
@@ -49,7 +49,13 @@ test("guessComment: close within a year, compared with the answer as displayed",
   assert.equal(guessComment(4, 2.96), "Very close!");   // shown as 3.0
 });
 
-test("limitOutcome: passed around a year, or not", () => {
-  assert.deepEqual(limitOutcome(3.4, 2026.9), { tone: "bad", label: "Yes, around 2030" });
-  assert.deepEqual(limitOutcome(Infinity, 2026.9), { tone: "ok", label: "We can stay below it" });
+test("cutResult: one result, from passing every limit to keeping the lowest", () => {
+  const at = (/** @type {number[]} */ ...years) => cutResult(years.map((y, i) => ({ label: ["1.5°C", "1.7°C", "2°C"][i], years: y, uncut: [3.4, 11.9, 24][i] })), 2026.9);
+  const never = Infinity;
+  assert.deepEqual([at(3.4, 11.9, 24).tone, at(3.4, 11.9, 24).title], ["bad", "We pass 2°C around 2050"]);
+  assert.equal(at(3.4, 11.9, 24).text, "Every cut pushes this date back.");
+  assert.equal(at(3.6, 14.5, 42).text, "That is 18 years later than with no cuts. Cut more to avoid it.");
+  const mid = at(3.4, 20.5, never);
+  assert.deepEqual([mid.tone, mid.title, mid.text], ["warn", "We could stay below 2°C", "But we would pass 1.7°C around 2047."]);
+  assert.deepEqual([at(never, never, never).tone, at(never, never, never).title], ["ok", "We could stay below 1.5°C"]);
 });

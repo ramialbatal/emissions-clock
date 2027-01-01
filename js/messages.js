@@ -4,7 +4,7 @@
  * Every message has a tone ("ok", "warn" or "bad": green, amber or red), a short title and, where useful, one
  * sentence. Keep them short, concrete and free of jargon; numbers and method details belong behind "More".
  */
-import { shown, shownSign, fmt, pct, message, t, addStrings } from "clock-core";
+import { shown, shownSign, fmt, pct, message, t, addStrings, isRtl } from "clock-core";
 import en from "./i18n/en.js";
 
 addStrings("en", en);   // the English words; app.js adds the visitor's language on top
@@ -89,13 +89,23 @@ export function guessComment(guess, years) {
 }
 
 /**
- * What happens to one warming limit under a yearly cut.
- * @param {number} years  years until its budget is used up (Infinity: never)
- * @param {number} now    today, in fractional years
- * @returns {{ tone: Tone, label: string }}
+ * Where warming ends up with a yearly cut: the lowest limit the world could stay below, and the one it would pass.
+ * @param {{ label: string, years: number, uncut: number }[]} limits  lowest first; years until each budget is used up
+ *   with the yearly cut (Infinity: never) and with no cuts
+ * @param {number} now  today, in fractional years
+ * @returns {Message}
  */
-export function limitOutcome(years, now) {
-  return Number.isFinite(years)
-    ? { tone: "bad", label: t("msg.limit.passed", { year: Math.floor(now + years) }) }
-    : { tone: "ok", label: t("msg.limit.kept") };
+export function cutResult(limits, now) {
+  const kept = limits.findIndex((l) => !Number.isFinite(l.years));
+  const passed = limits[(kept < 0 ? limits.length : kept) - 1];
+  // Keeps "1.5°C" in order inside Arabic text
+  const name = (/** @type {{ label: string }} */ l) => (isRtl() ? `\u2066${l.label}\u2069` : l.label);
+  const when = passed && { limit: name(passed), year: Math.floor(now + passed.years) };
+  if (kept < 0) {
+    // Compare the years as displayed, so the card adds up
+    const later = when.year - Math.floor(now + passed.uncut);
+    return message("bad", t("msg.cut.passes", when), later > 0 ? t("msg.cut.later", { n: later }) : t("msg.cut.start"));
+  }
+  const title = t("msg.cut.below", { limit: name(limits[kept]) });
+  return kept === 0 ? message("ok", title, t("msg.cut.promise")) : message("warn", title, t("msg.cut.but", when));
 }
