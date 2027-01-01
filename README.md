@@ -45,7 +45,10 @@ across the year, so the counters show year-to-date emissions ticking in real tim
 
 ## The story
 
-"How did we get here?" explains the CO₂ view in five short steps (`js/story.js`, scrolling by clock-core's `startStory`). One
+The page opens as slides: a cover with the answer and the live number, the story, then "All the numbers" (goal, countries
+and method). clock-core's `startDeck` and `startStory` run them.
+
+"How did we get here?" explains the CO₂ view in five short steps (`js/story.js`, one slide each). One
 dot is one billion tonnes in every step: the budget for 1.5°C left at the Paris Agreement, the years since then burning
 through it, a guess at how long the rest lasts, who releases this year's dots, and a slider to try a yearly cut. Every
 number is worked out from the same live data as the rest of the page. With a yearly cut, everything still to come adds up to

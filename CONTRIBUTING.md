@@ -36,7 +36,7 @@ The same checks run automatically on every pull request, and once a week to catc
 | `js/app.js` | Loading data, building the page, the live ticker. |
 | `js/actions.js` | "What can I do?": three sourced actions; their words are the `act.*` keys in `js/i18n/`. |
 | `js/scene.js` | The animated picture behind the header (run by clock-core's `startScene`). |
-| `js/story.js` | The dots that tell the story in five steps; the scrolling comes from clock-core's `startStory`. |
+| `js/story.js` | The dots that tell the story in five steps; the presentation comes from clock-core's `startStory`. |
 | `css/theme.css` | Colours and styles specific to this clock. |
 | `index.html` | Page text, method section, sources. |
 

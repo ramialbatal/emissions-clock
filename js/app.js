@@ -11,7 +11,7 @@ import * as C from "clock-core";
 import CFG from "./config.js";
 import actions from "./actions.js";
 import { budgetModel, yearsUntilUsed } from "./model.js";
-import { co2Headline, methaneHeadline, budgetStatus, paceStatus, trendBadge, guessComment, cutResult } from "./messages.js";
+import { co2Headline, methaneHeadline, paceStatus, trendBadge, guessComment, cutResult } from "./messages.js";
 import { emissionsScene } from "./scene.js";
 import { storyPicture } from "./story.js";
 
@@ -270,22 +270,14 @@ function renderBudget(series) {
 }
 
 /**
- * The traffic-light cards under "Where we stand": the first and last warming limits (e.g. 1.5°C and 2°C) and
- * "are emissions falling fast enough?". Each is one colour, one short title, one sentence; details sit below.
+ * The card under "Are we keeping our promise?": are emissions falling fast enough? The story tells how long each
+ * warming limit's budget lasts, so that is not repeated here; the bars sit under "More about this goal".
  * @param {ReturnType<typeof budgetModel>} m
  */
 function renderStatusCards(m) {
-  const now = C.tYears();
-  const limits = [m.bars[0], m.bars[m.bars.length - 1]].filter((b, i, a) => a.indexOf(b) === i);
-  /** @param {string} label @param {C.Message} msg @param {number | null} pct */
-  const card = (label, msg, pct) => C.statusCard({ label, msg, pct, barLabel: pct == null ? "" : t("a.used", { pct: C.pct(pct, 0) }) });
-  const pace = m.pace;
-  $("status-cards").innerHTML =
-    limits.map((b, i) => {
-      const s = b.at(now);
-      return card(t(i === 0 ? "a.safer" : "a.upper", { limit: b.label }), budgetStatus(s.years), s.pct);
-    }).join("") +
-    card(t("a.fastEnough"), paceStatus(pace.verdict.key, pace.actualCh, pace.neededCh, CFG.budget.paris.base), null);
+  const pace = m.pace, limit = m.bars[0].label;
+  $("status-cards").innerHTML = C.statusCard({ label: t("a.goalLabel", { limit }),
+    msg: paceStatus(pace.verdict.key, pace.actualCh, pace.neededCh, CFG.budget.paris.base, limit) });
 }
 
 /** Load the budget section (again, after a failure); does nothing once it is showing. */
@@ -328,22 +320,20 @@ const startStory = C.once(async () => {
   const showGuess = () => { $("guess-out").textContent = t("story.years", { n: guess.value }); };
   guess.addEventListener("input", showGuess);
   showGuess();
-  $("guess-show").addEventListener("click", () => {
+  const check = () => {
     $("guess-years").textContent = t("story.about", { n: fmt[1].format(first.years) });
     $("guess-comment").textContent = `${t("story.said", { n: guess.value })} ${guessComment(guess.valueAsNumber, first.years)}`;
     $("guess-ask").hidden = true;
-    box.querySelector("[data-wait]")?.removeAttribute("data-wait");   // "Continue" may show now
     $("guess-answer").hidden = false;
-    $("guess-answer").focus({ preventScroll: true });   // the button is gone: keep the keyboard's place
     picture.reveal();
-  });
+  };
   if (first.left <= 0) /** @type {HTMLElement} */ (box.querySelector('[data-step="guess"]')).hidden = true;   // nothing left to guess
 
   // The yearly cut
   const cut = /** @type {HTMLInputElement} */ ($("cut"));
   const showCut = () => {
     const yearly = cut.valueAsNumber / 100;
-    $("cut-out").textContent = C.pct(cut.valueAsNumber, 0);
+    cut.setAttribute("aria-valuetext", C.pct(cut.valueAsNumber, 0));   // the picture shows it large
     const result = cutResult(m.bars.map((b) => {
       const { left } = b.at(now);
       return { label: b.label, years: yearsUntilUsed(left, m.rate, yearly), uncut: yearsUntilUsed(left, m.rate, 0) };
@@ -356,10 +346,7 @@ const startStory = C.once(async () => {
   cut.addEventListener("input", showCut);
   showCut();
 
-  box.hidden = false;
-  $("story-jump").hidden = false;
-  const { begin } = C.startStory(box.querySelector(".story"), picture.show);
-  $("story-jump").addEventListener("click", begin);
+  return C.startStory(box, picture.show, { onCheck: check, onEnd: deck.numbers });
 });
 
 // ---- Boot and gas switching ---------------------------------------------------------------
@@ -367,6 +354,7 @@ const startStory = C.once(async () => {
 function applyGasLabels(key) {
   const gas = CFG.gases[key];
   document.body.dataset.gas = key;
+  deck.update();
   scene.redraw();
   document.title = t(`meta.title.${key}`);
   C.fill("gas-label", C.tOr(`gas.${key}.label`, gas.label));
@@ -410,7 +398,7 @@ const fromHash = () => /** @type {GasKey} */ (
 document.querySelectorAll(".gas-switch button").forEach((b) => b.addEventListener("click", () => {
   const key = /** @type {HTMLElement} */ (b).dataset.gas ?? CFG.defaultGas;
   const gas = CFG.gases[/** @type {GasKey} */ (key)];
-  history.replaceState(null, "", location.pathname + location.search + (key === CFG.defaultGas ? "" : gas?.hash ?? ""));
+  history.replaceState(history.state, "", location.pathname + location.search + (key === CFG.defaultGas ? "" : gas?.hash ?? ""));
   show(key);
 }));
 window.addEventListener("hashchange", () => show(fromHash()));
@@ -423,6 +411,8 @@ C.wireActions(actions);
 const scene = C.startScene(document.querySelector("canvas.scene"), emissionsScene(() => document.body.dataset.gas),
   { groundAt: document.querySelector("header.top") });
 C.wireHelp();
+const deck = C.startDeck(() => document.body.dataset.gas === "co2" ? async () => (await startStory()).open() : null,
+  $("countries-title"));
 C.fill("year", YEAR);
 startBudget();
 show(fromHash());

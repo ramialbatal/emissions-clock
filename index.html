@@ -80,10 +80,10 @@
   </script>
   <!-- Open the connection to the data source early: the numbers come from there -->
   <link rel="preconnect" href="https://ourworldindata.org" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@e6f7377dcf1d2374e28647513930d91fbc61432d/clock-core.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@91e6caacac7736e2b915de917c749fc3e4011465/clock-core.css">
   <link rel="stylesheet" href="css/theme.css">
   <!-- clock-core is pinned to an exact commit; to upgrade, change it here, in the CSS link above and in package.json -->
-  <script type="importmap">{ "imports": { "clock-core": "https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@e6f7377dcf1d2374e28647513930d91fbc61432d/clock-core.js" } }</script>
+  <script type="importmap">{ "imports": { "clock-core": "https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@91e6caacac7736e2b915de917c749fc3e4011465/clock-core.js" } }</script>
   <!-- If the page code can't load (CDN down, very old browser), show the error box instead of a spinner forever -->
   <script>
     function clockLoadFailed() {
@@ -155,7 +155,6 @@
       <p class="unit" data-i18n="hero.unit">tonnes · about <b id="world-rate">0</b> more every second</p>
       <p class="since" data-i18n="hero.since">+<b id="world-since">0</b> tonnes since you opened this page</p>
       <p class="since co2-only" data-i18n="hero.cars">Every second, as much as <b id="world-cars"></b> cars release in a whole year</p>
-      <button type="button" class="story-jump co2-only" id="story-jump" hidden><span data-i18n="hero.story">See the story in one minute</span> <span aria-hidden="true">↓</span></button>
       <details class="more-info">
         <summary data-i18n="hero.more">More about this number</summary>
         <p class="gas-note ch4-only" data-gas-note></p>
@@ -166,71 +165,12 @@
       </details>
     </section>
 
-    <!-- The story (CO₂ only): one picture, five short steps. Every dot is a billion tonnes (js/story.js) -->
-    <section class="co2-only" id="story" hidden aria-labelledby="story-title">
-      <h2 id="story-title" data-i18n="story.title">How did we get here?</h2>
-      <div class="story">
-        <div class="story-picture" data-show="promise" aria-hidden="true">
-          <p class="pic-caption"><b data-pic-num></b> <span data-pic-note></span></p>
-          <canvas></canvas>
-          <p class="pic-key" data-i18n="story.key"><span><i class="ash"></i>Already released</span> <span><i class="coming"></i>Still to come</span> <span><i class="saved"></i>Never released</span></p>
-        </div>
-        <div class="story-steps">
-          <div data-step="promise">
-            <h3 data-i18n="s1.h">The world made a promise</h3>
-            <p data-i18n="s1.p">In 2015, almost every country agreed to try to keep warming to <b>1.5°C</b>. That leaves only so much CO₂ we can
-              release: about <b><span data-dots-total></span> billion tonnes</b>, counted from <span data-bud-since></span>.</p>
-            <small data-i18n="s1.s">Each dot is one billion tonnes. Staying within them gives about a one in two chance of keeping to 1.5°C.</small>
-          </div>
-          <div data-step="spent">
-            <h3 data-i18n="s2.h">Then we kept burning</h3>
-            <p data-i18n="s2.p">Since <span data-bud-since></span>, about <b><span data-dots-used></span> of those dots</b> have gone into the air. That is
-              <b data-dots-pct></b> of them, mostly from coal, oil and gas.</p>
-            <small data-i18n="s2.s">Clearing forests is counted too.</small>
-          </div>
-          <div data-step="guess" data-wait>
-            <p class="quiz-tag" data-i18n="s3.quiz">Quiz: what do you think?</p>
-            <h3 data-i18n="s3.h">How long will the rest last?</h3>
-            <div class="story-ask" id="guess-ask">
-              <p data-i18n="s3.p">If the world keeps releasing as much as today, in how many years is the last dot gone? <b>Take a guess:</b> move the slider.</p>
-              <p class="story-big"><small data-i18n="s3.yours">Your guess:</small> <output id="guess-out" for="guess"></output></p>
-              <input id="guess" type="range" min="2" max="30" value="15" aria-label="Your guess, in years" data-i18n-attr="aria-label:s3.aria">
-              <button type="button" id="guess-show" data-i18n="s3.show">Check my answer</button>
-            </div>
-            <div id="guess-answer" tabindex="-1" hidden>
-              <p class="story-big" id="guess-years"></p>
-              <p id="guess-comment"></p>
-              <small data-i18n="s3.s">Each stripe of colour is one year of today's emissions.</small>
-            </div>
-          </div>
-          <div data-step="who">
-            <h3 data-i18n="s4.h">Who is releasing it?</h3>
-            <p data-i18n="s4.p">China releases the most, but it also has many more people than most countries. Look at it per person: <b>one person in
-              the United States</b> releases about as much as <b><span data-us-india></span> people in India</b>.</p>
-            <small data-i18n="s4.s">This year's CO₂ from coal, oil, gas and cement, counted where it is released, not where the products are bought.</small>
-          </div>
-          <div data-step="choose">
-            <h3 data-i18n="s5.h">What if we cut it every year?</h3>
-            <p data-i18n="s5.p">Your turn: move the slider. Starting now, how much less does the world release <b>each year</b>?</p>
-            <p class="story-big"><output id="cut-out" for="cut"></output></p>
-            <input id="cut" type="range" min="0" max="30" value="0" aria-label="Yearly cut, in percent" data-i18n-attr="aria-label:s5.aria">
-            <div class="status-card" id="cut-result" aria-live="polite">
-              <p class="sc-title" id="cut-title"></p>
-              <p class="sc-text" id="cut-text"></p>
-            </div>
-            <small><span data-i18n="s5.fall">In 2020, when the pandemic stopped much of the world, emissions fell by about <span data-fall-2020></span>.</span>
-              <span data-i18n="s5.s">These limits are not cliffs: every dot kept out of the air means less warming.</span></small>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Where we stand: a few traffic lights (CO₂ only) -->
+    <!-- 3. The goal: are emissions falling fast enough? (CO₂ only) -->
     <section class="standing co2-only" id="budget" hidden aria-labelledby="standing-title">
-      <h2 id="standing-title" data-i18n="st.title">Where we stand</h2>
+      <h2 id="standing-title" data-i18n="st.title">Are we keeping our promise?</h2>
       <div class="status-grid" id="status-cards"></div>
       <details class="more-info">
-        <summary data-i18n="st.more">What do these mean?</summary>
+        <summary data-i18n="st.more">More about this goal</summary>
         <p data-i18n="st.budget">The <b>carbon budget</b> is how much more CO₂ the world can release before warming passes a limit. Each bar
           shows how much of the budget that was left in <span data-bud-since></span>, when the Paris Agreement was
           signed, has already been used (counting deforestation too).</p>
@@ -290,8 +230,7 @@ so far   = annual × fraction of the year elapsed (UTC)</pre>
         methane ≈ 27 to 30 t CO₂e). Methane only lasts about 12 years in the air but traps far more heat while it does, so cutting
         it is the fastest way to slow warming in the near term. Official methane data is published with a longer delay than CO₂,
         so its projection reaches further ahead.</p>
-      <p class="co2-only" data-i18n="m.story"><strong>How the story works:</strong> its dots are the carbon budget for 1.5°C, the same one as under "Where we
-        stand". "Cut every year" starts from this year's emissions and takes the same share off every year, for ever. We say the world
+      <p class="co2-only" data-i18n="m.story"><strong>How the story works:</strong> its dots are the carbon budget for 1.5°C, the same one as under "Are we keeping our promise?". "Cut every year" starts from this year's emissions and takes the same share off every year, for ever. We say the world
         "could stay below" a limit if everything released from now on fits in what is left of its budget, which gives about a one in two chance of
         staying below it. The car comparison uses <span data-car-tonnes></span> tonnes of CO₂ a year for a typical car, from the
         <a href="https://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle" rel="noopener">US Environmental Protection Agency</a>.</p>
@@ -391,6 +330,61 @@ so far   = annual × fraction of the year elapsed (UTC)</pre>
       </div>
 
       <button type="button" class="done" data-close-help data-i18n="help.done">Got it</button>
+    </div>
+  </dialog>
+
+  <!-- The story (CO₂ only): one picture, five short steps. Every dot is a billion tonnes (js/story.js) -->
+  <dialog class="story" id="story" aria-labelledby="story-title">
+    <header class="story-head"><h2 id="story-title" data-i18n="story.title">How did we get here?</h2></header>
+    <div class="story-picture" data-show="promise" aria-hidden="true">
+      <p class="pic-caption"><b data-pic-num></b> <span data-pic-note></span></p>
+      <canvas></canvas>
+      <p class="pic-key" data-i18n="story.key"><span><i class="ash"></i>Already released</span> <span><i class="coming"></i>Still to come</span> <span><i class="saved"></i>Never released</span></p>
+    </div>
+    <div class="story-steps">
+      <div data-step="promise">
+        <h3 data-i18n="s1.h">The world made a promise</h3>
+        <p data-i18n="s1.p">In 2015, almost every country agreed to try to keep warming to <b>1.5°C</b>. That leaves only so much CO₂ we can
+          release: about <b><span data-dots-total></span> billion tonnes</b>, counted from <span data-bud-since></span>.</p>
+        <small data-i18n="s1.s">Each dot is one billion tonnes. Staying within them gives about a one in two chance of keeping to 1.5°C.</small>
+      </div>
+      <div data-step="spent">
+        <h3 data-i18n="s2.h">Then we kept burning</h3>
+        <p data-i18n="s2.p">Since <span data-bud-since></span>, about <b><span data-dots-used></span> of those dots</b> have gone into the air. That is
+          <b data-dots-pct></b> of them, mostly from coal, oil and gas.</p>
+        <small data-i18n="s2.s">Clearing forests is counted too.</small>
+      </div>
+      <div data-step="guess" data-wait data-check="Check my answer" data-i18n-attr="data-check:s3.show">
+        <p class="quiz-tag" data-i18n="s3.quiz">Quiz: what do you think?</p>
+        <h3 data-i18n="s3.h">How long will the rest last?</h3>
+        <div class="story-ask" id="guess-ask">
+          <p data-i18n="s3.p">If the world keeps releasing as much as today, in how many years is the last dot gone? <b>Take a guess:</b> move the slider.</p>
+          <p class="story-big"><small data-i18n="s3.yours">Your guess:</small> <output id="guess-out" for="guess"></output></p>
+          <input id="guess" type="range" min="2" max="30" value="15" aria-label="Your guess, in years" data-i18n-attr="aria-label:s3.aria">
+        </div>
+        <div id="guess-answer" hidden>
+          <p class="story-big" id="guess-years"></p>
+          <p id="guess-comment"></p>
+          <small data-i18n="s3.s">Each stripe of colour is one year of today's emissions.</small>
+        </div>
+      </div>
+      <div data-step="who">
+        <h3 data-i18n="s4.h">Who is releasing it?</h3>
+        <p data-i18n="s4.p">China releases the most, but it also has many more people than most countries. Look at it per person: <b>one person in
+          the United States</b> releases about as much as <b><span data-us-india></span> people in India</b>.</p>
+        <small data-i18n="s4.s">This year's CO₂ from coal, oil, gas and cement, counted where it is released, not where the products are bought.</small>
+      </div>
+      <div data-step="choose">
+        <h3 data-i18n="s5.h">What if we cut it every year?</h3>
+        <p data-i18n="s5.p">Move the slider: how much less CO₂ <b>each year</b>, starting now?</p>
+        <input id="cut" type="range" min="0" max="30" value="0" aria-label="Yearly cut, in percent" data-i18n-attr="aria-label:s5.aria">
+        <div class="status-card" id="cut-result" aria-live="polite">
+          <p class="sc-title" id="cut-title"></p>
+          <p class="sc-text" id="cut-text"></p>
+        </div>
+        <small class="story-extra"><span data-i18n="s5.fall">In 2020, when the pandemic stopped much of the world, emissions fell by about <span data-fall-2020></span>.</span>
+          <span data-i18n="s5.s">These limits are not cliffs: every dot kept out of the air means less warming.</span></small>
+      </div>
     </div>
   </dialog>
 
