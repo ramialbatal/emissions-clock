@@ -411,7 +411,8 @@ C.wireActions(actions);
 const scene = C.startScene(document.querySelector("canvas.scene"), emissionsScene(() => document.body.dataset.gas),
   { groundAt: document.querySelector("header.top") });
 C.wireHelp();
-const deck = C.startDeck(() => document.body.dataset.gas === "co2" ? async () => (await startStory()).open() : null);
+const deck = C.startDeck(() => document.body.dataset.gas === "co2" ? async () => (await startStory()).open() : null,
+  $("countries-title"));
 C.fill("year", YEAR);
 startBudget();
 show(fromHash());
