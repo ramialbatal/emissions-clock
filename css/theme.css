@@ -55,12 +55,16 @@ body[data-gas="co2"] .ch4-only, body[data-gas="ch4"] .co2-only { display: none; 
 .story-steps .cut-now { display: flex; align-items: baseline; gap: 10px; font-size: 1.15rem; color: var(--text); }
 .cut-now output { font-size: 2.5rem; font-weight: 800; line-height: 1.05; color: var(--accent-2); font-variant-numeric: tabular-nums; }
 @media (max-height: 620px) { .story-steps .cut-now { font-size: 1.05rem; } .cut-now output { font-size: 2rem; } }
-.story-steps .sure { margin: 0 0 8px; }
+.story-steps .sure { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 0 0 8px; }
 .sure .link-btn { font-size: .95rem; padding-block: 4px; }
-@media (max-height: 400px) { .story-steps .sure { margin: 0; } .sure .link-btn { padding-block: 0; } }
+@media (max-height: 400px) { .story-steps .sure { margin: 0; } .sure .link-btn { padding-block: 0; font-size: .85rem; } .story-steps #cut-result { margin: 4px 0; } }
 #cut-result { margin: 8px 0 10px; }
 .story-steps #cut-title { margin: 0 0 2px; font-size: clamp(1rem, 4.8vw, 1.3rem); color: var(--text); }
 .story-steps #cut-text { margin: 0; }
 
 /* The quiz step */
 .story-steps .quiz-tag { align-self: flex-start; margin: 0 0 8px; padding: 3px 12px; border-radius: 99px; background: var(--accent-2); color: var(--on-accent); font-size: .88rem; font-weight: 700; }
+
+/* Links to "Where do these numbers come from?" */
+.from-row { margin: 28px 0 0; text-align: center; }
+@media (max-width: 340px) and (max-height: 620px) { .story-steps :is(p, .sc-text) { font-size: .9rem; line-height: 1.35; } .story-steps h3 { font-size: 1.05rem; } }

@@ -12,6 +12,9 @@ A switch at the top changes gas. `#methane` in the URL opens the methane view di
 
 **What can I do?** A button under the answer opens three evidence-based actions, each with its source (`js/actions.js`).
 
+**Where do these numbers come from?** At the end of the story and above "How we calculate this": every claim with links to
+its original sources (`js/sources.js`). A link ending in `#sources` opens it directly.
+
 **Privacy:** visits are counted anonymously with [GoatCounter](https://www.goatcounter.com/) (no cookies, no
 personal data). The link-preview picture (`img/og-image.png`) is refreshed every Monday by a GitHub Action
 (`npm run og-image`), so shared links show that week's answer and number.
@@ -26,7 +29,7 @@ modules on `file://` pages.
 
 ## Data
 
-On load, the page fetches the latest official annual figures in the browser, straight from
+On load, the page fetches the latest published annual figures in the browser, straight from
 [Our World in Data's grapher API](https://ourworldindata.org/co2-emissions), which allows cross-origin requests.
 Each gas is fetched the first time it's shown, with a spinner while it loads:
 
@@ -39,8 +42,9 @@ Gases, countries, the trend window, the growth cap and the carbon budget are con
 
 ## Method
 
-The latest reported year is projected to the current year using each country's latest year-on-year change
-(`trendYears` in `js/config.js`; set it higher to average over several years), capped at 20% a year (`maxGrowth`). That total is spread evenly
+CO₂: the latest published year, plus the change the Global Carbon Budget projects for the year after (`outlook` in
+`js/config.js`), then level. Methane: each country's latest year-on-year change (`trendYears`), capped at 20% a year
+(`maxGrowth`). That total is spread evenly
 across the year, so the counters show year-to-date emissions ticking in real time. This is a model, not a live measurement.
 
 ## The story
@@ -48,8 +52,8 @@ across the year, so the counters show year-to-date emissions ticking in real tim
 The page opens as slides: a cover with the answer and the live number, the story, then "All the numbers" (goal, countries
 and method). clock-core's `startDeck` and `startStory` run them.
 
-The small picture on the cover compares two lines: the world's CO₂ emissions since 2010 (land use included, this year
-estimated), and a straight path from 2019 to the 48% cut by 2030 that keeps 1.5°C within reach (`budget.paris` in
+The small picture on the cover compares two lines: the world's CO₂ emissions since 2010 (land use included, up to
+the last published year), and a straight path from 2019 to the 48% cut by 2030 that keeps 1.5°C within reach (`budget.paris` in
 `js/config.js`).
 
 "How did we get here?" explains the CO₂ view in five short steps (`js/story.js`, one slide each). One

@@ -7,6 +7,6 @@
 /** @type {import("clock-core").Action[]} */
 export default [
   { icon: "🚲", key: "travel", source: "IPCC, Sixth Assessment Report (2022)", url: "https://www.ipcc.ch/report/ar6/wg3/" },
-  { icon: "🥕", key: "food", source: "UNEP, Food Waste Index Report 2024", url: "https://www.unep.org/resources/publication/food-waste-index-report-2024" },
-  { icon: "🗳️", key: "leaders", source: "IEA, Global Methane Tracker 2024", url: "https://www.iea.org/reports/global-methane-tracker-2024" },
+  { icon: "🥕", key: "food", source: "UNEP, Food Waste Index Report 2024", url: "https://digitallibrary.un.org/record/4042857/files/1401794_EN.pdf" },
+  { icon: "🗳️", key: "leaders", source: "IEA, Global Methane Tracker 2026", url: "https://iea.blob.core.windows.net/assets/8a2639fd-7883-4fe7-bbe7-4f97bc39e2ff/GlobalMethaneTracker2026.pdf" },
 ];

@@ -10,6 +10,22 @@ import { project, verdict, shown, YEAR } from "clock-core";
 /** @typedef {import("./config.js").Budget} Budget */
 
 /**
+ * CO₂ after the last published year: that year plus the change scientists project, then level. Once `year` itself has
+ * been published, its projection is no longer used.
+ * @param {Series} series
+ * @param {number} change  projected change for `year` on the year before (-0.004 = 0.4% lower)
+ * @param {number} year    the year the projection is for
+ * @param {number} [now]   the current year
+ * @returns {import("clock-core").Projection}
+ */
+export function outlookProjection(series, change, year, now = YEAR) {
+  const p = project(series, 1, Infinity, now);
+  const level = p.lastYear >= year ? p.lastValue : p.lastValue * (1 + change);
+  const at = (/** @type {number} */ y) => series[y] ?? level;
+  return { ...p, gUsed: 0, at, annual: at(now) };
+}
+
+/**
  * Everything still to be released, for ever, if the world cuts its emissions by the same share every year from now.
  * @param {number} rate  tonnes per year now
  * @param {number} cut   yearly cut (0.05 = 5% less every year)
@@ -38,12 +54,11 @@ export function yearsUntilUsed(left, rate, cut) {
  *    year's change since the base year (as displayed, 1 decimal) with where that line is now (as displayed, 0 decimals).
  * @param {Series} totalCo2   World total CO2 including land use, tonnes per year.
  * @param {Budget} B
- * @param {number} trendYears
- * @param {number} [maxGrowth]
+ * @param {{ total: number, year: number }} outlook  the change scientists project for `year` (see outlookProjection)
  * @param {number} [year]
  */
-export function budgetModel(totalCo2, B, trendYears, maxGrowth = Infinity, year = YEAR) {
-  const p = project(totalCo2, trendYears, maxGrowth, year);
+export function budgetModel(totalCo2, B, outlook, year = YEAR) {
+  const p = outlookProjection(totalCo2, outlook.total, outlook.year, year);
   /**
    * Tonnes emitted from 1 January of `origin` to fractional year x.
    * @param {number} origin @param {number} x
@@ -83,7 +98,7 @@ export function budgetModel(totalCo2, B, trendYears, maxGrowth = Infinity, year 
   const neededCh = shown(-P.cut * 100 * (year - P.base) / (P.target - P.base), 0);
   const actualCh = shown((rate / base - 1) * 100, 1);
   return {
-    cum, rate, bars,
+    cum, rate, bars, lastYear: p.lastYear,
     /** Official years before this one, as [year, tonnes] @type {[number, number][]} */
     history: p.years.filter((y) => y < year).map((y) => [y, totalCo2[y]]),
     pace: { base, needed: base * (1 + neededCh / 100), actualCh, neededCh, verdict: verdict(actualCh, neededCh) }

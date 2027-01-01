@@ -4,11 +4,12 @@ import assert from "node:assert/strict";
 import { co2Headline, methaneHeadline, paceStatus, trendBadge, guessComment, cutResult } from "../js/messages.js";
 
 test("co2Headline: one clear answer per pace verdict", () => {
-  assert.equal(co2Headline("backwards").tone, "bad");
-  assert.equal(co2Headline("backwards").title, "Going the wrong way");
-  assert.equal(co2Headline("offTrack").tone, "warn");
-  assert.equal(co2Headline("close").title, "Almost on track");
-  assert.equal(co2Headline("onTrack").tone, "ok");
+  assert.equal(co2Headline("backwards", 2019).tone, "bad");
+  assert.equal(co2Headline("backwards", 2019).title, "Not falling yet");
+  assert.match(co2Headline("backwards", 2019).text ?? "", /than in 2019/);
+  assert.equal(co2Headline("offTrack", 2019).tone, "warn");
+  assert.equal(co2Headline("close", 2019).title, "Almost on track");
+  assert.equal(co2Headline("onTrack", 2019).tone, "ok");
 });
 
 test("methaneHeadline follows the trend as displayed", () => {
@@ -20,16 +21,16 @@ test("methaneHeadline follows the trend as displayed", () => {
 test("paceStatus says what should have happened and what did", () => {
   const m = paceStatus("backwards", 2.8, -31, 2019, "1.5°C");
   assert.equal(m.tone, "bad");
-  assert.equal(m.title, "No, emissions are still rising");
-  assert.equal(m.text, "To keep 1.5°C within reach, they should be 31% lower than in 2019 by now. They're 2.8% higher.");
-  assert.equal(paceStatus("offTrack", -4, -31, 2019, "1.5°C").text, "To keep 1.5°C within reach, they should be 31% lower than in 2019 by now. They're 4.0% lower.");
+  assert.equal(m.title, "No, emissions are not falling yet");
+  assert.equal(m.text, "To keep 1.5°C within reach, they should be 31% lower than in 2019 by now. We estimate they are 2.8% higher.");
+  assert.equal(paceStatus("offTrack", -4, -31, 2019, "1.5°C").text, "To keep 1.5°C within reach, they should be 31% lower than in 2019 by now. We estimate they are 4.0% lower.");
   assert.equal(paceStatus("onTrack", -35, -31, 2019, "1.5°C").title, "Yes, fast enough");
 });
 
 test("trendBadge: rising is bad, falling is good, as displayed", () => {
-  assert.deepEqual(trendBadge(0.02), { tone: "bad", label: "▲ Rising" });
-  assert.deepEqual(trendBadge(-0.02), { tone: "ok", label: "▼ Falling" });
-  assert.deepEqual(trendBadge(0.0004), { tone: "warn", label: "● Steady" });
+  assert.deepEqual(trendBadge(0.02, 2025), { tone: "bad", label: "▲ Rising in 2025" });
+  assert.deepEqual(trendBadge(-0.02, 2025), { tone: "ok", label: "▼ Falling in 2025" });
+  assert.deepEqual(trendBadge(0.0004, 2025), { tone: "warn", label: "● Steady in 2025" });
   assert.deepEqual(trendBadge(null), { tone: "", label: "" });
 });
 

@@ -10,7 +10,8 @@
 import * as C from "clock-core";
 import CFG from "./config.js";
 import actions from "./actions.js";
-import { budgetModel, yearsUntilUsed } from "./model.js";
+import sources from "./sources.js";
+import { budgetModel, outlookProjection, yearsUntilUsed } from "./model.js";
 import { co2Headline, methaneHeadline, paceStatus, trendBadge, guessComment, cutResult } from "./messages.js";
 import { emissionsScene } from "./scene.js";
 import { storyPicture } from "./story.js";
@@ -74,6 +75,17 @@ const loadBudget = C.once(async () => {
 });
 
 // ---- Rendering helpers ---------------------------------------------------------------
+/**
+ * This year's emissions of a place. CO₂: the change scientists project, then level. Methane: its latest trend.
+ * @param {GasKey} key @param {C.Series} series @param {{ code: string, partOf?: string }} [country]  none: the world
+ */
+function estimate(key, series, country) {
+  if (key === "ch4") return C.project(series, CFG.trendYears, CFG.maxGrowth);
+  const { year, world, rest, countries } = CFG.outlook;
+  const change = !country ? world : countries[country.code] ?? (country.partOf === "EU" ? countries.OWID_EU27 : rest);
+  return outlookProjection(series, change, year);
+}
+
 /** @param {number} annual tonnes per year */
 const perSecond = (annual) => annual / C.SEC_PER_YEAR;
 
@@ -123,8 +135,7 @@ const showAnswer = C.showAnswer;
  */
 function answerFor(key, worldGrowth) {
   if (key === "ch4") return methaneHeadline(worldGrowth);
-  if (paceKey) return co2Headline(paceKey);
-  return co2Headline(C.shownSign(worldGrowth * 100, 1) > 0 ? "backwards" : "offTrack");
+  return co2Headline(paceKey || (C.shownSign(worldGrowth * 100, 1) > 0 ? "backwards" : "offTrack"), CFG.budget.paris.base);
 }
 
 // ---- Page ------------------------------------------------------------------------------
@@ -133,15 +144,19 @@ const T0 = Date.now();   // page-open time, shared by both gases
 /** @type {ReturnType<typeof budgetModel> | null} */
 let budget = null;   // once the budget data arrives
 
+/** The goal's limit, "1.5°C", kept in order inside Arabic text */
+const limitName = () => (C.isRtl() ? `\u2066${CFG.budget.thresholds[0].label}\u2069` : CFG.budget.thresholds[0].label);
+
 /**
- * The picture in the answer. CO₂: every year's emissions and the path of the Paris promise. Methane: its own line.
+ * The picture in the answer. CO₂: every year's emissions and the path needed for 1.5°C. Methane: its own line.
  * @param {GasKey} key @param {C.Series} series  the world's emissions of this gas
  */
 function answerChart(key, series) {
   const from = CFG.chartFrom, P = CFG.budget.paris;
   if (key === "co2") {
     if (!budget) return "";
-    return C.promiseChart({ from, to: P.target, now: YEAR, real: [...budget.history.filter(([y]) => y >= from), [YEAR, budget.rate]],
+    return C.promiseChart({ from, to: P.target, now: budget.lastYear, goal: t("a.chartGoal", { limit: limitName() }),
+      real: budget.history.filter(([y]) => y >= from),
       promise: [[P.base, budget.pace.base], [P.target, budget.pace.base * (1 - P.cut)]] });
   }
   const years = Object.keys(series).map(Number).filter((y) => y >= from);
@@ -151,11 +166,11 @@ function answerChart(key, series) {
 /** @param {GasData} data @param {GasKey} gasKey */
 function render(data, gasKey) {
   const gas = CFG.gases[gasKey];
-  const world = C.project(data.total[CFG.world], CFG.trendYears, CFG.maxGrowth);
+  const world = estimate(gasKey, data.total[CFG.world]);
   const wRate = perSecond(world.annual);
 
   const entries = CFG.countries.filter((c) => data.total[c.code]).map((c) => {
-    const e = C.project(data.total[c.code], CFG.trendYears, CFG.maxGrowth);
+    const e = estimate(gasKey, data.total[c.code], c);
     const pcs = data.perCap[c.code];
     return { ...c, ...e, name: C.regionName(C.flagRegion(c.flag), c.name || data.names[c.code] || c.code), perCap: pcs?.[e.lastYear] ?? null, rest: false, hasSeries: true };
   });
@@ -179,7 +194,7 @@ function render(data, gasKey) {
     const share = (e.annual / world.annual) * 100;
     const el = document.createElement("article");
     el.className = "card" + (e.rest ? " rest" : "");
-    const badge = trendBadge(e.growth);
+    const badge = trendBadge(e.growth, e.lastYear);
     el.innerHTML = `
       <header>
         <span class="flag" aria-hidden="true">${e.flag}</span>
@@ -244,7 +259,7 @@ let budgetTick = null;
 /** @param {C.Series} series */
 function renderBudget(series) {
   const B = CFG.budget;
-  const m = budgetModel(series, B, CFG.trendYears, CFG.maxGrowth);
+  const m = budgetModel(series, B, CFG.outlook);
   $("budget-bars").innerHTML = m.bars.map((b) => `
     <div class="goal-row">
       <div class="goal-top"><b>${escapeHtml(b.label)}</b><span class="goal-num">0</span> <span class="goal-unit">${t("a.tLeft")}</span>
@@ -271,7 +286,7 @@ function renderBudget(series) {
   renderStatusCards(m);
   paceKey = pace.verdict.key;
   budget = m;
-  if (document.body.dataset.gas === "co2") showAnswer(co2Headline(paceKey), answerChart("co2", series));
+  if (document.body.dataset.gas === "co2") showAnswer(co2Headline(paceKey, P.base), answerChart("co2", series));
   const span = Math.max(pace.base * 1.15, m.rate);
   $("pace-bar-actual").style.width = (m.rate / span) * 100 + "%";
   $("pace-bar-needed").style.insetInlineStart = (pace.needed / span) * 100 + "%";   // mirrors in right-to-left pages
@@ -289,7 +304,7 @@ function renderBudget(series) {
 }
 
 /**
- * The card under "Are we keeping our promise?": are emissions falling fast enough? The story tells how long each
+ * The card under "Are we on track for the 1.5°C goal?": are emissions falling fast enough? The story tells how long each
  * warming limit's budget lasts, so that is not repeated here; the bars sit under "More about this goal".
  * @param {ReturnType<typeof budgetModel>} m
  */
@@ -310,16 +325,16 @@ function startBudget() {
 /** The story needs the carbon budget and the countries' CO₂; without either it stays hidden. Runs once. */
 const startStory = C.once(async () => {
   const [series, data] = await Promise.all([loadBudget(), loadGas("co2")]);
-  const m = budgetModel(series, CFG.budget, CFG.trendYears, CFG.maxGrowth);
+  const m = budgetModel(series, CFG.budget, CFG.outlook);
   const now = C.tYears(), first = m.bars[0].at(now);
   const dots = (/** @type {number} */ tonnes) => Math.round(tonnes / 1e9);
 
   // This year's dots: the four largest and everyone else
-  const annual = (/** @type {string} */ code) => dots(C.project(data.total[code], CFG.trendYears, CFG.maxGrowth).annual);
+  const annual = (/** @type {{ code: string, partOf?: string } | undefined} */ c) => dots(estimate("co2", data.total[c ? c.code : CFG.world], c).annual);
   const largest = CFG.countries.filter((c) => data.total[c.code] && !c.partOf)
-    .map((c) => ({ label: C.regionName(C.flagRegion(c.flag), c.name || data.names[c.code] || c.code), dots: annual(c.code) }))
+    .map((c) => ({ label: C.regionName(C.flagRegion(c.flag), c.name || data.names[c.code] || c.code), dots: annual(c) }))
     .sort((a, b) => b.dots - a.dots).slice(0, 4);
-  const rest = annual(CFG.world) - largest.reduce((s, g) => s + g.dots, 0);
+  const rest = annual(undefined) - largest.reduce((s, g) => s + g.dots, 0);
   const who = [...largest, { label: t("story.everyone"), dots: rest }].map((g) => ({ ...g, label: `${g.label}: ${g.dots}` }));
 
   const perPerson = (/** @type {string} */ code) => { const s = data.perCap[code]; return s[Math.max(...Object.keys(s).map(Number))]; };
@@ -331,7 +346,6 @@ const startStory = C.once(async () => {
   const top = CFG.budget.thresholds[CFG.budget.thresholds.length - 1];
   C.fill("bud-top", fmt[0].format(top.gt));
   C.fill("bud-from", CFG.budget.from);
-  document.querySelectorAll("[data-bud-figures]").forEach((el) => { /** @type {HTMLAnchorElement} */ (el).href = CFG.budget.figuresUrl; });
   C.fill("fall-2020", C.pct((1 - world[2020] / world[2019]) * 100, 0));
   C.fill("car-tonnes", fmt[1].format(CFG.carTonnes));
 
@@ -436,8 +450,13 @@ const scene = C.startScene(document.querySelector("canvas.scene"), emissionsScen
   { groundAt: document.querySelector("header.top") });
 C.wireHelp();
 C.wireHelp("sure");
+C.wireSources(sources);
 const deck = C.startDeck(() => document.body.dataset.gas === "co2" ? async () => (await startStory()).open() : null,
   $("countries-title"));
 C.fill("year", YEAR);
+C.fill("outlook-year", CFG.outlook.year);
+C.fill("outlook-world", C.signedPct(CFG.outlook.world * 100, 1));
+C.fill("outlook-total", C.signedPct(CFG.outlook.total * 100, 1));
+document.querySelectorAll("[data-bud-figures]").forEach((el) => { /** @type {HTMLAnchorElement} */ (el).href = CFG.budget.figuresUrl; });
 startBudget();
 show(fromHash());
