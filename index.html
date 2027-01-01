@@ -377,12 +377,13 @@ so far  = this year's estimate × fraction of the year elapsed (UTC)</pre>
       <div data-step="choose">
         <h3 data-i18n="s5.h">What if we cut it every year?</h3>
         <p data-i18n="s5.p">Move the slider to choose how much:</p>
-        <p class="story-big cut-now"><output id="cut-out" for="cut"></output> <span data-i18n="story.pic.cut">less every year</span></p>
-        <input id="cut" type="range" min="0" max="30" value="0" aria-label="Yearly cut, in percent" data-i18n-attr="aria-label:s5.aria">
+        <!-- Above the slider: a hand on the slider hides what is under it -->
         <div class="status-card" id="cut-result" aria-live="polite">
           <p class="sc-title" id="cut-title"></p>
           <p class="sc-text" id="cut-text"></p>
         </div>
+        <p class="story-big cut-now"><output id="cut-out" for="cut"></output> <span data-i18n="story.pic.cut">less every year</span></p>
+        <input id="cut" type="range" min="0" max="30" value="0" aria-label="Yearly cut, in percent" data-i18n-attr="aria-label:s5.aria">
         <p class="sure"><button type="button" class="link-btn" data-open-sure aria-haspopup="dialog" data-i18n="sure.open">How sure is this?</button>
           <button type="button" class="link-btn" data-open-sources aria-haspopup="dialog" data-i18n="from.open">Where do these numbers come from?</button></p>
         <small class="story-extra"><span data-i18n="s5.fall">In 2020, when the pandemic stopped much of the world, CO₂ from fossil fuels and cement fell by about <span data-fall-2020></span>.</span>
