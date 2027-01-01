@@ -6,7 +6,7 @@
 - World and per-country emissions emitted so far in the current year, ticking every second.
 - Countries: China, United States, India, European Union, Russia, Japan, Iran, Indonesia, Saudi Arabia, South Korea, Germany, Canada, Mexico, Brazil, Türkiye, South Africa, Australia, United Kingdom, plus rest of world.
 - For each: share of world total, tonnes per second, latest published annual figure, projected figure for the current year, emissions per person, year-on-year trend, and history since 2015.
-- A short story in five steps: the carbon budget for 1.5°C as dots of one billion tonnes, how much has been used since 2016, how long the rest lasts, who releases it, and a slider to try a yearly cut.
+- A short story in five steps: the carbon budget for 1.5°C as clouds of one billion tonnes, how much has been used since 2016, how long the rest lasts, who releases it, and a slider to try a yearly cut.
 - A switch between CO₂ and methane, and a plain-language explanation of how each gas causes warming.
 - Where every number comes from, with links to the original sources: https://ramialbatal.github.io/emissions-clock/#sources
 - Languages: English, French (?lang=fr), Spanish (?lang=es) and Arabic (?lang=ar).

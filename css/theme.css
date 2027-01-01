@@ -48,7 +48,7 @@ body[data-gas="co2"] .ch4-only, body[data-gas="ch4"] .co2-only { display: none; 
 .pic-key { visibility: hidden; position: absolute; inset: auto 0 0; display: flex; flex-wrap: wrap; gap: 0 12px; margin: 0; font-size: .78rem; color: var(--muted); }
 [data-show="choose"] .pic-key { visibility: visible; }   /* over the picture: story.js leaves it room */
 .pic-key i { display: inline-block; width: 10px; height: 10px; margin-inline-end: 6px; border-radius: 50%; }
-.pic-key .ash { background: rgb(84,66,58); }
+.pic-key .ash { background: rgb(92,84,82); }
 .pic-key .coming { background: rgb(255,95,70); }
 .pic-key .saved { background: rgb(79,209,139); }
 [data-show="choose"] .pic-caption { display: none; }   /* the chosen cut stands right above its slider instead */

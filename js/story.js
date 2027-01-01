@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * Emissions Clock: the story's picture. One dot is one billion tonnes of CO₂, in every step: the dots we could
+ * Emissions Clock: the story's picture. One small cloud (a "dot" in the code) is one billion tonnes of CO₂, in every step: the clouds we could
  * release after the Paris Agreement burn away year by year, then show who released the last published year's, then what a yearly
  * cut would save. The words are in index.html, the calculations in model.js; clock-core's startStory says which step
  * is being read. The canvas sleeps as soon as the dots have settled.
@@ -23,13 +23,20 @@ import { stillToCome } from "./model.js";
 
 const FREE = /** @type {RGB} */ ([255, 179, 71]);      // can still be released
 const FLASH = /** @type {RGB} */ ([255, 244, 214]);    // being released right now
-const ASH = /** @type {RGB} */ ([84, 66, 58]);         // already released
+const ASH = /** @type {RGB} */ ([92, 84, 82]);         // already released
 const COMING = /** @type {RGB} */ ([255, 95, 70]);     // will be released
 const SAVED = /** @type {RGB} */ ([79, 209, 139]);     // never released
 const YEARS = /** @type {RGB[]} */ ([[255, 224, 130], [255, 138, 61]]);   // one year, the next, and so on
 const WHO = /** @type {RGB[]} */ ([[255, 107, 61], [92, 190, 255], [255, 214, 90], [190, 150, 255], [150, 165, 160]]);
 
 const BURN_SECONDS = 7;   // time to replay the years since the Paris Agreement
+/** A puffy cloud around 0, 0, about 1.9 wide. Made on first use: the tests have no canvas. @returns {Path2D} */
+function cloud() {
+  const p = new Path2D();
+  for (const [x, y, r] of [[-0.52, 0.22, 0.43], [-0.1, -0.2, 0.55], [0.5, 0.16, 0.49]]) { p.moveTo(x + r, y); p.arc(x, y, r, 0, Math.PI * 2); }
+  p.rect(-0.52, 0.1, 1.02, 0.55);
+  return p;
+}
 const LABEL = 21;         // height kept for a group's label
 
 /**
@@ -148,6 +155,8 @@ export function storyPicture(picture, { m, since, now, who, whoYear }) {
     if (!frame) last = 0;   // asleep: the next move starts its own clock
   }
 
+  const shape = cloud();
+
   function paint() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
@@ -155,8 +164,11 @@ export function storyPicture(picture, { m, since, now, who, whoYear }) {
       if (d.a < 0.02 || d.r < 0.2) continue;
       ctx.globalAlpha = d.a;
       ctx.fillStyle = `rgb(${d.c.map(Math.round).join()})`;
-      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+      const size = d.r * 1.15 * dpr;
+      ctx.setTransform(size, 0, 0, size, d.x * dpr, d.y * dpr);
+      ctx.fill(shape);
     }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalAlpha = 1;
     ctx.fillStyle = "#e8efec";
     ctx.font = "600 14px system-ui, sans-serif";

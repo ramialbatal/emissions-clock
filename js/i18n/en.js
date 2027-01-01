@@ -94,7 +94,7 @@ export default {
   "from.live.x": "Our estimate, not a measurement. We start from the latest yearly figures, add the change that scientists project for the following year, and spread the year evenly. For methane, we continue the latest yearly change.",
   "from.goal.t": "The goal: 1.5°C",
   "from.goal.x": "In the Paris Agreement (article 2), countries agreed to keep warming well below 2°C and to try to limit it to 1.5°C. Warming was about 1.4°C in 2025.",
-  "from.budget.t": "The dots: how much CO₂ is left",
+  "from.budget.t": "The clouds: how much CO₂ is left",
   "from.budget.x": "Worked out every year by the scientists of the Global Carbon Budget. It is a best estimate: staying within it gives about a one in two chance, so the real amount could be smaller or larger.",
   "from.track.t": "Are we on track?",
   "from.track.x": "UN climate scientists (IPCC) found that CO₂ has to fall by about 48% from 2019 to 2030 to keep 1.5°C in reach. Countries did not promise this exact cut. We draw it as a straight line to keep it simple.",
