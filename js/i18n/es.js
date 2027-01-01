@@ -34,7 +34,7 @@ export default {
   "pace.title": "El ritmo de París",
   "pace.note": "Los países acordaron un límite de calentamiento, no un ritmo anual. Los científicos del clima de la ONU (IPCC) calcularon que, para que 1,5 °C siga a nuestro alcance con más o menos un 50% de probabilidad, el CO₂ tiene que bajar un <b id=\"pace-target\"></b> entre <span data-paris-base></span> y <span data-paris-target></span>. Para simplificar, trazamos una línea recta: a estas alturas ya debería estar un <b id=\"pace-needed\"></b> por debajo del nivel de <span data-paris-base></span>. Según nuestra estimación, la diferencia real con <span data-paris-base></span> es de <b id=\"pace-actual\"></b>.",
   "pace.should": "Dónde deberían estar las emisiones ahora",
-  "pace.legend1": "<i class=\"sw\"></i>Emisiones este año",
+  "pace.legend1": "<i class=\"sw\"></i>Nuestra estimación para este año",
   "pace.legend2": "<i class=\"sw mark\"></i>Dónde deberían estar ahora",
   "st.src": "Presupuestos con un 50% de probabilidad de no superar cada límite: <a data-bud-source href=\"https://globalcarbonbudget.org/\" rel=\"noopener\"></a> (contados desde el 1 de enero de <span data-bud-from></span>, por lo que se suman las emisiones que faltaban hasta esa fecha). Ritmo: Sexto Informe de Evaluación del IPCC. Los «años que quedan» suponen que las emisiones se mantienen al nivel actual.",
 
@@ -121,7 +121,7 @@ export default {
 
   "a.rest": "Resto del mundo",
   "a.partOf": "parte de: {name}",
-  "a.tonnesIn": "toneladas en {year}",
+  "a.tonnesIn": "toneladas en lo que va de {year}",
   "a.shareTitle": "{pct} del total mundial",
   "a.share": "{pct} del {gas} mundial",
   "a.more": "Más",
@@ -186,7 +186,7 @@ export default {
   "s3.s": "Cada franja de color es un año de emisiones al nivel actual.",
   "s4.h": "¿Quién lo emite?",
   "s4.p": "China es quien más emite. Tiene mucha más población que la mayoría de los países, pero también por persona supera la media mundial. Y <b>una persona en Estados Unidos</b> emite más o menos tanto como <b><span data-us-india></span> personas en la India</b>.",
-  "s4.s": "CO₂ de este año procedente del carbón, el petróleo, el gas y el cemento, contado donde se emite, no donde se compran los productos.",
+  "s4.s": "CO₂ del carbón, el petróleo, el gas y el cemento en <span data-who-year></span>, el último año con cifras. Se cuenta donde se emite, no donde se compran los productos.",
   "s5.h": "¿Y si lo reducimos cada año?",
   "s5.p": "Mueve el control para elegir cuánto:",
   "s5.aria": "Reducción anual, en porcentaje",

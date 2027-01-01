@@ -41,7 +41,7 @@ export default {
   // Cards and budget bars (app.js)
   "a.rest": "Rest of world",
   "a.partOf": "part of {name}",
-  "a.tonnesIn": "tonnes in {year}",
+  "a.tonnesIn": "tonnes so far in {year}",
   "a.shareTitle": "{pct} of the world total",
   "a.share": "{pct} of the world's {gas}",
   "a.more": "More",

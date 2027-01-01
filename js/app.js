@@ -329,8 +329,8 @@ const startStory = C.once(async () => {
   const now = C.tYears(), first = m.bars[0].at(now);
   const dots = (/** @type {number} */ tonnes) => Math.round(tonnes / 1e9);
 
-  // This year's dots: the four largest and everyone else
-  const annual = (/** @type {{ code: string, partOf?: string } | undefined} */ c) => dots(estimate("co2", data.total[c ? c.code : CFG.world], c).annual);
+  // The dots of the last published year: the four largest and everyone else
+  const annual = (/** @type {{ code: string, partOf?: string } | undefined} */ c) => dots(estimate("co2", data.total[c ? c.code : CFG.world], c).lastValue);
   const largest = CFG.countries.filter((c) => data.total[c.code] && !c.partOf)
     .map((c) => ({ label: C.regionName(C.flagRegion(c.flag), c.name || data.names[c.code] || c.code), dots: annual(c) }))
     .sort((a, b) => b.dots - a.dots).slice(0, 4);
@@ -339,6 +339,8 @@ const startStory = C.once(async () => {
 
   const perPerson = (/** @type {string} */ code) => { const s = data.perCap[code]; return s[Math.max(...Object.keys(s).map(Number))]; };
   const world = data.total[CFG.world];
+  const whoYear = Math.max(...Object.keys(world).map(Number));
+  C.fill("who-year", whoYear);
   C.fill("dots-total", fmt[0].format(dots(m.bars[0].total)));
   C.fill("dots-used", fmt[0].format(dots(first.used)));
   C.fill("dots-pct", C.pct(first.pct, 0));
@@ -350,7 +352,7 @@ const startStory = C.once(async () => {
   C.fill("car-tonnes", fmt[1].format(CFG.carTonnes));
 
   const box = $("story");
-  const picture = storyPicture(/** @type {HTMLElement} */ (box.querySelector(".story-picture")), { m, since: CFG.budget.since, now, who });
+  const picture = storyPicture(/** @type {HTMLElement} */ (box.querySelector(".story-picture")), { m, since: CFG.budget.since, now, who, whoYear });
 
   // The guess
   const guess = /** @type {HTMLInputElement} */ ($("guess"));
@@ -368,18 +370,19 @@ const startStory = C.once(async () => {
 
   // The yearly cut
   const cut = /** @type {HTMLInputElement} */ ($("cut"));
+  const resultFor = (/** @type {number} */ percent) => cutResult(m.bars.map((b) => {
+    const { left } = b.at(now);
+    return { label: b.label, years: yearsUntilUsed(left, m.rate, percent / 100), uncut: yearsUntilUsed(left, m.rate, 0) };
+  }), now);
+  C.steadyCard($("cut-result"), Array.from({ length: Number(cut.max) + 1 }, (_, percent) => resultFor(percent)));
   const showCut = () => {
-    const yearly = cut.valueAsNumber / 100;
     $("cut-out").textContent = C.pct(cut.valueAsNumber, 0);
     cut.setAttribute("aria-valuetext", C.pct(cut.valueAsNumber, 0));
-    const result = cutResult(m.bars.map((b) => {
-      const { left } = b.at(now);
-      return { label: b.label, years: yearsUntilUsed(left, m.rate, yearly), uncut: yearsUntilUsed(left, m.rate, 0) };
-    }), now);
+    const result = resultFor(cut.valueAsNumber);
     $("cut-result").dataset.tone = result.tone;
     $("cut-title").textContent = `${result.icon} ${result.title}`;
     $("cut-text").textContent = result.text ?? "";
-    picture.setCut(yearly);
+    picture.setCut(cut.valueAsNumber / 100);
   };
   cut.addEventListener("input", showCut);
   showCut();

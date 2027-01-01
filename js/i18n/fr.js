@@ -34,7 +34,7 @@ export default {
   "pace.title": "Au rythme de l’Accord de Paris ?",
   "pace.note": "Les pays se sont mis d’accord sur une limite de réchauffement, pas sur un rythme annuel. Les scientifiques du climat de l’ONU (GIEC) ont calculé que, pour que 1,5 °C reste atteignable avec environ une chance sur deux, le CO₂ doit baisser de <b id=\"pace-target\"></b> entre <span data-paris-base></span> et <span data-paris-target></span>. Pour faire simple, nous traçons une ligne droite : il devrait donc déjà être <b id=\"pace-needed\"></b> plus bas qu’en <span data-paris-base></span>. Selon notre estimation, l’écart avec <span data-paris-base></span> est en réalité de <b id=\"pace-actual\"></b>.",
   "pace.should": "Où les émissions devraient en être aujourd’hui",
-  "pace.legend1": "<i class=\"sw\"></i>Émissions cette année",
+  "pace.legend1": "<i class=\"sw\"></i>Notre estimation pour cette année",
   "pace.legend2": "<i class=\"sw mark\"></i>Où elles devraient en être aujourd’hui",
   "st.src": "Budgets calculés pour une chance sur deux de rester sous chaque limite : <a data-bud-source href=\"https://globalcarbonbudget.org/\" rel=\"noopener\"></a> (comptés à partir du 1er janvier <span data-bud-from></span> les émissions d’ici là s’y ajoutent). Rythme : sixième rapport d’évaluation du GIEC. Les « années restantes » supposent que les émissions restent à leur niveau actuel.",
 
@@ -121,7 +121,7 @@ export default {
 
   "a.rest": "Reste du monde",
   "a.partOf": "fait partie de : {name}",
-  "a.tonnesIn": "tonnes en {year}",
+  "a.tonnesIn": "tonnes depuis début {year}",
   "a.shareTitle": "{pct} du total mondial",
   "a.share": "{pct} des émissions mondiales de {gas}",
   "a.more": "Détails",
@@ -186,7 +186,7 @@ export default {
   "s3.s": "Chaque bande de couleur représente une année d’émissions au niveau actuel.",
   "s4.h": "Qui rejette tout cela ?",
   "s4.p": "La Chine rejette le plus. Elle est bien plus peuplée que la plupart des pays, mais par personne aussi, elle dépasse la moyenne mondiale. Et <b>un habitant des États-Unis</b> rejette à peu près autant que <b><span data-us-india></span> habitants de l’Inde</b>.",
-  "s4.s": "CO₂ de cette année issu du charbon, du pétrole, du gaz et du ciment, compté là où il est rejeté, et non là où les produits sont achetés.",
+  "s4.s": "CO₂ du charbon, du pétrole, du gaz et du ciment en <span data-who-year></span>, la dernière année connue. Il est compté là où il est rejeté, et non là où les produits sont achetés.",
   "s5.h": "Et si on en rejetait moins ?",
   "s5.p": "Déplacez le curseur pour choisir :",
   "s5.aria": "Baisse annuelle, en pourcentage",

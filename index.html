@@ -80,10 +80,10 @@
   </script>
   <!-- Open the connection to the data source early: the numbers come from there -->
   <link rel="preconnect" href="https://ourworldindata.org" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@8804e44bed0b2370068373967d9427853dbaa371/clock-core.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@96422f2923a1ce8532b9f36a0b245ee529ca880a/clock-core.css">
   <link rel="stylesheet" href="css/theme.css">
   <!-- clock-core is pinned to an exact commit; to upgrade, change it here, in the CSS link above and in package.json -->
-  <script type="importmap">{ "imports": { "clock-core": "https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@8804e44bed0b2370068373967d9427853dbaa371/clock-core.js" } }</script>
+  <script type="importmap">{ "imports": { "clock-core": "https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@96422f2923a1ce8532b9f36a0b245ee529ca880a/clock-core.js" } }</script>
   <!-- If the page code can't load (CDN down, very old browser), show the error box instead of a spinner forever -->
   <script>
     function clockLoadFailed() {
@@ -182,7 +182,7 @@
             <span data-paris-base></span> and <span data-paris-target></span>. We draw that as a straight line to keep it simple: by now CO₂ should be <b id="pace-needed"></b>
             below <span data-paris-base></span>. We estimate it is actually <b id="pace-actual"></b> compared with <span data-paris-base></span>.</p>
           <div class="goal-bar"><i id="pace-bar-actual"></i><span id="pace-bar-needed" title="Where emissions should be now" data-i18n-attr="title:pace.should"></span></div>
-          <div class="goal-legend"><span data-i18n="pace.legend1"><i class="sw"></i>Emissions this year</span><span data-i18n="pace.legend2"><i class="sw mark"></i>Where they should be now</span></div>
+          <div class="goal-legend"><span data-i18n="pace.legend1"><i class="sw"></i>Our estimate for this year</span><span data-i18n="pace.legend2"><i class="sw mark"></i>Where they should be now</span></div>
         </div>
         <p class="src" data-i18n="st.src">Budgets for a 50% chance of staying below each limit: <a data-bud-source href="https://globalcarbonbudget.org/" rel="noopener"></a>
           (counted from 1 January <span data-bud-from></span>, so emissions still to come before then are added on).
@@ -372,7 +372,7 @@ so far  = this year's estimate × fraction of the year elapsed (UTC)</pre>
         <h3 data-i18n="s4.h">Who is releasing it?</h3>
         <p data-i18n="s4.p">China releases the most. It has many more people than most countries, but per person it is also above the world average. And <b>one person in
           the United States</b> releases about as much as <b><span data-us-india></span> people in India</b>.</p>
-        <small data-i18n="s4.s">This year's CO₂ from coal, oil, gas and cement, counted where it is released, not where the products are bought.</small>
+        <small data-i18n="s4.s">CO₂ from coal, oil, gas and cement in <span data-who-year></span>, the latest year with figures. It is counted where it is released, not where the products are bought.</small>
       </div>
       <div data-step="choose">
         <h3 data-i18n="s5.h">What if we cut it every year?</h3>

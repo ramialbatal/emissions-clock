@@ -58,7 +58,7 @@ the last published year), and a straight path from 2019 to the 48% cut by 2030 t
 
 "How did we get here?" explains the CO₂ view in five short steps (`js/story.js`, one slide each). One
 dot is one billion tonnes in every step: the budget for 1.5°C left at the Paris Agreement, the years since then burning
-through it, a guess at how long the rest lasts, who releases this year's dots, and a slider to try a yearly cut. Every
+through it, a guess at how long the rest lasts, who released the last published year's dots, and a slider to try a yearly cut. Every
 number is worked out from the same live data as the rest of the page. With a yearly cut, everything still to come adds up to
 this year's emissions ÷ -ln(1 - cut); the world can stay below a warming limit if that fits in what is left of its budget.
 

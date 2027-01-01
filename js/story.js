@@ -1,7 +1,7 @@
 // @ts-check
 /**
  * Emissions Clock: the story's picture. One dot is one billion tonnes of CO₂, in every step: the dots we could
- * release after the Paris Agreement burn away year by year, then show who releases this year's, then what a yearly
+ * release after the Paris Agreement burn away year by year, then show who released the last published year's, then what a yearly
  * cut would save. The words are in index.html, the calculations in model.js; clock-core's startStory says which step
  * is being read. The canvas sleeps as soon as the dots have settled.
  */
@@ -17,7 +17,8 @@ import { stillToCome } from "./model.js";
  * @property {ReturnType<typeof import("./model.js").budgetModel>} m
  * @property {number} since   first year counted
  * @property {number} now     today, in fractional years
- * @property {Group[]} who    this year's dots, by country
+ * @property {Group[]} who    the last published year's dots, by country
+ * @property {number} whoYear  that year
  */
 
 const FREE = /** @type {RGB} */ ([255, 179, 71]);      // can still be released
@@ -59,7 +60,7 @@ export function layoutDots(groups, w, h, largest = 40) {
  * @param {HTMLElement} picture  the .story-picture: a [data-pic-num], a [data-pic-note], a canvas and a .pic-key
  * @param {StoryData} data
  */
-export function storyPicture(picture, { m, since, now, who }) {
+export function storyPicture(picture, { m, since, now, who, whoYear }) {
   const canvas = /** @type {HTMLCanvasElement} */ (picture.querySelector("canvas"));
   const ctx = /** @type {CanvasRenderingContext2D} */ (canvas.getContext("2d"));
   const key = /** @type {HTMLElement} */ (picture.querySelector(".pic-key"));
@@ -115,7 +116,7 @@ export function storyPicture(picture, { m, since, now, who }) {
     const left = total - (step === "promise" ? 0 : step === "spent" ? usedAt(year) : used);
     if (step === "who") {
       setText(num, fmt[0].format(who.reduce((s, g) => s + g.dots, 0)));
-      setText(note, t("story.pic.year", { year: Math.floor(now) }));
+      setText(note, t("story.pic.year", { year: whoYear }));
     } else {
       setText(num, fmt[0].format(left));
       setText(note, step === "spent" ? t("story.pic.leftIn", { year: Math.floor(Math.min(year, now)) }) : t("story.pic.left"));
