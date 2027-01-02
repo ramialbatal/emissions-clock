@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="meta.title">Live CO₂ &amp; Methane Emissions Clock: World and Countries in Real Time</title>
-  <meta name="description" data-i18n-attr="content:meta.description" content="Watch global CO₂ and methane emissions rise second by second. A live emissions clock for the world, China, the US, India, the EU and other major emitters, based on Global Carbon Budget data.">
-  <meta name="keywords" content="CO2 emissions, carbon emissions, methane emissions, emissions clock, live CO2 counter, greenhouse gases, climate change, carbon dioxide by country, Global Carbon Budget">
+  <title data-i18n="meta.title">CO₂ Emissions Tracker: How Much Can the World Still Emit?</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="Watch global CO₂ and methane emissions rise second by second. A live emissions tracker for the world, China, the US, India, the EU and other major emitters, based on Global Carbon Budget data.">
+  <meta name="keywords" content="CO2 emissions, carbon emissions, methane emissions, emissions tracker, CO2 tracker, live CO2 counter, greenhouse gases, climate change, carbon dioxide by country, Global Carbon Budget">
   <!-- Languages: English at the plain address, the others with ?lang=. The script below picks the language before
        the first paint (?lang=, then the visitor's last choice, then the browser), sets <html lang dir>, points the
        canonical address at that language, and hides the page until the translation is in (clock-core translatePage). -->
-  <link rel="canonical" href="https://ramialbatal.github.io/emissions-clock/">
-  <link rel="alternate" hreflang="en" href="https://ramialbatal.github.io/emissions-clock/">
-  <link rel="alternate" hreflang="fr" href="https://ramialbatal.github.io/emissions-clock/?lang=fr">
-  <link rel="alternate" hreflang="es" href="https://ramialbatal.github.io/emissions-clock/?lang=es">
-  <link rel="alternate" hreflang="ar" href="https://ramialbatal.github.io/emissions-clock/?lang=ar">
-  <link rel="alternate" hreflang="x-default" href="https://ramialbatal.github.io/emissions-clock/">
+  <link rel="canonical" href="https://ramialbatal.github.io/co2-emissions-tracker/">
+  <link rel="alternate" hreflang="en" href="https://ramialbatal.github.io/co2-emissions-tracker/">
+  <link rel="alternate" hreflang="fr" href="https://ramialbatal.github.io/co2-emissions-tracker/?lang=fr">
+  <link rel="alternate" hreflang="es" href="https://ramialbatal.github.io/co2-emissions-tracker/?lang=es">
+  <link rel="alternate" hreflang="ar" href="https://ramialbatal.github.io/co2-emissions-tracker/?lang=ar">
+  <link rel="alternate" hreflang="x-default" href="https://ramialbatal.github.io/co2-emissions-tracker/">
   <script>
     (function () {
       var ok = ["en", "fr", "es", "ar"], q = new URLSearchParams(location.search), saved = null, h = document.documentElement;
@@ -41,26 +41,26 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI for things that matter">
-  <meta property="og:title" content="Live CO₂ &amp; Methane Emissions Clock">
+  <meta property="og:title" content="CO₂ Emissions Tracker: How Much Can the World Still Emit?">
   <meta property="og:description" content="Global and national greenhouse gas emissions, ticking in real time, based on the latest published data.">
-  <meta property="og:url" content="https://ramialbatal.github.io/emissions-clock/">
-  <meta property="og:image" content="https://ramialbatal.github.io/emissions-clock/img/og-image.png">
+  <meta property="og:url" content="https://ramialbatal.github.io/co2-emissions-tracker/">
+  <meta property="og:image" content="https://ramialbatal.github.io/co2-emissions-tracker/img/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Emissions Clock showing world CO₂ emitted so far this year">
+  <meta property="og:image:alt" content="CO₂ Emissions Tracker showing world CO₂ emitted so far this year">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Live CO₂ &amp; Methane Emissions Clock">
+  <meta name="twitter:title" content="CO₂ Emissions Tracker: How Much Can the World Still Emit?">
   <meta name="twitter:description" content="Global and national greenhouse gas emissions, ticking in real time, based on the latest published data.">
-  <meta name="twitter:image" content="https://ramialbatal.github.io/emissions-clock/img/og-image.png">
+  <meta name="twitter:image" content="https://ramialbatal.github.io/co2-emissions-tracker/img/og-image.png">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Emissions Clock",
-    "alternateName": "Live CO₂ and Methane Emissions Clock",
-    "url": "https://ramialbatal.github.io/emissions-clock/",
-    "description": "A real-time clock estimating carbon dioxide (CO₂) and methane emissions so far this year for the world and major emitting countries, projected from the latest published data.",
+    "name": "CO₂ Emissions Tracker",
+    "alternateName": "Live CO₂ and Methane CO₂ Emissions Tracker",
+    "url": "https://ramialbatal.github.io/co2-emissions-tracker/",
+    "description": "A live tracker estimating carbon dioxide (CO₂) and methane emissions so far this year for the world and major emitting countries, projected from the latest published data.",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Any (web browser)",
     "isAccessibleForFree": true,
@@ -80,10 +80,10 @@
   </script>
   <!-- Open the connection to the data source early: the numbers come from there -->
   <link rel="preconnect" href="https://ourworldindata.org" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@25188339614ee26ad2a395fc1a5afec422ed4482/clock-core.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@f81a2034f3ee78049fa1c356f71df08e03261ed7/clock-core.css">
   <link rel="stylesheet" href="css/theme.css">
   <!-- clock-core is pinned to an exact commit; to upgrade, change it here, in the CSS link above and in package.json -->
-  <script type="importmap">{ "imports": { "clock-core": "https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@25188339614ee26ad2a395fc1a5afec422ed4482/clock-core.js" } }</script>
+  <script type="importmap">{ "imports": { "clock-core": "https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@f81a2034f3ee78049fa1c356f71df08e03261ed7/clock-core.js" } }</script>
   <!-- If the page code can't load (CDN down, very old browser), show the error box instead of a spinner forever -->
   <script>
     function clockLoadFailed() {
@@ -105,7 +105,7 @@
   <canvas class="scene" aria-hidden="true"></canvas>
   <header class="top">
     <div class="wrap">
-      <h1 data-i18n="h.title"><span data-gas-label>CO₂</span> Emissions Clock</h1>
+      <h1 data-i18n="h.title"><span data-gas-label>CO₂</span> Emissions Tracker</h1>
       <p class="sub" data-i18n="h.sub">How much the world is releasing, live, and whether we're on track</p>
       <div class="gas-bar">
         <div class="gas-switch" role="group" aria-label="Choose greenhouse gas" data-i18n-attr="aria-label:h.switch">
@@ -121,7 +121,7 @@
 
   <noscript>
     <div class="status">
-      <p><strong>This live clock needs JavaScript.</strong></p>
+      <p><strong>This live tracker needs JavaScript.</strong></p>
       <p class="hint">It estimates carbon dioxide (CO₂) and methane emissions so far this year for the world and major
         emitters (China, the United States, India, the European Union, Russia, Japan and more) by projecting the latest
         published annual figures (Global Carbon Budget; Jones et al.) and spreading them evenly over the year.</p>
@@ -411,13 +411,11 @@ so far  = this year's estimate × fraction of the year elapsed (UTC)</pre>
   </dialog>
 
   <footer class="wrap foot">
-    <p data-i18n="f.about"><strong>Emissions Clock</strong> estimates how much carbon dioxide (CO₂) and methane the world and the biggest
+    <p data-i18n="f.about">The <strong>CO₂ Emissions Tracker</strong> estimates how much carbon dioxide (CO₂) and methane the world and the biggest
       emitting countries have released so far this year, updated every second from the latest published yearly data.</p>
-    <p class="related" data-i18n="f.related">See also the <a href="https://ramialbatal.github.io/renewables-clock/">Renewables Clock</a>, the
-      <a href="https://ramialbatal.github.io/jobs-clock/">Jobs Clock</a>, the <a href="https://ramialbatal.github.io/peace-clock/">Peace Clock</a> and the <a href="https://ramialbatal.github.io/warming-clock/">Warming Clock</a> ·
-      Part of <a href="https://ramialbatal.github.io/">AI for things that matter</a></p>
+    <p class="related" data-i18n="f.related">See also: <a href="https://ramialbatal.github.io/renewable-energy-tracker/">Renewable Energy Tracker</a>, <a href="https://ramialbatal.github.io/unemployment-tracker/">Unemployment Tracker</a>, <a href="https://ramialbatal.github.io/peace-tracker/">Peace Tracker</a>, <a href="https://ramialbatal.github.io/global-warming-tracker/">Global Warming Tracker</a> · Part of <a href="https://ramialbatal.github.io/">AI for things that matter</a></p>
     <p data-i18n="f.links">Estimates only · data is pulled fresh on every visit ·
-      <a href="https://github.com/ramialbatal/emissions-clock" rel="noopener">Source code</a></p>
+      <a href="https://github.com/ramialbatal/co2-emissions-tracker" rel="noopener">Source code</a></p>
   </footer>
 
 </body>

@@ -1,10 +1,10 @@
 // @ts-check
-/** Emissions Clock in French. Keys: see en.js and the data-i18n attributes in index.html. */
+/** CO₂ Emissions Tracker in French. Keys: see en.js and the data-i18n attributes in index.html. */
 export default {
-  "meta.title": "Horloge des émissions de CO₂ et de méthane en direct : le monde et chaque pays en temps réel",
-  "meta.description": "Regardez grimper, seconde après seconde, les émissions mondiales de CO₂ et de méthane. Une horloge en direct pour le monde, la Chine, les États-Unis, l’Inde, l’UE et les autres grands émetteurs, fondée sur les données du Global Carbon Budget.",
-  "meta.title.co2": "Horloge des émissions de CO₂ en direct : le monde et chaque pays en temps réel",
-  "meta.title.ch4": "Horloge des émissions de méthane en direct : le monde et chaque pays en temps réel",
+  "meta.title": "Suivi des émissions de CO₂ : combien le monde peut-il encore émettre ?",
+  "meta.description": "Regardez grimper, seconde après seconde, les émissions mondiales de CO₂ et de méthane. Un suivi en direct pour le monde, la Chine, les États-Unis, l’Inde, l’UE et les autres grands émetteurs, fondée sur les données du Global Carbon Budget.",
+  "meta.title.co2": "Suivi des émissions de CO₂ : combien le monde peut-il encore émettre ?",
+  "meta.title.ch4": "Suivi des émissions de méthane en direct : le monde et chaque pays",
   "gas.ch4.label": "Méthane",
   "gas.co2.inText": "CO₂",
   "gas.ch4.inText": "méthane",
@@ -12,7 +12,7 @@ export default {
   "gas.ch4.long": "du méthane (CH₄)",
   "gas.ch4.note": "Le méthane est compté en équivalent CO₂ : la quantité de CO₂ qui causerait le même réchauffement sur 100 ans. 1 t de méthane ≈ 27 à 30 t éq. CO₂.",
 
-  "h.title": "Horloge des émissions de <span data-gas-text>CO₂</span>",
+  "h.title": "Suivi des émissions de <span data-gas-text>CO₂</span>",
   "h.sub": "Combien le monde rejette, en direct, et si nous sommes sur la bonne voie",
   "h.switch": "Choisir le gaz à effet de serre",
   "h.help": "Comment le <span data-gas-text>CO₂</span> réchauffe-t-il la planète ?",
@@ -89,9 +89,9 @@ export default {
   "cmp.warming": "Réchauffement causé jusqu’ici",
   "cmp.note": "Ces chiffres portent sur 2010 à 2019, quand la planète s’était réchauffée d’environ 1,1 °C (environ 1,4 °C aujourd’hui). Avec les autres gaz, le total dépasse ce réchauffement, car la pollution de l’air (de fines particules) refroidit légèrement la planète et masque une partie du réchauffement. Source : GIEC, sixième rapport d’évaluation (AR6).",
 
-  "f.about": "<strong>L’Horloge des émissions</strong> estime la quantité de dioxyde de carbone (CO₂) et de méthane rejetée depuis le début de l’année par le monde et par les pays qui émettent le plus. Elle est mise à jour chaque seconde à partir des dernières données annuelles publiées.",
-  "f.related": "Voir aussi l’<a href=\"https://ramialbatal.github.io/renewables-clock/\">Horloge des renouvelables</a>, l’<a href=\"https://ramialbatal.github.io/jobs-clock/\">Horloge de l’emploi</a>, l’<a href=\"https://ramialbatal.github.io/peace-clock/\">Horloge de la paix</a> et l’<a href=\"https://ramialbatal.github.io/warming-clock/\">Horloge du réchauffement</a> · Fait partie de <a href=\"https://ramialbatal.github.io/\">AI for things that matter</a>",
-  "f.links": "Estimations uniquement · données actualisées à chaque visite · <a href=\"https://github.com/ramialbatal/emissions-clock\" rel=\"noopener\">Code source</a>",
+  "f.about": "Le <strong>Suivi des émissions de CO₂</strong> estime la quantité de dioxyde de carbone (CO₂) et de méthane rejetée depuis le début de l’année par le monde et par les pays qui émettent le plus. Il est mis à jour chaque seconde à partir des dernières données annuelles publiées.",
+  "f.related": "Voir aussi : <a href=\"https://ramialbatal.github.io/renewable-energy-tracker/\">Suivi de l’énergie renouvelable</a>, <a href=\"https://ramialbatal.github.io/unemployment-tracker/\">Suivi du chômage</a>, <a href=\"https://ramialbatal.github.io/peace-tracker/\">Suivi de la paix</a>, <a href=\"https://ramialbatal.github.io/global-warming-tracker/\">Suivi du réchauffement</a> · Fait partie de <a href=\"https://ramialbatal.github.io/\">AI for things that matter</a>",
+  "f.links": "Estimations uniquement · données actualisées à chaque visite · <a href=\"https://github.com/ramialbatal/co2-emissions-tracker\" rel=\"noopener\">Code source</a>",
 
   "msg.co2.onTrack.t": "Sur la bonne voie",
   "msg.co2.onTrack.x": "Les émissions mondiales de CO₂ baissent assez vite pour garder à portée l’objectif de l’Accord de Paris.",

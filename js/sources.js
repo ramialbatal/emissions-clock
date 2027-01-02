@@ -7,7 +7,7 @@
 import CFG from "./config.js";
 
 const budget = { name: `${CFG.budget.source} (PDF)`, url: CFG.budget.figuresUrl };
-const calculation = { name: "Our calculation (GitHub)", url: "https://github.com/ramialbatal/emissions-clock/blob/main/js/model.js" };
+const calculation = { name: "Our calculation (GitHub)", url: "https://github.com/ramialbatal/co2-emissions-tracker/blob/main/js/model.js" };
 
 /** @type {import("clock-core").SourceNote[]} */
 export default [

@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * Emissions Clock settings: gases, data sources, countries and the carbon budget.
+ * CO₂ Emissions Tracker settings: gases, data sources, countries and the carbon budget.
  * Change things here first; the code reads everything from this object.
  *
  * Data is fetched live in the browser from Our World in Data's grapher API,

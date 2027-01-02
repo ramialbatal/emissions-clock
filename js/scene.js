@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * Emissions Clock: the picture behind the top of the page. A hot, hazy sky over factory chimneys and cooling
+ * CO₂ Emissions Tracker: the picture behind the top of the page. A hot, hazy sky over factory chimneys and cooling
  * towers, with smoke rising and drifting over dry, cracked ground. In the methane view the haze turns purple and
  * gas flares burn on the chimneys. Drawn with a 2D canvas; clock-core's startScene runs it (see app.js).
  */

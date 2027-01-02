@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * Emissions Clock: pure model functions (no DOM, no network). Unit tested in test/model.test.js.
+ * CO₂ Emissions Tracker: pure model functions (no DOM, no network). Unit tested in test/model.test.js.
  * Parsing uses clock-core's seriesByCode / namesByCode; this file holds only what is specific to emissions.
  */
 import { project, verdict, shown, YEAR } from "clock-core";
