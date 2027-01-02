@@ -1,6 +1,6 @@
-# Emissions Clock
+# CO₂ Emissions Tracker
 
-> A live, browser-based clock estimating carbon dioxide (CO₂) and methane emissions so far this year for the world and major emitting countries. URL: https://ramialbatal.github.io/emissions-clock/
+> A live, browser-based tracker estimating carbon dioxide (CO₂) and methane emissions so far this year for the world and major emitting countries. URL: https://ramialbatal.github.io/co2-emissions-tracker/
 
 ## What it shows
 - World and per-country emissions emitted so far in the current year, ticking every second.
@@ -8,9 +8,9 @@
 - For each: share of world total, tonnes per second, latest published annual figure, projected figure for the current year, emissions per person, year-on-year trend, and history since 2015.
 - A short story in five steps: the carbon budget for 1.5°C as little factories that each stand for one billion tonnes, how much has been used since 2016, how long the rest lasts, who releases it, and a slider to try a yearly cut.
 - A switch between CO₂ and methane, and a plain-language explanation of how each gas causes warming.
-- Where every number comes from, with links to the original sources: https://ramialbatal.github.io/emissions-clock/#sources
+- Where every number comes from, with links to the original sources: https://ramialbatal.github.io/co2-emissions-tracker/#sources
 - Languages: English, French (?lang=fr), Spanish (?lang=es) and Arabic (?lang=ar).
-- An embeddable widget for other websites: https://ramialbatal.github.io/emissions-clock/?embed=1 (add &lang=fr, es or ar, and #methane).
+- An embeddable widget for other websites: https://ramialbatal.github.io/co2-emissions-tracker/?embed=1 (add &lang=fr, es or ar, and #methane).
 
 ## Data sources (fetched live from Our World in Data)
 - CO₂: Global Carbon Project, Global Carbon Budget: fossil fuels and cement, territorial, excluding land-use change. https://ourworldindata.org/co2-emissions
@@ -20,4 +20,4 @@
 CO₂: the latest published annual value, plus the change the Global Carbon Budget projects for the following year, then level. Methane: the latest year-on-year change continued. The result is spread evenly across the year: emitted so far = projected annual total × fraction of the year elapsed (UTC). The live counters are a model, not a real-time measurement.
 
 ## Source code
-https://github.com/ramialbatal/emissions-clock
+https://github.com/ramialbatal/co2-emissions-tracker

@@ -1,10 +1,10 @@
 // @ts-check
-/** Emissions Clock in Spanish. Keys: see en.js and the data-i18n attributes in index.html. */
+/** CO₂ Emissions Tracker in Spanish. Keys: see en.js and the data-i18n attributes in index.html. */
 export default {
-  "meta.title": "Reloj de emisiones de CO₂ y metano en directo: el mundo y los países en tiempo real",
-  "meta.description": "Mira cómo suben segundo a segundo las emisiones mundiales de CO₂ y metano. Un reloj en directo para el mundo, China, Estados Unidos, India, la UE y otros grandes emisores, con datos del Global Carbon Budget.",
-  "meta.title.co2": "Reloj de emisiones de CO₂ en directo: el mundo y los países en tiempo real",
-  "meta.title.ch4": "Reloj de emisiones de metano en directo: el mundo y los países en tiempo real",
+  "meta.title": "Monitor de emisiones de CO₂: ¿cuánto puede emitir aún el mundo?",
+  "meta.description": "Mira cómo suben segundo a segundo las emisiones mundiales de CO₂ y metano. Un seguimiento en directo para el mundo, China, Estados Unidos, India, la UE y otros grandes emisores, con datos del Global Carbon Budget.",
+  "meta.title.co2": "Monitor de emisiones de CO₂: ¿cuánto puede emitir aún el mundo?",
+  "meta.title.ch4": "Monitor de emisiones de metano en directo: el mundo y los países",
   "gas.ch4.label": "Metano",
   "gas.co2.inText": "CO₂",
   "gas.ch4.inText": "metano",
@@ -12,7 +12,7 @@ export default {
   "gas.ch4.long": "el metano (CH₄)",
   "gas.ch4.note": "El metano se cuenta en CO₂ equivalente: el CO₂ que causaría el mismo calentamiento en 100 años. 1 t de metano ≈ 27 a 30 t de CO₂ eq.",
 
-  "h.title": "Reloj de emisiones de <span data-gas-text>CO₂</span>",
+  "h.title": "Monitor de emisiones de <span data-gas-text>CO₂</span>",
   "h.sub": "Cuánto emite el mundo, en directo, y si vamos por buen camino",
   "h.switch": "Elige el gas de efecto invernadero",
   "h.help": "¿Cómo calienta el planeta el <span data-gas-text>CO₂</span>?",
@@ -89,9 +89,9 @@ export default {
   "cmp.warming": "Calentamiento causado hasta ahora",
   "cmp.note": "Estas cifras son de 2010 a 2019, cuando el planeta se había calentado unos 1,1 °C (hoy, cerca de 1,4 °C). Sumadas a las de otros gases dan más que eso, porque la contaminación del aire (partículas diminutas) ha enfriado un poco el planeta y oculta parte del calentamiento. Fuente: Sexto Informe de Evaluación del IPCC (AR6).",
 
-  "f.about": "<strong>El Reloj de emisiones</strong> estima cuánto dióxido de carbono (CO₂) y metano han emitido en lo que va de año el mundo y los países que más emiten, actualizado cada segundo a partir de los últimos datos anuales publicados.",
-  "f.related": "Mira también el <a href=\"https://ramialbatal.github.io/renewables-clock/\">Reloj de renovables</a>, el <a href=\"https://ramialbatal.github.io/jobs-clock/\">Reloj del empleo</a>, el <a href=\"https://ramialbatal.github.io/peace-clock/\">Reloj de la paz</a> y el <a href=\"https://ramialbatal.github.io/warming-clock/\">Reloj del calentamiento</a> · Forma parte de <a href=\"https://ramialbatal.github.io/\">AI for things that matter</a>",
-  "f.links": "Son estimaciones · los datos se actualizan en cada visita · <a href=\"https://github.com/ramialbatal/emissions-clock\" rel=\"noopener\">Código fuente</a>",
+  "f.about": "El <strong>Monitor de emisiones de CO₂</strong> estima cuánto dióxido de carbono (CO₂) y metano han emitido en lo que va de año el mundo y los países que más emiten, actualizado cada segundo a partir de los últimos datos anuales publicados.",
+  "f.related": "Mira también: <a href=\"https://ramialbatal.github.io/renewable-energy-tracker/\">Monitor de energía renovable</a>, <a href=\"https://ramialbatal.github.io/unemployment-tracker/\">Monitor del desempleo</a>, <a href=\"https://ramialbatal.github.io/peace-tracker/\">Monitor de la paz</a>, <a href=\"https://ramialbatal.github.io/global-warming-tracker/\">Monitor del calentamiento</a> · Forma parte de <a href=\"https://ramialbatal.github.io/\">AI for things that matter</a>",
+  "f.links": "Son estimaciones · los datos se actualizan en cada visita · <a href=\"https://github.com/ramialbatal/co2-emissions-tracker\" rel=\"noopener\">Código fuente</a>",
 
   "msg.co2.onTrack.t": "Vamos por buen camino",
   "msg.co2.onTrack.x": "Las emisiones mundiales de CO₂ bajan lo bastante rápido para que el objetivo de París siga a nuestro alcance.",

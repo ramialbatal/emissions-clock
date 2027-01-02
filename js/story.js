@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * Emissions Clock: the story's picture. One little factory (a "dot" in the code) stands for one billion tonnes of CO₂, in every step: the ones we could
+ * CO₂ Emissions Tracker: the story's picture. One little factory (a "dot" in the code) stands for one billion tonnes of CO₂, in every step: the ones we could
  * release after the Paris Agreement burn away year by year, then show who released the last published year's, then what a yearly
  * cut would save. The words are in index.html, the calculations in model.js; clock-core's startStory says which step
  * is being read. The canvas sleeps as soon as the dots have settled.

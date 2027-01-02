@@ -1,4 +1,4 @@
-// Unit tests for the Emissions Clock model. Run with: npm test
+// Unit tests for the CO₂ Emissions Tracker model. Run with: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { budgetModel, outlookProjection, stillToCome, yearsUntilUsed } from "../js/model.js";

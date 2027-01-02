@@ -6,8 +6,8 @@
  */
 export default {
   // Page title, per gas
-  "meta.title.co2": "Live CO₂ Emissions Clock: World and Countries in Real Time",
-  "meta.title.ch4": "Live Methane Emissions Clock: World and Countries in Real Time",
+  "meta.title.co2": "CO₂ Emissions Tracker: How Much Can the World Still Emit?",
+  "meta.title.ch4": "Methane Emissions Tracker: World and Countries, Live",
 
   // The answer at the top (messages.js)
   "msg.co2.onTrack.t": "We're on track",

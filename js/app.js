@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * Emissions Clock: loads the data, renders the page and runs the live counters.
+ * CO₂ Emissions Tracker: loads the data, renders the page and runs the live counters.
  * Calculations live in model.js (pure, tested); settings in config.js.
  *
  * The picture behind the header is in scene.js.

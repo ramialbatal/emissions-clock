@@ -1,10 +1,10 @@
-# Emissions Clock
+# CO₂ Emissions Tracker
 
 ![Preview](img/og-image.png)
 
-**Live site: https://ramialbatal.github.io/emissions-clock/**
+**Live site: https://ramialbatal.github.io/co2-emissions-tracker/**
 
-A static, real-time "debt clock" style page estimating **CO₂** and **methane** emissions for the world and major emitters.
+A live page estimating **CO₂** and **methane** emissions for the world and major emitters.
 A switch at the top changes gas. `#methane` in the URL opens the methane view directly.
 
 **Languages:** English, French, Spanish and Arabic. The globe at the top switches language; `?lang=fr`, `?lang=es` or
@@ -19,7 +19,7 @@ its original sources (`js/sources.js`). A link ending in `#sources` opens it dir
 personal data). The link-preview picture (`img/og-image.png`) is refreshed every Monday by a GitHub Action
 (`npm run og-image`), so shared links show that week's answer and number.
 
-**On your own website:** the "Put this clock on your website" button at the bottom gives a one-line code for a small
+**On your own website:** the "Put this on your website" button at the bottom gives a one-line code for a small
 live widget (the answer and the counter), in the language and view you have open. The widget is the same page with
 `?embed=1`.
 
@@ -95,8 +95,8 @@ How the clocks are built, lessons learned and rules for new code: [developer not
 
 Ideas, fixes and new data sources are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Part of
 [AI for things that matter](https://ramialbatal.github.io/), alongside the
-[Emissions](https://github.com/ramialbatal/emissions-clock), [Renewables](https://github.com/ramialbatal/renewables-clock)
-and [Jobs](https://github.com/ramialbatal/jobs-clock) clocks.
+[Emissions](https://github.com/ramialbatal/co2-emissions-tracker), [Renewables](https://github.com/ramialbatal/renewable-energy-tracker)
+and [Unemployment](https://github.com/ramialbatal/unemployment-tracker).
 
 ## Licence
 

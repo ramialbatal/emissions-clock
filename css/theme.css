@@ -1,4 +1,4 @@
-/* Emissions Clock: colours and page-specific styles (loaded after clock-core.css) */
+/* CO₂ Emissions Tracker: colours and page-specific styles (loaded after clock-core.css) */
 :root { --accent: #ff6b3d; --accent-2: #ffb347; --tint: #2a1a12; --glow: rgba(255,107,61,.35); --on-accent: #1a0d07; }
 
 /* Methane gets its own colour so the two views are easy to tell apart */
