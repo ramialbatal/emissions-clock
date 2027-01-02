@@ -1,10 +1,10 @@
 // @ts-check
 /**
- * "What can I do?": three actions behind a button under the answer (clock-core wireActions). One for everyday life,
+ * "What can I do?": three actions behind a button under the answer (data-story-kit wireActions). One for everyday life,
  * one close to home, one to ask of leaders. Each has a source; its words are the act.<key>.t / act.<key>.x keys in
  * js/i18n/*.js (every language). Keep claims to what the source says.
  */
-/** @type {import("clock-core").Action[]} */
+/** @type {import("data-story-kit").Action[]} */
 export default [
   { icon: "🚲", key: "travel", source: "IPCC, Sixth Assessment Report (2022)", url: "https://www.ipcc.ch/report/ar6/wg3/" },
   { icon: "🥕", key: "food", source: "UNEP, Food Waste Index Report 2024", url: "https://digitallibrary.un.org/record/4042857/files/1401794_EN.pdf" },

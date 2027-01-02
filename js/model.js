@@ -1,10 +1,10 @@
 // @ts-check
 /**
  * CO₂ Emissions Tracker: pure model functions (no DOM, no network). Unit tested in test/model.test.js.
- * Parsing uses clock-core's seriesByCode / namesByCode; this file holds only what is specific to emissions.
+ * Parsing uses data-story-kit's seriesByCode / namesByCode; this file holds only what is specific to emissions.
  */
-import { project, verdict, shown, YEAR } from "clock-core";
-// "Rest of world" uses clock-core's restOfWorld.
+import { project, verdict, shown, YEAR } from "data-story-kit";
+// "Rest of world" uses data-story-kit's restOfWorld.
 
 /** @typedef {Record<number, number>} Series  Tonnes by year. */
 /** @typedef {import("./config.js").Budget} Budget */
@@ -16,7 +16,7 @@ import { project, verdict, shown, YEAR } from "clock-core";
  * @param {number} change  projected change for `year` on the year before (-0.004 = 0.4% lower)
  * @param {number} year    the year the projection is for
  * @param {number} [now]   the current year
- * @returns {import("clock-core").Projection}
+ * @returns {import("data-story-kit").Projection}
  */
 export function outlookProjection(series, change, year, now = YEAR) {
   const p = project(series, 1, Infinity, now);

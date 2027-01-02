@@ -4,14 +4,14 @@
  * Every message has a tone ("ok", "warn" or "bad": green, amber or red), a short title and, where useful, one
  * sentence. Keep them short, concrete and free of jargon; numbers and method details belong behind "More".
  */
-import { farYear, shown, shownSign, fmt, pct, message, t, addStrings, isRtl } from "clock-core";
+import { farYear, shown, shownSign, fmt, pct, message, t, addStrings, isRtl } from "data-story-kit";
 import en from "./i18n/en.js";
 
 addStrings("en", en);   // the English words; app.js adds the visitor's language on top
 
-/** @typedef {import("clock-core").Tone} Tone */
-/** @typedef {import("clock-core").Message} Message */
-/** @typedef {import("clock-core").Verdict["key"]} PaceKey  "onTrack", "close", "offTrack" or "backwards" */
+/** @typedef {import("data-story-kit").Tone} Tone */
+/** @typedef {import("data-story-kit").Message} Message */
+/** @typedef {import("data-story-kit").Verdict["key"]} PaceKey  "onTrack", "close", "offTrack" or "backwards" */
 
 /**
  * The one-line answer at the top of the CO₂ view, from the Paris pace verdict.
