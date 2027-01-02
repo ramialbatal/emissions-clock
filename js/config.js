@@ -22,7 +22,8 @@
  * @typedef {{ label: string, gt: number }} Threshold
  * @typedef {{ chart: string, column: string, from: number, since: number, thresholds: Threshold[],
  *   source: string, sourceUrl: string, figuresUrl: string, paris: { base: number, target: number, cut: number } }} Budget
- * @typedef {{ apiBase: string, gases: Record<"co2" | "ch4", Gas>, budget: Budget, defaultGas: "co2" | "ch4", carTonnes: number, chartFrom: number,
+ * @typedef {{ year: number, world: number, total: number, rest: number, countries: Record<string, number> }} Outlook
+ * @typedef {{ outlook: Outlook, apiBase: string, gases: Record<"co2" | "ch4", Gas>, budget: Budget, defaultGas: "co2" | "ch4", carTonnes: number, chartFrom: number,
  *   historyFrom: number, trendYears: number, maxGrowth: number, world: string, countries: Country[] }} Config
  */
 
@@ -44,7 +45,7 @@ export default {
       hash: "#methane",
       label: "Methane",
       inText: "methane", long: "methane (CH₄)", unit: "t CH₄ (CO₂-eq)", unitLong: "tonnes of methane, as CO₂-equivalent",
-      note: "Methane is counted in CO₂-equivalent: the CO₂ that would cause the same warming over 100 years. 1 t of methane ≈ 28 t CO₂-eq.",
+      note: "Methane is counted in CO₂-equivalent: the CO₂ that would cause the same warming over 100 years. 1 t of methane ≈ 27 to 30 t CO₂-eq.",
       total:     { chart: "methane-emissions", column: "annual_emissions_ch4_total_co2eq" },
       perCapita: { chart: "per-capita-methane-emissions", column: "annual_emissions_ch4_total_co2eq_per_capita" },
       source: "Jones et al., National contributions to climate change",
@@ -53,7 +54,7 @@ export default {
   },
   // UPDATE EVERY NOVEMBER: when the Global Carbon Project publishes its new edition, change `thresholds` (gt),
   // `from` (start of the year after the edition), `source`, `sourceUrl`, `figuresUrl` and this comment's figures below,
-  // plus the edition named in README.md.
+  // plus the edition named in README.md, and every figure in `outlook`.
   // Carbon budget bars (CO2 view). Figures from the Global Carbon Budget 2026 key messages:
   // remaining budgets (50% likelihood) of 150, 510 and 1035 GtCO2 for 1.5, 1.7 and 2 degrees,
   // counted from the start of 2027 (the convention of each yearly edition).
@@ -74,13 +75,20 @@ export default {
     // IPCC AR6: for 1.5°C, net CO2 must fall about 48% from 2019 to 2030.
     paris: { base: 2019, target: 2030, cut: 0.48 }
   },
-  // CO2 a typical car releases in a year, in tonnes: US Environmental Protection Agency, "Greenhouse Gas Emissions
+  // What the same key messages project for the year they come out in, compared with the year before (Table 2): fossil CO2
+  // for the world, for the places with their own figure, and for the rest of the world; `total` adds land-use change
+  // (42.8 to 43.3 billion tonnes). After that year, emissions are assumed to stay level.
+  outlook: {
+    year: 2026, world: -0.004, total: 0.012, rest: -0.007,
+    countries: { CHN: -0.009, USA: -0.013, IND: 0.044, OWID_EU27: -0.015, JPN: -0.010 }
+  },
+  // CO2 a typical US car releases in a year, in tonnes: US Environmental Protection Agency, "Greenhouse Gas Emissions
   // from a Typical Passenger Vehicle". Used for the comparison under the live number.
   carTonnes: 4.6,
   defaultGas: "co2",
   historyFrom: 2015,   // first year fetched
-  trendYears: 1,       // growth trend = average annual change over the last N years (1 = latest year-on-year change)
-  maxGrowth: 0.2,      // cap on the yearly growth used for projecting (20%): data for some places is two years old
+  trendYears: 1,       // methane: growth trend = average annual change over the last N years (1 = latest year-on-year change)
+  maxGrowth: 0.2,      // cap on the yearly growth used for projecting methane (20%): data for some places is two years old
   world: "OWID_WRL",
   countries: [
     { code: "CHN", flag: "🇨🇳" },

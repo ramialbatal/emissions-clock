@@ -4,7 +4,7 @@
  * Every message has a tone ("ok", "warn" or "bad": green, amber or red), a short title and, where useful, one
  * sentence. Keep them short, concrete and free of jargon; numbers and method details belong behind "More".
  */
-import { shown, shownSign, fmt, pct, message, t, addStrings, isRtl } from "clock-core";
+import { farYear, shown, shownSign, fmt, pct, message, t, addStrings, isRtl } from "clock-core";
 import en from "./i18n/en.js";
 
 addStrings("en", en);   // the English words; app.js adds the visitor's language on top
@@ -16,12 +16,13 @@ addStrings("en", en);   // the English words; app.js adds the visitor's language
 /**
  * The one-line answer at the top of the CO₂ view, from the Paris pace verdict.
  * @param {PaceKey} pace  verdict key from the model
+ * @param {number} year  the base year we compare with
  * @returns {Message}
  */
-export function co2Headline(pace) {
+export function co2Headline(pace, year) {
   const k = pace === "onTrack" || pace === "close" || pace === "offTrack" ? pace : "backwards";
   const tone = k === "onTrack" ? "ok" : k === "backwards" ? "bad" : "warn";
-  return message(tone, t(`msg.co2.${k}.t`), t(`msg.co2.${k}.x`));
+  return message(tone, t(`msg.co2.${k}.t`), t(`msg.co2.${k}.x`, { year }));
 }
 
 /**
@@ -57,12 +58,13 @@ export function paceStatus(pace, actualCh, neededCh, baseYear, limit) {
 /**
  * A country's direction, for the badge on its card: rising emissions are bad, falling are good.
  * @param {number | null} growth  yearly change (0.01 = +1%), or null when unknown
+ * @param {number} [year]  the last published year, which that change is about
  * @returns {{ tone: Tone | "", label: string }}
  */
-export function trendBadge(growth) {
+export function trendBadge(growth, year = 0) {
   if (growth == null) return { tone: "", label: "" };
   const s = shownSign(growth * 100, 1);
-  return s > 0 ? { tone: "bad", label: t("msg.badge.up") } : s < 0 ? { tone: "ok", label: t("msg.badge.down") } : { tone: "warn", label: t("msg.badge.flat") };
+  return s > 0 ? { tone: "bad", label: t("msg.badge.up", { year }) } : s < 0 ? { tone: "ok", label: t("msg.badge.down", { year }) } : { tone: "warn", label: t("msg.badge.flat", { year }) };
 }
 
 /**
@@ -87,17 +89,15 @@ export function cutResult(limits, now) {
   const passed = limits[(kept < 0 ? limits.length : kept) - 1];
   // Keeps "1.5°C" in order inside Arabic text
   const name = (/** @type {{ label: string }} */ l) => (isRtl() ? `\u2066${l.label}\u2069` : l.label);
-  // Nobody can give the exact year of something decades away: round it, and stop counting at 2100
-  const soft = (/** @type {number} */ years) => {
-    const year = Math.floor(now + years);
-    return year >= 2100 ? 2100 : years > 30 ? Math.round(year / 10) * 10 : year;
-  };
-  const when = passed && { limit: name(passed), year: soft(passed.years) };
-  const late = passed && Math.floor(now + passed.years) >= 2100 ? "Late" : "";
+  // Nobody can give the exact year of something decades away, so it is rounded. A limit passed only after 2100 is passed
+  // by a hair, with yearly emissions close to zero: far too close to call, so we say "about" that limit, not that we pass it.
+  const soft = (/** @type {number} */ years) => farYear(Math.floor(now + years), now);
+  const far = passed && soft(passed.years), when = passed && { limit: name(passed), year: far.year };
   if (kept < 0) {
-    const uncut = soft(passed.uncut);   // compare the years as displayed, so the card adds up
-    return message("bad", t(`msg.cut.passes${late}`, when), when.year > uncut ? t("msg.cut.later", { year: uncut }) : t("msg.cut.start"));
+    if (far.late) return message("warn", t("msg.cut.about", when), t("msg.cut.lasts"));
+    const uncut = soft(passed.uncut).year;   // compare the years as displayed, so the card adds up
+    return message("bad", t("msg.cut.passes", when), when.year > uncut ? t("msg.cut.later", { year: uncut }) : t("msg.cut.start"));
   }
   const title = t("msg.cut.below", { limit: name(limits[kept]) });
-  return kept === 0 ? message("ok", title, t("msg.cut.promise")) : message("warn", title, t(`msg.cut.but${late}`, when));
+  return kept === 0 ? message("ok", title, t("msg.cut.promise")) : message("warn", title, t(far.late ? "msg.cut.butAbout" : "msg.cut.but", when));
 }

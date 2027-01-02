@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="meta.title">Live CO₂ &amp; Methane Emissions Clock: World and Countries in Real Time</title>
-  <meta name="description" data-i18n-attr="content:meta.description" content="Watch global CO₂ and methane emissions rise second by second. A live emissions clock for the world, China, the US, India, the EU and other major emitters, based on official Global Carbon Budget data.">
+  <meta name="description" data-i18n-attr="content:meta.description" content="Watch global CO₂ and methane emissions rise second by second. A live emissions clock for the world, China, the US, India, the EU and other major emitters, based on Global Carbon Budget data.">
   <meta name="keywords" content="CO2 emissions, carbon emissions, methane emissions, emissions clock, live CO2 counter, greenhouse gases, climate change, carbon dioxide by country, Global Carbon Budget">
   <!-- Languages: English at the plain address, the others with ?lang=. The script below picks the language before
        the first paint (?lang=, then the visitor's last choice, then the browser), sets <html lang dir>, points the
@@ -42,7 +42,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI for things that matter">
   <meta property="og:title" content="Live CO₂ &amp; Methane Emissions Clock">
-  <meta property="og:description" content="Global and national greenhouse gas emissions, ticking in real time, based on official annual data.">
+  <meta property="og:description" content="Global and national greenhouse gas emissions, ticking in real time, based on the latest published data.">
   <meta property="og:url" content="https://ramialbatal.github.io/emissions-clock/">
   <meta property="og:image" content="https://ramialbatal.github.io/emissions-clock/img/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -50,7 +50,7 @@
   <meta property="og:image:alt" content="Emissions Clock showing world CO₂ emitted so far this year">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Live CO₂ &amp; Methane Emissions Clock">
-  <meta name="twitter:description" content="Global and national greenhouse gas emissions, ticking in real time, based on official annual data.">
+  <meta name="twitter:description" content="Global and national greenhouse gas emissions, ticking in real time, based on the latest published data.">
   <meta name="twitter:image" content="https://ramialbatal.github.io/emissions-clock/img/og-image.png">
 
   <script type="application/ld+json">
@@ -60,7 +60,7 @@
     "name": "Emissions Clock",
     "alternateName": "Live CO₂ and Methane Emissions Clock",
     "url": "https://ramialbatal.github.io/emissions-clock/",
-    "description": "A real-time clock estimating carbon dioxide (CO₂) and methane emissions so far this year for the world and major emitting countries, projected from official annual data.",
+    "description": "A real-time clock estimating carbon dioxide (CO₂) and methane emissions so far this year for the world and major emitting countries, projected from the latest published data.",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Any (web browser)",
     "isAccessibleForFree": true,
@@ -80,10 +80,10 @@
   </script>
   <!-- Open the connection to the data source early: the numbers come from there -->
   <link rel="preconnect" href="https://ourworldindata.org" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@dfc9b42ca33ccd898f0d6286e41c70a0ef9569a3/clock-core.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@25188339614ee26ad2a395fc1a5afec422ed4482/clock-core.css">
   <link rel="stylesheet" href="css/theme.css">
   <!-- clock-core is pinned to an exact commit; to upgrade, change it here, in the CSS link above and in package.json -->
-  <script type="importmap">{ "imports": { "clock-core": "https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@dfc9b42ca33ccd898f0d6286e41c70a0ef9569a3/clock-core.js" } }</script>
+  <script type="importmap">{ "imports": { "clock-core": "https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@25188339614ee26ad2a395fc1a5afec422ed4482/clock-core.js" } }</script>
   <!-- If the page code can't load (CDN down, very old browser), show the error box instead of a spinner forever -->
   <script>
     function clockLoadFailed() {
@@ -124,13 +124,13 @@
       <p><strong>This live clock needs JavaScript.</strong></p>
       <p class="hint">It estimates carbon dioxide (CO₂) and methane emissions so far this year for the world and major
         emitters (China, the United States, India, the European Union, Russia, Japan and more) by projecting the latest
-        official annual figures (Global Carbon Budget; Jones et al.) and spreading them evenly over the year.</p>
+        published annual figures (Global Carbon Budget; Jones et al.) and spreading them evenly over the year.</p>
     </div>
   </noscript>
 
   <div class="status loading-only" role="status">
     <div class="spinner" aria-hidden="true"></div>
-    <p data-i18n="st.loading">Getting the latest official data…</p>
+    <p data-i18n="st.loading">Getting the latest data…</p>
     <p class="hint" data-i18n="st.via"><span data-gas-source></span>, via Our World in Data</p>
   </div>
 
@@ -150,24 +150,25 @@
 
     <!-- 2. The live counter -->
     <section class="hero" aria-label="World total" data-i18n-attr="aria-label:hero.aria">
-      <p class="label" data-i18n="hero.label"><span data-gas-label>CO₂</span> released by the world so far in <span data-year></span></p>
+      <p class="label co2-only" data-i18n="hero.label.co2">World CO₂ so far in <span data-year></span>, from coal, oil, gas and cement</p>
+      <p class="label ch4-only" data-i18n="hero.label"><span data-gas-label>CO₂</span> released by the world so far in <span data-year></span></p>
       <div class="big" id="world-num">0</div>
       <p class="unit" data-i18n="hero.unit">tonnes · about <b id="world-rate">0</b> more every second</p>
       <p class="since" data-i18n="hero.since">+<b id="world-since">0</b> tonnes since you opened this page</p>
-      <p class="since co2-only" data-i18n="hero.cars">Every second, as much as <b id="world-cars"></b> cars release in a whole year</p>
+      <p class="since co2-only" data-i18n="hero.cars">Every second, as much as <b id="world-cars"></b> typical US cars release in a whole year</p>
       <details class="more-info">
         <summary data-i18n="hero.more">More about this number</summary>
         <p class="gas-note ch4-only" data-gas-note></p>
         <div class="progress" aria-hidden="true"><i id="world-bar"></i></div>
-        <p data-i18n="hero.detail"><b><i id="world-pct">0</i>%</b> of the year has passed. The world is expected to release about
-          <b id="world-annual"></b> billion tonnes in <span data-year></span>, based on <b id="world-official"></b> billion
-          tonnes officially reported for <span data-latest></span> (<b id="world-growth"></b> on <span data-trend-from></span>).</p>
+        <p data-i18n="hero.detail"><b><i id="world-pct">0</i>%</b> of the year has passed. We estimate that the world will release about
+          <b id="world-annual"></b> billion tonnes in <span data-year></span>. The latest published figure is <b id="world-official"></b> billion
+          tonnes in <span data-latest></span> (<b id="world-growth"></b> on <span data-trend-from></span>).</p>
       </details>
     </section>
 
     <!-- 3. The goal: are emissions falling fast enough? (CO₂ only) -->
     <section class="standing co2-only" id="budget" hidden aria-labelledby="standing-title">
-      <h2 id="standing-title" data-i18n="st.title">Are we keeping our promise?</h2>
+      <h2 id="standing-title" data-i18n="st.title">Are we on track for the 1.5°C goal?</h2>
       <div class="status-grid" id="status-cards"></div>
       <details class="more-info">
         <summary data-i18n="st.more">More about this goal</summary>
@@ -177,11 +178,11 @@
         <div id="budget-bars"></div>
         <div class="goal-row pace">
           <div class="goal-head"><h3 data-i18n="pace.title">Paris pace check</h3><span id="pace-verdict" class="verdict">…</span></div>
-          <p class="goal-note" data-i18n="pace.note">To keep 1.5°C in reach, CO₂ needs to fall <b id="pace-target"></b> between
-            <span data-paris-base></span> and <span data-paris-target></span>. By now it should be <b id="pace-needed"></b>
-            below <span data-paris-base></span>. It is actually <b id="pace-actual"></b> compared with <span data-paris-base></span>.</p>
+          <p class="goal-note" data-i18n="pace.note">Countries agreed on a limit for warming, not on a yearly path. UN climate scientists (IPCC) worked out that to keep 1.5°C in reach, with about a one in two chance, CO₂ needs to fall <b id="pace-target"></b> between
+            <span data-paris-base></span> and <span data-paris-target></span>. We draw that as a straight line to keep it simple: by now CO₂ should be <b id="pace-needed"></b>
+            below <span data-paris-base></span>. We estimate it is actually <b id="pace-actual"></b> compared with <span data-paris-base></span>.</p>
           <div class="goal-bar"><i id="pace-bar-actual"></i><span id="pace-bar-needed" title="Where emissions should be now" data-i18n-attr="title:pace.should"></span></div>
-          <div class="goal-legend"><span data-i18n="pace.legend1"><i class="sw"></i>Emissions this year</span><span data-i18n="pace.legend2"><i class="sw mark"></i>Where they should be now</span></div>
+          <div class="goal-legend"><span data-i18n="pace.legend1"><i class="sw"></i>Our estimate for this year</span><span data-i18n="pace.legend2"><i class="sw mark"></i>Where they should be now</span></div>
         </div>
         <p class="src" data-i18n="st.src">Budgets for a 50% chance of staying below each limit: <a data-bud-source href="https://globalcarbonbudget.org/" rel="noopener"></a>
           (counted from 1 January <span data-bud-from></span>, so emissions still to come before then are added on).
@@ -207,17 +208,17 @@
       <p class="show-all-row"><button type="button" class="show-all" id="show-all" hidden>Show all countries</button></p>
     </section>
 
+    <p class="from-row"><button type="button" class="link-btn" data-open-sources aria-haspopup="dialog" data-i18n="from.open">Where do these numbers come from?</button></p>
+
     <!-- 5. All the detail, for those who want it -->
     <details class="method">
       <summary><h2 data-i18n="m.title">How we calculate this</h2></summary>
-      <p data-i18n="m.p1">Official inventories report emissions <em>per year</em>, not per second. When this page opens it downloads the
-        latest annual figures for <span data-gas-long></span> (currently up to <span data-latest></span>), projects them
-        to <span data-year></span> using each country's latest year-on-year change
-        (<span data-trend-from></span> to <span data-latest></span>, capped at 20% a year), and spreads the result evenly over the year:</p>
-      <pre tabindex="0" data-i18n="m.formula">growth   = E[latest] / E[latest - 1] - 1
-annual   = E[latest] × (1 + growth)^(this year - latest)
-per sec  = annual ÷ seconds in this year
-so far   = annual × fraction of the year elapsed (UTC)</pre>
+      <p data-i18n="m.p1">Emissions are published <em>per year</em>, not per second. When this page opens it downloads the
+        latest yearly figures for <span data-gas-long></span> (currently up to <span data-latest></span>), estimates <span data-year></span> from them, and spreads the result evenly over the year:</p>
+      <pre tabindex="0" data-i18n="m.formula">per sec = this year's estimate ÷ seconds in this year
+so far  = this year's estimate × fraction of the year elapsed (UTC)</pre>
+      <p class="co2-only" data-i18n="m.est.co2"><strong>How we estimate this year's CO₂:</strong> we start from <span data-latest></span> and add the change that scientists project for <span data-outlook-year></span> (<a data-bud-figures rel="noopener">Global Carbon Budget</a>): <span data-outlook-world></span> for the world, with its own figure for China, the United States, India, the European Union and Japan, and one shared figure for other countries. For later years we assume no further change. The goal and the story also count cleared forests; that wider total is projected to change by <span data-outlook-total></span>.</p>
+      <p class="ch4-only" data-i18n="m.est.ch4"><strong>How we estimate this year's methane:</strong> we continue each country's latest yearly change (<span data-trend-from></span> to <span data-latest></span>), up to 20% a year.</p>
       <p data-i18n="m.p2">Real emissions vary by season, weekday and time of day, so the live counters are a model, not a measurement.
         Germany is shown separately but is also part of the EU.</p>
       <p><button type="button" class="link-btn" data-open-help aria-haspopup="dialog" data-i18n="m.help">How does each gas warm the planet? →</button></p>
@@ -228,13 +229,13 @@ so far   = annual × fraction of the year elapsed (UTC)</pre>
         production and leaks, livestock, rice farming, landfills, and land use and fires. Tonnes of methane are converted to
         <em>CO₂-equivalents</em> (CO₂e): the amount of CO₂ that would cause the same warming over 100 years (one tonne of
         methane ≈ 27 to 30 t CO₂e). Methane only lasts about 12 years in the air but traps far more heat while it does, so cutting
-        it is the fastest way to slow warming in the near term. Official methane data is published with a longer delay than CO₂,
+        it is one of the fastest ways to slow warming. Methane data is published with a longer delay than CO₂,
         so its projection reaches further ahead.</p>
-      <p class="co2-only" data-i18n="m.story"><strong>How the story works:</strong> its dots are the carbon budget for 1.5°C, the same one as under "Are we keeping our promise?". "Cut every year" starts from this year's emissions and takes the same share off every year, for ever. We say the world
+      <p class="co2-only" data-i18n="m.story"><strong>How the story works:</strong> its little factories are the carbon budget for 1.5°C, the same one as under "Are we on track for the 1.5°C goal?". "Cut every year" starts from this year's emissions and takes the same share off every year, for ever. We say the world
         "could stay below" a limit if everything released from now on fits in what is left of its budget, which gives about a one in two chance of
-        staying below it. Years more than 30 years away are rounded to the nearest ten, and we stop counting at 2100. The car comparison uses <span data-car-tonnes></span> tonnes of CO₂ a year for a typical car, from the
+        staying below it. Years more than 30 years away are rounded to the nearest ten, and we stop counting at 2100. The car comparison uses <span data-car-tonnes></span> tonnes of CO₂ a year for a typical US car, from the
         <a href="https://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle" rel="noopener">US Environmental Protection Agency</a>.</p>
-      <p data-i18n="m.p3">Each country's "More" shows its official yearly figures from <span data-first></span> to <span data-latest></span>
+      <p data-i18n="m.p3">Each country's "More" shows its published yearly figures from <span data-first></span> to <span data-latest></span>
         as a small chart (scaled to its own range, so compare shapes rather than heights) and a table.</p>
       <p class="src" data-i18n="m.src">Data: <span data-gas-source></span>, fetched live from
         <a data-gas-source-url href="https://ourworldindata.org/co2-emissions" rel="noopener">Our World in Data</a>
@@ -285,11 +286,11 @@ so far   = annual × fraction of the year elapsed (UTC)</pre>
       <div class="co2-only">
         <h3 data-i18n="co2.what.h">What it is</h3>
         <p data-i18n="co2.what.p">Carbon dioxide is the gas released when we burn <b>coal, oil and gas</b> (in power plants, cars, planes, factories and
-          heating) and when we make cement. Plants and oceans absorb some of it, but we now release far more than they can take up.</p>
+          heating) and when we make cement. Plants and oceans absorb about half of it. The rest builds up in the air.</p>
         <h3 data-i18n="co2.why.h">Why it matters most</h3>
-        <p data-i18n="co2.why.p1"><b>It piles up.</b> Much of the CO₂ we emit today will still be in the air in hundreds of years, some of it for thousands.
+        <p data-i18n="co2.why.p1"><b>It piles up.</b> Part of the CO₂ we emit today will still be in the air in hundreds of years, and some of it (roughly 15 to 40%) after a thousand.
           So every tonne adds to the blanket, and the blanket only gets thicker while we keep emitting. Since the 1800s, CO₂ in the
-          air has risen from about <b>280 to 425 parts per million</b>.</p>
+          air has risen from about <b>280 to 428 parts per million</b>.</p>
         <p data-i18n="co2.why.p2">That’s why CO₂ has caused <b>the largest share of global warming</b>, and why warming only stops when CO₂ emissions
           reach <b>net zero</b>. Slowing them down isn’t enough on its own.</p>
         <p class="analogy" data-i18n="co2.analogy">💡 Think of a <b>bathtub with the tap running</b>: turning the tap down slows the rise, but the water keeps
@@ -303,13 +304,13 @@ so far   = annual × fraction of the year elapsed (UTC)</pre>
         <h3 data-i18n="ch4.why.h">Why it matters</h3>
         <p data-i18n="ch4.why.p1"><b>It’s powerful but short-lived.</b> A tonne of methane traps about <b>80 times more heat</b> than a tonne of CO₂ over its
           first 20 years, but it breaks down in about <b>12 years</b>.</p>
-        <p data-i18n="ch4.why.p2">That makes it the <b>fastest brake</b> on warming: cut methane today and the effect shows up within a decade.
-          It is behind roughly a third of the warming so far.</p>
+        <p data-i18n="ch4.why.p2">That makes it <b>one of the fastest brakes</b> on warming: cut methane today and warming slows within the next couple of decades.
+          It is behind about 30% of the warming so far.</p>
         <p class="analogy" data-i18n="ch4.analogy">💡 If CO₂ is a <b>blanket that keeps getting thicker</b>, methane is a <b>powerful heater on a timer</b>:
           very strong while it’s on, but it switches itself off, as long as we stop adding more.</p>
         <h3 data-i18n="ch4.eq.h">Why this page shows “CO₂-equivalent”</h3>
         <p data-i18n="ch4.eq.p">To compare gases fairly, methane is converted into the amount of CO₂ that would cause the same warming over 100 years
-          (1 tonne of methane ≈ 28 tonnes CO₂-eq). Over 20 years the factor is about 80, so the 100-year number understates its short-term punch.</p>
+          (1 tonne of methane ≈ 27 to 30 tonnes CO₂-eq, depending on where it comes from). Over 20 years the factor is about 80, so the 100-year number understates its short-term punch.</p>
       </div>
 
       <h3 data-i18n="cmp.h">CO₂ vs methane at a glance</h3>
@@ -325,15 +326,14 @@ so far   = annual × fraction of the year elapsed (UTC)</pre>
         <p class="cmp-q" data-i18n="cmp.warming">Warming caused so far</p>
         <div class="cmp-row co2"><span>CO₂</span><div class="cmp-bar"><i style="width:100%"></i></div><b>≈0.8 °C</b></div>
         <div class="cmp-row ch4"><span data-i18n="gas.ch4.label">Methane</span><div class="cmp-bar"><i style="width:62%"></i></div><b>≈0.5 °C</b></div>
-        <p class="cmp-note" data-i18n="cmp.note">Together with other gases this adds up to more than the ~1.1 to 1.3 °C we’ve seen, because air pollution
-          (tiny particles) has been cooling the planet slightly and hiding some of the warming. Source: IPCC AR6.</p>
+        <p class="cmp-note" data-i18n="cmp.note">These figures are for 2010 to 2019, when the world was about 1.1°C warmer (it is about 1.4°C now). Together with other gases they add up to more than that, because air pollution (tiny particles) cools the planet slightly and hides some of the warming. Source: IPCC AR6.</p>
       </div>
 
       <button type="button" class="done" data-close-help data-i18n="help.done">Got it</button>
     </div>
   </dialog>
 
-  <!-- The story (CO₂ only): one picture, five short steps. Every dot is a billion tonnes (js/story.js) -->
+  <!-- The story (CO₂ only): one picture, five short steps. Every little factory is a billion tonnes (js/story.js) -->
   <dialog class="story" id="story" aria-labelledby="story-title">
     <header class="story-head"><h2 id="story-title" data-i18n="story.title">How did we get here?</h2></header>
     <div class="story-picture" data-show="promise" aria-hidden="true">
@@ -343,22 +343,22 @@ so far   = annual × fraction of the year elapsed (UTC)</pre>
     </div>
     <div class="story-steps">
       <div data-step="promise">
-        <h3 data-i18n="s1.h">The world made a promise</h3>
-        <p data-i18n="s1.p">In 2015, almost every country agreed to try to keep warming to <b>1.5°C</b>. That leaves only so much CO₂ we can
-          release: about <b><span data-dots-total></span> billion tonnes</b>, counted from <span data-bud-since></span>.</p>
-        <small data-i18n="s1.s">Each dot is one billion tonnes. Staying within them gives about a one in two chance of keeping to 1.5°C.</small>
+        <h3 data-i18n="s1.h">The world set a goal</h3>
+        <p data-i18n="s1.p">In 2015, almost every country agreed to keep warming well below 2°C, and to try for <b>1.5°C</b>. For 1.5°C, we can release only so much
+          CO₂: about <b><span data-dots-total></span> billion tonnes</b>, counted from <span data-bud-since></span>.</p>
+        <small data-i18n="s1.s">Each little factory stands for one billion tonnes from all sources, by today's best estimate. Staying within them gives about a one in two chance of keeping to 1.5°C.</small>
       </div>
       <div data-step="spent">
         <h3 data-i18n="s2.h">Then we kept burning</h3>
-        <p data-i18n="s2.p">Since <span data-bud-since></span>, about <b><span data-dots-used></span> of those dots</b> have gone into the air. That is
-          <b data-dots-pct></b> of them, mostly from coal, oil and gas.</p>
+        <p data-i18n="s2.p">Since <span data-bud-since></span>, about <b><span data-dots-used></span> billion tonnes</b> have gone into the air. That is
+          <b data-dots-pct></b> of the total, mostly from coal, oil and gas.</p>
         <small data-i18n="s2.s">Clearing forests is counted too.</small>
       </div>
       <div data-step="guess" data-wait data-check="Check my answer" data-i18n-attr="data-check:s3.show">
         <p class="quiz-tag" data-i18n="s3.quiz">Quiz: what do you think?</p>
         <h3 data-i18n="s3.h">How long will the rest last?</h3>
         <div class="story-ask" id="guess-ask">
-          <p data-i18n="s3.p">If the world keeps releasing as much as today, in how many years is the last dot gone? <b>Take a guess:</b> move the slider.</p>
+          <p data-i18n="s3.p">If the world keeps releasing as much as today, in how many years is nothing left? <b>Take a guess:</b> move the slider.</p>
           <p class="story-big"><small data-i18n="s3.yours">Your guess:</small> <output id="guess-out" for="guess"></output></p>
           <input id="guess" type="range" min="2" max="30" value="15" aria-label="Your guess, in years" data-i18n-attr="aria-label:s3.aria">
         </div>
@@ -370,22 +370,24 @@ so far   = annual × fraction of the year elapsed (UTC)</pre>
       </div>
       <div data-step="who">
         <h3 data-i18n="s4.h">Who is releasing it?</h3>
-        <p data-i18n="s4.p">China releases the most, but it also has many more people than most countries. Look at it per person: <b>one person in
+        <p data-i18n="s4.p">China releases the most. It has many more people than most countries, but per person it is also above the world average. And <b>one person in
           the United States</b> releases about as much as <b><span data-us-india></span> people in India</b>.</p>
-        <small data-i18n="s4.s">This year's CO₂ from coal, oil, gas and cement, counted where it is released, not where the products are bought.</small>
+        <small data-i18n="s4.s">CO₂ from coal, oil, gas and cement in <span data-who-year></span>, the latest full year. Counting cleared forests too, it is about <span data-who-total></span> billion tonnes.</small>
       </div>
       <div data-step="choose">
         <h3 data-i18n="s5.h">What if we cut it every year?</h3>
         <p data-i18n="s5.p">Move the slider to choose how much:</p>
-        <p class="story-big cut-now"><output id="cut-out" for="cut"></output> <span data-i18n="story.pic.cut">less every year</span></p>
-        <input id="cut" type="range" min="0" max="30" value="0" aria-label="Yearly cut, in percent" data-i18n-attr="aria-label:s5.aria">
+        <!-- Above the slider: a hand on the slider hides what is under it -->
         <div class="status-card" id="cut-result" aria-live="polite">
           <p class="sc-title" id="cut-title"></p>
           <p class="sc-text" id="cut-text"></p>
         </div>
-        <p class="sure"><button type="button" class="link-btn" data-open-sure aria-haspopup="dialog" data-i18n="sure.open">How sure is this?</button></p>
-        <small class="story-extra"><span data-i18n="s5.fall">In 2020, when the pandemic stopped much of the world, emissions fell by about <span data-fall-2020></span>.</span>
-          <span data-i18n="s5.s">These limits are not cliffs: every dot kept out of the air means less warming.</span></small>
+        <p class="story-big cut-now"><output id="cut-out" for="cut"></output> <span data-i18n="story.pic.cut">less every year</span></p>
+        <input id="cut" type="range" min="0" max="30" value="0" aria-label="Yearly cut, in percent" data-i18n-attr="aria-label:s5.aria">
+        <p class="sure"><button type="button" class="link-btn" data-open-sure aria-haspopup="dialog" data-i18n="sure.open">How sure is this?</button>
+          <button type="button" class="link-btn" data-open-sources aria-haspopup="dialog" data-i18n="from.open">Where do these numbers come from?</button></p>
+        <small class="story-extra"><span data-i18n="s5.fall">In 2020, when the pandemic stopped much of the world, CO₂ from fossil fuels and cement fell by about <span data-fall-2020></span>.</span>
+          <span data-i18n="s5.s">These limits are not cliffs: every tonne kept out of the air means less warming.</span></small>
       </div>
     </div>
   </dialog>
@@ -402,13 +404,15 @@ so far   = annual × fraction of the year elapsed (UTC)</pre>
       <p data-i18n="sure.p2">Scientists work out how much CO₂ we can still release before each limit: <b><span data-bud-top></span> billion tonnes</b> for 2°C, counted from <span data-bud-from></span> (<a data-bud-figures rel="noopener">Global Carbon Budget, PDF</a>). We start from this year's emissions, take off the share you choose every year, and see when that amount runs out.</p>
       <h3 data-i18n="sure.h3">Is it exact?</h3>
       <p data-i18n="sure.p3">No. It is a <b>fair estimate</b>, not a forecast. The scientists give these amounts about a one in two chance, so the real year could come sooner or later. That is why we round years that are far away.</p>
+      <h3 data-i18n="sure.h4">Can we undo it?</h3>
+      <p data-i18n="sure.p4">Not quickly. If we stop adding CO₂, warming nearly stops too, but <a href="https://www.ipcc.ch/site/assets/uploads/sites/2/2022/06/SPM_version_report_LR.pdf" rel="noopener">it lasts for centuries</a>. To cool down, we would have to take more CO₂ out of the air than we release. Then the temperature <a href="https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf" rel="noopener">would slowly fall</a>, but other changes, like rising seas, would go on for a very long time.</p>
       <button type="button" class="done" data-close-sure data-i18n="help.done">Got it</button>
     </div>
   </dialog>
 
   <footer class="wrap foot">
     <p data-i18n="f.about"><strong>Emissions Clock</strong> estimates how much carbon dioxide (CO₂) and methane the world and the biggest
-      emitting countries have released so far this year, updated every second from official annual data.</p>
+      emitting countries have released so far this year, updated every second from the latest published yearly data.</p>
     <p class="related" data-i18n="f.related">See also the <a href="https://ramialbatal.github.io/renewables-clock/">Renewables Clock</a>, the
       <a href="https://ramialbatal.github.io/jobs-clock/">Jobs Clock</a>, the <a href="https://ramialbatal.github.io/peace-clock/">Peace Clock</a> and the <a href="https://ramialbatal.github.io/warming-clock/">Warming Clock</a> ·
       Part of <a href="https://ramialbatal.github.io/">AI for things that matter</a></p>

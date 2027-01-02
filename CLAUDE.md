@@ -22,3 +22,7 @@
 - Every November, update the carbon budget in `js/config.js` (`budget.thresholds`, `budget.from`, `budget.source`,
   `budget.sourceUrl`, `budget.figuresUrl` and the comment above them), the warming figures in the `sure.*` texts and the edition named in README.md, from the new Global Carbon Budget
   key messages, quoting the source sentences in the pull request.
+- Every claim has a source: `js/sources.js` ("Where do these numbers come from?", also opened by a link ending in
+  `#sources`), with its words in the `from.*` keys. A new claim needs an entry there, from the original source. The November
+  update also covers `outlook` in `js/config.js` (every projected change) and the figures in the `from.*` texts.
+- Say exactly what was agreed: countries agreed on a limit for warming, not on a yearly path for CO₂.

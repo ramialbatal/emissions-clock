@@ -1,7 +1,7 @@
 // @ts-check
 /**
- * Emissions Clock: the story's picture. One dot is one billion tonnes of CO₂, in every step: the dots we could
- * release after the Paris Agreement burn away year by year, then show who releases this year's, then what a yearly
+ * Emissions Clock: the story's picture. One little factory (a "dot" in the code) stands for one billion tonnes of CO₂, in every step: the ones we could
+ * release after the Paris Agreement burn away year by year, then show who released the last published year's, then what a yearly
  * cut would save. The words are in index.html, the calculations in model.js; clock-core's startStory says which step
  * is being read. The canvas sleeps as soon as the dots have settled.
  */
@@ -17,18 +17,26 @@ import { stillToCome } from "./model.js";
  * @property {ReturnType<typeof import("./model.js").budgetModel>} m
  * @property {number} since   first year counted
  * @property {number} now     today, in fractional years
- * @property {Group[]} who    this year's dots, by country
+ * @property {Group[]} who    the last published year's dots, by country
+ * @property {number} whoYear  that year
  */
 
 const FREE = /** @type {RGB} */ ([255, 179, 71]);      // can still be released
 const FLASH = /** @type {RGB} */ ([255, 244, 214]);    // being released right now
-const ASH = /** @type {RGB} */ ([84, 66, 58]);         // already released
+const ASH = /** @type {RGB} */ ([92, 84, 82]);         // already released
 const COMING = /** @type {RGB} */ ([255, 95, 70]);     // will be released
 const SAVED = /** @type {RGB} */ ([79, 209, 139]);     // never released
 const YEARS = /** @type {RGB[]} */ ([[255, 224, 130], [255, 138, 61]]);   // one year, the next, and so on
 const WHO = /** @type {RGB[]} */ ([[255, 107, 61], [92, 190, 255], [255, 214, 90], [190, 150, 255], [150, 165, 160]]);
 
 const BURN_SECONDS = 7;   // time to replay the years since the Paris Agreement
+/**
+ * A little factory around 0, 0: two chimneys of the same height, each with smoke. (A single tall chimney over a jagged
+ * roof looks like a raised finger when small.) Made on first use: the tests have no canvas.
+ */
+const factory = () => new Path2D("M-.9 .85 V.2 H-.72 L-.66 -.4 H-.3 L-.24 .2 H.1 L.16 -.4 H.52 L.58 .2 H.9 V.85 Z "
+  + "M-.5 -.54 C-.78 -.7 -.52 -.95 -.16 -.95 C-.06 -.78 -.26 -.56 -.5 -.54 Z M.32 -.54 C.04 -.7 .3 -.95 .66 -.95 C.76 -.78 .56 -.56 .32 -.54 Z");
+
 const LABEL = 21;         // height kept for a group's label
 
 /**
@@ -59,7 +67,7 @@ export function layoutDots(groups, w, h, largest = 40) {
  * @param {HTMLElement} picture  the .story-picture: a [data-pic-num], a [data-pic-note], a canvas and a .pic-key
  * @param {StoryData} data
  */
-export function storyPicture(picture, { m, since, now, who }) {
+export function storyPicture(picture, { m, since, now, who, whoYear }) {
   const canvas = /** @type {HTMLCanvasElement} */ (picture.querySelector("canvas"));
   const ctx = /** @type {CanvasRenderingContext2D} */ (canvas.getContext("2d"));
   const key = /** @type {HTMLElement} */ (picture.querySelector(".pic-key"));
@@ -98,7 +106,8 @@ export function storyPicture(picture, { m, since, now, who }) {
       const end = used + stillToCome(m.rate, cut) / 1e9;
       colour = (i) => (i < used ? ASH : i < end ? COMING : SAVED);
     }
-    const L = layoutDots(groups, w, step === "choose" ? h - key.offsetHeight - 8 : h);
+    const row = step === "who" ? w / Math.max(...groups.map((g) => g.dots)) - 0.1 : 40;   // a country stays on one line
+    const L = layoutDots(groups, w, step === "choose" ? h - key.offsetHeight - 8 : h, Math.min(40, row));
     labels = L.labels;
     goals = dots.map((d, i) => {
       const p = L.dots[i];
@@ -115,7 +124,7 @@ export function storyPicture(picture, { m, since, now, who }) {
     const left = total - (step === "promise" ? 0 : step === "spent" ? usedAt(year) : used);
     if (step === "who") {
       setText(num, fmt[0].format(who.reduce((s, g) => s + g.dots, 0)));
-      setText(note, t("story.pic.year", { year: Math.floor(now) }));
+      setText(note, t("story.pic.year", { year: whoYear }));
     } else {
       setText(num, fmt[0].format(left));
       setText(note, step === "spent" ? t("story.pic.leftIn", { year: Math.floor(Math.min(year, now)) }) : t("story.pic.left"));
@@ -147,6 +156,8 @@ export function storyPicture(picture, { m, since, now, who }) {
     if (!frame) last = 0;   // asleep: the next move starts its own clock
   }
 
+  const shape = factory();
+
   function paint() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
@@ -154,8 +165,11 @@ export function storyPicture(picture, { m, since, now, who }) {
       if (d.a < 0.02 || d.r < 0.2) continue;
       ctx.globalAlpha = d.a;
       ctx.fillStyle = `rgb(${d.c.map(Math.round).join()})`;
-      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+      const size = d.r * 1.28 * dpr;
+      ctx.setTransform(size, 0, 0, size, d.x * dpr, d.y * dpr);
+      ctx.fill(shape);
     }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalAlpha = 1;
     ctx.fillStyle = "#e8efec";
     ctx.font = "600 14px system-ui, sans-serif";
