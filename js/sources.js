@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * "Where do these numbers come from?" (clock-core wireSources): every claim on the page, with links to the original
+ * "Where do these numbers come from?" (data-story-kit wireSources): every claim on the page, with links to the original
  * sources. The words are the from.<key>.t / from.<key>.x keys in js/i18n/*.js (every language). Check the links and the
  * figures in those words when a source brings out a new edition.
  */
@@ -9,7 +9,7 @@ import CFG from "./config.js";
 const budget = { name: `${CFG.budget.source} (PDF)`, url: CFG.budget.figuresUrl };
 const calculation = { name: "Our calculation (GitHub)", url: "https://github.com/ramialbatal/co2-emissions-tracker/blob/main/js/model.js" };
 
-/** @type {import("clock-core").SourceNote[]} */
+/** @type {import("data-story-kit").SourceNote[]} */
 export default [
   { key: "live", links: [budget, { name: "CO₂, Our World in Data", url: "https://ourworldindata.org/co2-emissions" },
     { name: "Methane, Our World in Data", url: "https://ourworldindata.org/methane-emissions" }, calculation] },

@@ -2,10 +2,10 @@
 /**
  * CO₂ Emissions Tracker: the story's picture. One little factory (a "dot" in the code) stands for one billion tonnes of CO₂, in every step: the ones we could
  * release after the Paris Agreement burn away year by year, then show who released the last published year's, then what a yearly
- * cut would save. The words are in index.html, the calculations in model.js; clock-core's startStory says which step
+ * cut would save. The words are in index.html, the calculations in model.js; data-story-kit's startStory says which step
  * is being read. The canvas sleeps as soon as the dots have settled.
  */
-import { fmt, isRtl, setText, t } from "clock-core";
+import { fmt, isRtl, setText, t } from "data-story-kit";
 import { stillToCome } from "./model.js";
 
 /** @typedef {[number, number, number]} RGB */

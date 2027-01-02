@@ -7,7 +7,7 @@
  *
  * Sections: Data · Rendering helpers · Page (render) · Carbon budget · Story · Boot and gas switching.
  */
-import * as C from "clock-core";
+import * as C from "data-story-kit";
 import CFG from "./config.js";
 import actions from "./actions.js";
 import sources from "./sources.js";
@@ -27,7 +27,7 @@ const codes = [CFG.world, ...CFG.countries.map((c) => c.code)];
 // ---- Data ------------------------------------------------------------------------
 /**
  * OWID chart URL for some countries. These single-column charts are safe to filter in the URL
- * (see clock-core's lessons learned about multi-column charts); rows are still filtered by code.
+ * (see data-story-kit's lessons learned about multi-column charts); rows are still filtered by code.
  * @param {string} slug @param {string[]} codeList @param {number} from
  */
 function chartUrl(slug, codeList, from) {
@@ -123,7 +123,7 @@ function historyTable(e) {
 
 // ---- The answer at the top --------------------------------------------------------------
 /** Pace verdict from the carbon budget model, once it has loaded (the CO₂ answer depends on it). */
-/** @type {import("clock-core").Verdict["key"]} */
+/** @type {import("data-story-kit").Verdict["key"]} */
 let paceKey = "";
 
 const showAnswer = C.showAnswer;
